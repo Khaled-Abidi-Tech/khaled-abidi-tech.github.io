@@ -84,26 +84,114 @@ function LanguageToggle({
   );
 }
 
-function ProjectMark({ project }: { project: Project }) {
-  const icons = {
-    dotnet: <Server aria-hidden="true" />,
-    android: <Smartphone aria-hidden="true" />,
-    sql: <Database aria-hidden="true" />,
-    web: <Code2 aria-hidden="true" />,
-  };
+const projectPriority = [
+  "citehub", "brevano", "snow-operations", "khaled-cv-generator", "periodic-elements",
+  "portfolio", "student-list", "number-name-reveal", "jobtrack",
+];
+
+const projectPreviews: Record<string, { src: string; mobile: boolean; alt: Record<Language, string> }> = {
+  brevano: {
+    src: "/project-previews/brevano.webp",
+    mobile: false,
+    alt: { en: "BRÉVANO café website homepage", fr: "Page d’accueil du site du café BRÉVANO" },
+  },
+  "khaled-cv-generator": {
+    src: "/project-previews/cv-generator.webp",
+    mobile: false,
+    alt: { en: "CV editor with live document preview", fr: "Éditeur de CV avec aperçu du document en direct" },
+  },
+  "periodic-elements": {
+    src: "/project-previews/periodic-elements.png",
+    mobile: true,
+    alt: { en: "Android emulator showing the periodic table grid", fr: "Émulateur Android montrant la grille du tableau périodique" },
+  },
+  "student-list": {
+    src: "/project-previews/student-list.png",
+    mobile: true,
+    alt: { en: "Android student list with sample entries and add button", fr: "Liste Android avec entrées fictives et bouton d’ajout" },
+  },
+  "number-name-reveal": {
+    src: "/project-previews/number-name-reveal.png",
+    mobile: true,
+    alt: { en: "Android number controls revealing a sample name", fr: "Contrôles numériques Android affichant un nom fictif" },
+  },
+};
+
+function ProjectMark({ project, language }: { project: Project; language: Language }) {
+  const fr = language === "fr";
+  const preview = projectPreviews[project.id];
+  const accent = { "--project-accent": project.accent } as React.CSSProperties;
+
+  if (preview) {
+    return (
+      <div className={`project-mark project-mark--preview ${preview.mobile ? "project-mark--mobile" : "project-mark--web"}`} style={accent}>
+        <div className={preview.mobile ? "preview-phone" : "preview-browser"}>
+          {/* Static GitHub Pages export; source screenshots are served locally without an image server. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={preview.src} alt={preview.alt[language]} loading="lazy" decoding="async" />
+        </div>
+        {preview.mobile ? (
+          <div className="preview-mobile-copy">
+            <Smartphone aria-hidden="true" />
+            <strong>{fr ? "Application Android" : "Android app"}</strong>
+            <span>{project.technologies.slice(0, 3).join(" · ")}</span>
+            <span className="preview-caption">{fr ? "Capture réelle" : "Actual screenshot"}</span>
+          </div>
+        ) : (
+          <span className="preview-caption preview-caption--web">{fr ? "Capture du site" : "Website screenshot"}</span>
+        )}
+      </div>
+    );
+  }
+
+  const isPlanned = project.status === "planned";
+  const visual = project.id === "citehub"
+    ? {
+        title: "CitéHub · C# / .NET",
+        steps: fr ? ["Usagers & ressources", "Réservations", "Persistance JSON"] : ["Users & resources", "Reservations", "JSON persistence"],
+        caption: fr ? "Validation des conflits et règles métier" : "Conflict validation and business rules",
+        icon: <Server aria-hidden="true" />,
+      }
+    : project.id === "snow-operations"
+      ? {
+          title: "Snow Operations · SQL Server",
+          steps: ["Clients", "Contrats", "Passages"],
+          caption: fr ? "Relations · Tempêtes · Opérateurs · Rapports" : "Relations · Storms · Operators · Reporting",
+          icon: <Database aria-hidden="true" />,
+        }
+      : project.id === "portfolio"
+        ? {
+            title: "Next.js · TypeScript",
+            steps: fr ? ["React", "Export statique", "GitHub Pages"] : ["React", "Static export", "GitHub Pages"],
+            caption: fr ? "Interface bilingue · CV · Formulaire de contact" : "Bilingual UI · CV · Contact form",
+            icon: <Code2 aria-hidden="true" />,
+          }
+        : {
+            title: "JobTrack",
+            steps: fr ? ["Candidatures", "Entrevues", "Suivis"] : ["Applications", "Interviews", "Follow-ups"],
+            caption: fr ? "Concept du parcours à développer" : "Proposed workflow to be built",
+            icon: <FileText aria-hidden="true" />,
+          };
 
   return (
-    <div className="project-mark" style={{ "--project-accent": project.accent } as React.CSSProperties}>
-      <span className="project-number">{project.code}</span>
-      <div className="project-orbit">
-        <span className="orbit orbit-one" />
-        <span className="orbit orbit-two" />
-        <div className="project-icon">{icons[project.category]}</div>
-      </div>
-      <div className="project-code">
-        <span />
-        <span />
-        <span />
+    <div className={`project-mark project-mark--diagram ${isPlanned ? "project-mark--planned" : ""}`} style={accent}>
+      <div className="preview-diagram">
+        <div className="preview-diagram-header">
+          <span className="preview-diagram-icon">{visual.icon}</span>
+          <div>
+            <strong>{visual.title}</strong>
+            <span>{isPlanned ? (fr ? "Concept planifié" : "Planned concept") : (fr ? "Schéma technique simplifié" : "Simplified technical overview")}</span>
+          </div>
+        </div>
+        <div className="preview-diagram-flow">
+          {visual.steps.map((step, index) => (
+            <div className="preview-flow-item" key={step}>
+              {index > 0 ? <ArrowRight aria-hidden="true" className="preview-flow-arrow" /> : null}
+              <span className="preview-flow-node">{step}</span>
+            </div>
+          ))}
+        </div>
+        <p>{visual.caption}</p>
       </div>
     </div>
   );
@@ -169,7 +257,7 @@ function ProjectDialog({
         >
           <X aria-hidden="true" />
         </button>
-        <ProjectMark project={project} />
+        <ProjectMark project={project} language={language} />
         <div className="dialog-body">
           <span className="section-kicker">{project.eyebrow[language]}</span>
           <h3 id="project-dialog-title">{project.title}</h3>
@@ -463,7 +551,9 @@ export default function Portfolio() {
   const t = copy[language];
 
   const filteredProjects = useMemo(
-    () => projects.filter((project) => filter === "all" || project.category === filter),
+    () => [...projects]
+      .sort((a, b) => projectPriority.indexOf(a.id) - projectPriority.indexOf(b.id))
+      .filter((project) => filter === "all" || project.category === filter),
     [filter],
   );
 
@@ -592,11 +682,12 @@ export default function Portfolio() {
               <div className="visual-grid" aria-hidden="true" />
               <div className="profile-card">
                 <div className="profile-card-top">
-                  <span className="profile-status"><CircleDot /> ONLINE</span>
+                  <span className="profile-status"><CircleDot aria-hidden="true" /> CO-OP 2027</span>
                   <span>OTTAWA · CA</span>
                 </div>
                 <div className="profile-avatar">
-                  <span>{profile.initials}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="profile-photo" src="/khaled-abidi.webp" alt={language === "en" ? "Professional portrait of Khaled Abidi" : "Portrait professionnel de Khaled Abidi"} width={1254} height={1254} fetchPriority="high" />
                   <i className="avatar-ring ring-one" />
                   <i className="avatar-ring ring-two" />
                 </div>
@@ -733,7 +824,7 @@ export default function Portfolio() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.28 }}
                 >
-                  <ProjectMark project={project} />
+                  <ProjectMark project={project} language={language} />
                   <div className="project-card-body">
                     <div className="project-card-topline">
                       <span>{project.eyebrow[language]}</span>

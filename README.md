@@ -7,6 +7,7 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 - French and English content
 - Dark and light themes
 - Eight filterable project case studies across .NET, Android, SQL, and web
+- Authentic project screenshots, simplified technical diagrams, and a professional profile portrait
 - Live public GitHub profile data
 - Interactive terminal and privacy-first contact form
 - Responsive CV page with English and French one-page PDFs
