@@ -6,13 +6,16 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 
 - French and English content
 - Dark and light themes
+- Four recruiter-priority project previews backed by live demos or architecture visuals
 - Eight filterable project case studies across .NET, Android, SQL, and web
 - Architecture, validation, and honest limitations in each case study
+- Evidence-backed skill groups and expandable technical notes
 - Five future concepts separated from completed work in a clear roadmap
 - Skill levels and Canadian-market learning priorities backed by project evidence
 - Live public GitHub profile data
 - Interactive terminal and privacy-first contact form
 - Responsive CV page with English and French one-page PDFs
+- ATS-friendly English and French one-column PDF variants
 - Metadata, sitemap, robots rules, and custom icon
 - Static export deployed automatically to GitHub Pages
 
@@ -70,3 +73,5 @@ Without an email, the contact form prepares and copies the message for the visit
 - `src/app/globals.css` - responsive, dark/light, and print styles
 - `public/Khaled-Abidi-CV.pdf` - English CV
 - `public/Khaled-Abidi-CV-FR.pdf` - French CV
+- `public/Khaled-Abidi-CV-ATS.pdf` - English ATS CV
+- `public/Khaled-Abidi-CV-ATS-FR.pdf` - French ATS CV

@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Download,
   GitFork,
+  Globe2,
   MapPin,
   Sparkles,
 } from "lucide-react";
@@ -13,14 +14,17 @@ import { useEffect, useState } from "react";
 
 export default function CvPage() {
   const [language, setLanguage] = useState<"en" | "fr">("en");
+  const [isAts, setIsAts] = useState(false);
   const isFrench = language === "fr";
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+      const searchParams = new URLSearchParams(window.location.search);
+      const requestedLanguage = searchParams.get("lang");
       if (requestedLanguage === "en" || requestedLanguage === "fr") {
         setLanguage(requestedLanguage);
       }
+      setIsAts(searchParams.get("layout") === "ats");
     });
 
     return () => window.cancelAnimationFrame(frame);
@@ -34,25 +38,40 @@ export default function CvPage() {
     setLanguage(nextLanguage);
   };
 
-  const visibleProjectIds = new Set([
+  const toggleLayout = () => {
+    const url = new URL(window.location.href);
+    if (isAts) url.searchParams.delete("layout");
+    else url.searchParams.set("layout", "ats");
+    window.history.replaceState({}, "", url);
+    setIsAts(!isAts);
+  };
+
+  const visibleProjectIds = [
     "citehub",
-    "snow-operations",
-    "portfolio",
     "brevano",
+    "snow-operations",
     "khaled-cv-generator",
-  ]);
-  const visibleProjects = projects.filter((project) => visibleProjectIds.has(project.id));
+    "portfolio",
+  ];
+  const visibleProjects = visibleProjectIds.slice(0, isAts ? 4 : visibleProjectIds.length)
+    .map((id) => projects.find((project) => project.id === id))
+    .filter((project) => project !== undefined);
 
   return (
-    <main className="cv-page">
+    <main className={`cv-page${isAts ? " cv-ats" : ""}`}>
       <div className="cv-toolbar">
         <Link href="/">
           <ArrowLeft aria-hidden="true" />
           {isFrench ? "Retour au portfolio" : "Back to portfolio"}
         </Link>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="cv-toolbar-actions">
           <button type="button" onClick={toggleLanguage}>
             {isFrench ? "EN" : "FR"}
+          </button>
+          <button type="button" onClick={toggleLayout}>
+            {isAts
+              ? (isFrench ? "Version visuelle" : "Visual version")
+              : (isFrench ? "Version ATS" : "ATS version")}
           </button>
           <a
             href={isFrench ? "/Khaled-Abidi-CV-FR.pdf" : "/Khaled-Abidi-CV.pdf"}
@@ -60,6 +79,13 @@ export default function CvPage() {
           >
             <Download aria-hidden="true" />
             {isFrench ? "Télécharger le PDF" : "Download PDF"}
+          </a>
+          <a
+            href={isFrench ? "/Khaled-Abidi-CV-ATS-FR.pdf" : "/Khaled-Abidi-CV-ATS.pdf"}
+            download={isFrench ? "Khaled-Abidi-CV-ATS-FR.pdf" : "Khaled-Abidi-CV-ATS.pdf"}
+          >
+            <Download aria-hidden="true" />
+            {isFrench ? "PDF ATS" : "ATS PDF"}
           </a>
         </div>
       </div>
@@ -76,6 +102,10 @@ export default function CvPage() {
           </div>
           <div className="cv-header-meta">
             <span><MapPin aria-hidden="true" /> Ottawa, Ontario, Canada</span>
+            <span>
+              <Globe2 aria-hidden="true" />
+              <a href={profile.websiteUrl} target="_blank" rel="noreferrer">khaledabidi42-lgtm.github.io</a>
+            </span>
             <span><GitFork aria-hidden="true" /> github.com/{profile.githubUser}</span>
             <span><Sparkles aria-hidden="true" /> {isFrench ? "Stage CO-OP : mai–décembre 2027" : "CO-OP: May–December 2027"}</span>
           </div>
@@ -143,7 +173,7 @@ export default function CvPage() {
                   </div>
                   <p>{project.summary[language]}</p>
                   <ul>
-                    {project.features[language].slice(0, 2).map((feature) => (
+                    {project.features[language].slice(0, isAts ? 1 : 2).map((feature) => (
                       <li key={feature}>{feature}</li>
                     ))}
                   </ul>

@@ -50,12 +50,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_CA",
     url: siteUrl,
+    siteName: "Khaled Abidi Portfolio",
+    images: [
+      {
+        url: "/social-card.png",
+        width: 1200,
+        height: 630,
+        alt: "Khaled Abidi software developer portfolio and CO-OP availability",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Khaled Abidi | Software Developer",
     description:
       "Bilingual portfolio, Android and SQL projects, and CO-OP availability for 2027.",
+    images: ["/social-card.png"],
   },
   robots: {
     index: true,
