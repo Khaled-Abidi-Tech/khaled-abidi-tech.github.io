@@ -82,7 +82,7 @@ export const copy = {
       contactTitle: "Have a project, a question, or a CO-OP opportunity?",
     },
     stats: [
-      { value: "7", label: "project case studies" },
+      { value: "8", label: "project case studies" },
       { value: "10+", label: "tools used in coursework" },
       { value: "FR · EN", label: "working languages" },
       { value: "2027", label: "CO-OP availability" },
@@ -179,7 +179,7 @@ export const copy = {
       welcome: "Portfolio shell ready. Type “help” to begin.",
       help: "Commands: help · skills · projects · contact · clear",
       skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
-      projects: "CitéHub · Periodic Elements · Snow Operations · BRÉVANO · Portfolio",
+      projects: "CitéHub · Periodic Elements · Snow Operations · BRÉVANO · Portfolio · CV Generator",
       contact: "GitHub: github.com/khaledabidi42-lgtm",
       unknown: "Command not found. Try “help”.",
     },
@@ -246,7 +246,7 @@ export const copy = {
       contactTitle: "Un projet, une question ou une occasion CO-OP ?",
     },
     stats: [
-      { value: "7", label: "études de projets" },
+      { value: "8", label: "études de projets" },
       { value: "10+", label: "outils utilisés en cours" },
       { value: "FR · EN", label: "langues de travail" },
       { value: "2027", label: "disponibilité CO-OP" },
@@ -343,7 +343,7 @@ export const copy = {
       welcome: "Terminal du portfolio prêt. Écris « help ».",
       help: "Commandes : help · skills · projects · contact · clear",
       skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
-      projects: "CitéHub · Éléments périodiques · Déneigement · BRÉVANO · Portfolio",
+      projects: "CitéHub · Éléments périodiques · Déneigement · BRÉVANO · Portfolio · Générateur de CV",
       contact: "GitHub : github.com/khaledabidi42-lgtm",
       unknown: "Commande inconnue. Essaie « help ».",
     },
@@ -749,6 +749,56 @@ export const projects: Project[] = [
     repositoryUrl: "https://github.com/khaledabidi42-lgtm/brevano-cafe",
   },
   {
+    id: "khaled-cv-generator",
+    title: "Khaled Abidi — CV Generator",
+    eyebrow: {
+      en: "Responsive CV builder · Static web",
+      fr: "Générateur de CV adaptatif · Web statique",
+    },
+    summary: {
+      en: "A responsive HTML, CSS, and JavaScript CV builder with a live preview, dynamic sections, three themes, and print-to-PDF output.",
+      fr: "Un générateur de CV adaptatif en HTML, CSS et JavaScript avec aperçu en direct, sections dynamiques, trois thèmes et impression PDF.",
+    },
+    description: {
+      en: "This static browser-based CV builder turns editable profile, experience, education, and competency fields into a live document preview, with theme choices and a responsive print-ready layout.",
+      fr: "Ce générateur de CV statique transforme les champs modifiables du profil, des expériences, de la formation et des compétences en aperçu en direct, avec plusieurs thèmes et une mise en page prête pour l’impression.",
+    },
+    category: "web",
+    status: "complete",
+    technologies: ["HTML", "CSS", "JavaScript", "Print CSS"],
+    features: {
+      en: [
+        "Live CV preview while editing",
+        "Dynamic experience and education rows",
+        "Competency fields and three visual themes",
+        "Responsive 390px layout",
+        "Print and save-as-PDF workflow",
+      ],
+      fr: [
+        "Aperçu du CV mis à jour en direct",
+        "Lignes d’expérience et de formation dynamiques",
+        "Compétences et trois thèmes visuels",
+        "Mise en page adaptative à 390 px",
+        "Impression et enregistrement en PDF",
+      ],
+    },
+    role: {
+      en: "Built the complete static CV editor, live preview, dynamic rows, theme system, responsive layout, and print workflow.",
+      fr: "Réalisation complète de l’éditeur statique, de l’aperçu en direct, des lignes dynamiques, des thèmes, de la mise en page adaptative et de l’impression.",
+    },
+    challenge: {
+      en: "Keeping the form and live CV synchronized while maintaining a usable narrow layout and a clean printed result.",
+      fr: "Synchroniser le formulaire et le CV en direct tout en gardant une interface lisible sur petit écran et un rendu imprimé propre.",
+    },
+    outcome: {
+      en: "A completed, publicly deployed CV generator with verified editing, responsive, theme, and PDF-printing flows.",
+      fr: "Un générateur de CV terminé et déployé publiquement avec des parcours d’édition, de thèmes, d’affichage adaptatif et d’impression vérifiés.",
+    },
+    accent: "#22D3EE",
+    code: "08",
+    repositoryUrl: "https://github.com/khaledabidi42-lgtm/khaled-cv-generator",
+  },
+  {
     id: "jobtrack",
     title: "JobTrack",
     eyebrow: {
@@ -793,6 +843,6 @@ export const projects: Project[] = [
       fr: "Un prochain projet clairement identifié, plutôt qu’un produit terminé inventé.",
     },
     accent: "#3B82F6",
-    code: "08",
+    code: "09",
   },
 ];

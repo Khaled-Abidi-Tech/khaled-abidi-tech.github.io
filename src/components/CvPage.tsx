@@ -21,6 +21,7 @@ export default function CvPage() {
     "snow-operations",
     "portfolio",
     "brevano",
+    "khaled-cv-generator",
   ]);
   const visibleProjects = projects.filter((project) => visibleProjectIds.has(project.id));
 

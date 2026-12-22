@@ -6,12 +6,19 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 
 - French and English content
 - Dark and light themes
-- Filterable project case studies
+- Eight filterable project case studies across .NET, Android, SQL, and web
 - Live public GitHub profile data
 - Interactive terminal and privacy-first contact form
 - Responsive CV page with English and French one-page PDFs
 - Metadata, sitemap, robots rules, and custom icon
 - Static export deployed automatically to GitHub Pages
+
+## Featured project
+
+**Khaled Abidi — CV Generator / Générateur de CV** is a responsive static HTML, CSS, and JavaScript application for building a CV with a live preview, dynamic experience and education rows, competencies, three themes, a 390px mobile layout, and print/save-as-PDF support.
+
+- [Live project](https://khaledabidi42-lgtm.github.io/khaled-cv-generator/)
+- [Source repository](https://github.com/khaledabidi42-lgtm/khaled-cv-generator)
 
 ## Run locally
 
