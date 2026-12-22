@@ -15,7 +15,13 @@ export default function CvPage() {
   const [language, setLanguage] = useState<"en" | "fr">("en");
   const isFrench = language === "fr";
 
-  const visibleProjects = projects.filter((project) => project.id !== "jobtrack");
+  const visibleProjectIds = new Set([
+    "citehub",
+    "periodic-elements",
+    "snow-operations",
+    "portfolio",
+  ]);
+  const visibleProjects = projects.filter((project) => visibleProjectIds.has(project.id));
 
   return (
     <main className="cv-page">

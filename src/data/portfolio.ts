@@ -22,6 +22,7 @@ export type Project = {
   outcome: LocalizedText;
   accent: string;
   code: string;
+  repositoryUrl?: string;
 };
 
 export const profile = {
@@ -81,7 +82,7 @@ export const copy = {
       contactTitle: "Have a project, a question, or a CO-OP opportunity?",
     },
     stats: [
-      { value: "4", label: "project case studies" },
+      { value: "6", label: "project case studies" },
       { value: "10+", label: "tools used in coursework" },
       { value: "FR · EN", label: "working languages" },
       { value: "2027", label: "CO-OP availability" },
@@ -245,7 +246,7 @@ export const copy = {
       contactTitle: "Un projet, une question ou une occasion CO-OP ?",
     },
     stats: [
-      { value: "4", label: "études de projets" },
+      { value: "6", label: "études de projets" },
       { value: "10+", label: "outils utilisés en cours" },
       { value: "FR · EN", label: "langues de travail" },
       { value: "2027", label: "disponibilité CO-OP" },
@@ -459,8 +460,104 @@ export const projects: Project[] = [
     code: "01",
   },
   {
+    id: "number-name-reveal",
+    title: "Number Name Reveal",
+    eyebrow: {
+      en: "Android · Kotlin · View state",
+      fr: "Android · Kotlin · État d’interface",
+    },
+    summary: {
+      en: "A Kotlin Android app that reveals or hides six preset names from numbered image controls.",
+      fr: "Une application Android en Kotlin qui affiche ou masque six noms prédéfinis à partir d’images numérotées.",
+    },
+    description: {
+      en: "The single-screen app connects six numbered images to independent name rows. Tapping a number toggles its associated name, and the visibility state is restored when Android recreates the activity.",
+      fr: "Cette application sur un seul écran relie six images numérotées à des lignes de noms indépendantes. Toucher un chiffre affiche ou masque son nom, et l’état reste conservé après la recréation de l’activité par Android.",
+    },
+    category: "android",
+    status: "academic",
+    technologies: ["Kotlin", "Android", "ImageView", "ConstraintLayout"],
+    features: {
+      en: [
+        "Six independent reveal and hide controls",
+        "Preset names linked to numbered images",
+        "Visibility state restoration after recreation",
+        "Android 8.0+ support",
+      ],
+      fr: [
+        "Six contrôles indépendants d’affichage",
+        "Noms prédéfinis liés aux images numérotées",
+        "Restauration de l’état après recréation",
+        "Prise en charge d’Android 8.0 et plus",
+      ],
+    },
+    role: {
+      en: "Implemented the single-screen interaction, individual visibility rules, and saved-state behavior in Kotlin.",
+      fr: "Implémentation de l’interaction sur un écran, des règles d’affichage individuelles et de la restauration d’état en Kotlin.",
+    },
+    challenge: {
+      en: "Keeping each numbered control independent while restoring all visible names after an activity recreation.",
+      fr: "Conserver l’indépendance de chaque contrôle tout en restaurant les noms visibles après une recréation de l’activité.",
+    },
+    outcome: {
+      en: "An emulator-verified academic app with working reveal, hide, and state-restoration flows.",
+      fr: "Une application académique vérifiée dans l’émulateur avec affichage, masquage et restauration d’état fonctionnels.",
+    },
+    accent: "#F472B6",
+    code: "02",
+    repositoryUrl: "https://github.com/khaledabidi42-lgtm/number-name-reveal-android",
+  },
+  {
+    id: "student-list",
+    title: "Student List",
+    eyebrow: {
+      en: "Android · Kotlin · Navigation",
+      fr: "Android · Kotlin · Navigation",
+    },
+    summary: {
+      en: "A Kotlin Android app for adding, removing, viewing, and resetting a shuffled list of 20 sample students.",
+      fr: "Une application Android en Kotlin pour ajouter, retirer, consulter et réinitialiser une liste mélangée de 20 étudiants fictifs.",
+    },
+    description: {
+      en: "Student List keeps a shuffled source queue and a displayed list. The floating action button adds the next name, a tap removes a visible entry, a long press opens its detail screen, and the reset menu starts a fresh flow.",
+      fr: "Student List conserve une file mélangée et une liste affichée. Le bouton flottant ajoute le prochain nom, un appui retire une entrée visible, un appui long ouvre son détail et le menu réinitialise le parcours.",
+    },
+    category: "android",
+    status: "academic",
+    technologies: ["Kotlin", "Android", "View Binding", "Navigation"],
+    features: {
+      en: [
+        "Twenty shuffled sample names",
+        "Incremental add and tap-to-remove actions",
+        "Long-press detail navigation",
+        "Reset action with instance-state restoration",
+      ],
+      fr: [
+        "Vingt noms d’exemple mélangés",
+        "Ajout progressif et retrait par appui",
+        "Navigation détaillée par appui long",
+        "Réinitialisation et restauration d’état",
+      ],
+    },
+    role: {
+      en: "Implemented list state, View Binding interactions, Navigation-based detail flow, and reset behavior.",
+      fr: "Implémentation de l’état des listes, des interactions View Binding, de la navigation détaillée et de la réinitialisation.",
+    },
+    challenge: {
+      en: "Separating the remaining queue from the displayed list while preserving the current screen state during activity recreation.",
+      fr: "Séparer la file restante de la liste affichée tout en conservant l’état courant pendant la recréation de l’activité.",
+    },
+    outcome: {
+      en: "An emulator-verified list workflow covering add, remove, detail navigation, and reset.",
+      fr: "Un parcours vérifié dans l’émulateur couvrant ajout, retrait, navigation détaillée et réinitialisation.",
+    },
+    accent: "#60A5FA",
+    code: "03",
+    repositoryUrl: "https://github.com/khaledabidi42-lgtm/student-list-android",
+  },
+  {
     id: "periodic-elements",
-    title: "Periodic Elements Explorer",
+    title: "Periodic Table Reference",
     eyebrow: {
       en: "Android · Kotlin · WebView",
       fr: "Android · Kotlin · WebView",
@@ -503,7 +600,8 @@ export const projects: Project[] = [
       fr: "Une version de test fonctionnelle avec les 119 enregistrements, menus, orientation et navigation Wikipédia interne.",
     },
     accent: "#2DD4BF",
-    code: "02",
+    code: "04",
+    repositoryUrl: "https://github.com/khaledabidi42-lgtm/periodic-table-reference-android",
   },
   {
     id: "snow-operations",
@@ -550,7 +648,7 @@ export const projects: Project[] = [
       fr: "Une base solide pour un futur tableau de bord ASP.NET Core avec des requêtes SQL vérifiées.",
     },
     accent: "#F8B84E",
-    code: "03",
+    code: "05",
   },
   {
     id: "portfolio",
@@ -597,7 +695,8 @@ export const projects: Project[] = [
       fr: "Un portfolio rapide pouvant évoluer avec les futurs projets, articles, certifications et une adresse de contact configurée.",
     },
     accent: "#C084FC",
-    code: "04",
+    code: "06",
+    repositoryUrl: "https://github.com/khaledabidi42-lgtm/khaledabidi42-lgtm.github.io",
   },
   {
     id: "jobtrack",
@@ -644,6 +743,6 @@ export const projects: Project[] = [
       fr: "Un prochain projet clairement identifié, plutôt qu’un produit terminé inventé.",
     },
     accent: "#3B82F6",
-    code: "05",
+    code: "07",
   },
 ];

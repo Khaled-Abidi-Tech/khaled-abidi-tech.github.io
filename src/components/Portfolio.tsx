@@ -207,12 +207,16 @@ function ProjectDialog({
           </div>
 
           <div className="dialog-actions">
-            {profile.githubUrl ? (
-              <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="button button-primary">
+            {project.repositoryUrl ? (
+              <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className="button button-primary">
                 <GitFork aria-hidden="true" />
                 {t.projectActions.github}
               </a>
-            ) : null}
+            ) : (
+              <button type="button" className="button button-secondary" disabled>
+                {t.projectActions.unavailable}
+              </button>
+            )}
             <button type="button" className="button button-secondary" onClick={onClose}>
               {t.projectActions.close}
             </button>
