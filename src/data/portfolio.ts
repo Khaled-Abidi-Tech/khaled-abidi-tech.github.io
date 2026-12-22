@@ -1,0 +1,647 @@
+export type Language = "en" | "fr";
+
+export type LocalizedText = Record<Language, string>;
+
+export type Skill = {
+  name: string;
+  level: "proficient" | "intermediate" | "learning";
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  eyebrow: LocalizedText;
+  summary: LocalizedText;
+  description: LocalizedText;
+  category: "dotnet" | "android" | "sql" | "web";
+  status: "complete" | "academic" | "planned";
+  technologies: string[];
+  features: Record<Language, string[]>;
+  role: LocalizedText;
+  challenge: LocalizedText;
+  outcome: LocalizedText;
+  accent: string;
+  code: string;
+};
+
+export const profile = {
+  name: "Khaled Abidi",
+  shortName: "Khaled.",
+  initials: "KA",
+  location: "Ottawa, Ontario, Canada",
+  availability: "May – December 2027",
+  githubUser: "khaledabidi42-lgtm",
+  githubUrl: "https://github.com/khaledabidi42-lgtm",
+  linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+};
+
+export const copy = {
+  en: {
+    nav: {
+      about: "About",
+      skills: "Skills",
+      projects: "Projects",
+      journey: "Journey",
+      writing: "Notes",
+      contact: "Contact",
+      github: "GitHub",
+    },
+    hero: {
+      eyebrow: "Available for Co-op",
+      period: "May – December 2027",
+      greeting: "Hi, I'm",
+      role: "Software developer in progress.",
+      intro:
+        "Computer Programming student at Collège La Cité, building clear, reliable software across mobile, desktop, data, and the web.",
+      location: "Ottawa, Ontario, Canada",
+      projectCta: "Explore my work",
+      cvCta: "View CV",
+      contactCta: "Let's connect",
+    },
+    section: {
+      aboutEyebrow: "A little about me",
+      aboutTitle: "Turning coursework into practical software.",
+      aboutBody:
+        "I'm Khaled Abidi, a Computer Programming student at Collège La Cité in Ottawa. I enjoy translating concrete problems into structured applications, especially when object-oriented design, Android, SQL, and clear user interfaces meet.",
+      skillsEyebrow: "Technical toolkit",
+      skillsTitle: "Tools I am learning by building.",
+      skillsBody:
+        "Levels reflect where I can currently contribute. Projects and coursework remain the evidence; I avoid inflated percentages.",
+      projectsEyebrow: "Selected work",
+      projectsTitle: "Projects with a clear problem to solve.",
+      projectsBody:
+        "Completed coursework is marked academic. Planned ideas are kept separate, so every claim is easy to verify.",
+      journeyEyebrow: "Learning path",
+      journeyTitle: "Education first. Progress every project.",
+      notesEyebrow: "Technical notes",
+      notesTitle: "What I am learning, explained simply.",
+      contactEyebrow: "Start a conversation",
+      contactTitle: "Have a project, a question, or a CO-OP opportunity?",
+    },
+    stats: [
+      { value: "4", label: "project case studies" },
+      { value: "10+", label: "tools used in coursework" },
+      { value: "FR · EN", label: "working languages" },
+      { value: "2027", label: "CO-OP availability" },
+    ],
+    skillLevels: {
+      proficient: "Used regularly",
+      intermediate: "Coursework ready",
+      learning: "Currently learning",
+    },
+    projectFilters: {
+      all: "All work",
+      dotnet: "C# / .NET",
+      android: "Android",
+      sql: "SQL",
+      web: "Web",
+    },
+    projectStatus: {
+      complete: "Completed",
+      academic: "Academic",
+      planned: "Planned",
+    },
+    projectActions: {
+      details: "View case study",
+      close: "Close",
+      github: "Open GitHub",
+      unavailable: "Source link pending",
+      overview: "Overview",
+      role: "My role",
+      challenge: "Challenge",
+      outcome: "Outcome",
+      features: "Highlights",
+    },
+    experience: [
+      {
+        date: "2026",
+        title: "Software development — academic projects",
+        company: "Collège La Cité · Ottawa",
+        body: "Built coursework around object-oriented programming, Android, data, testing, version control, and technical documentation.",
+      },
+      {
+        date: "Ongoing",
+        title: "Computer Programming student",
+        company: "Collège La Cité",
+        body: "Developing a broad foundation in programming, software analysis, databases, mobile applications, and quality assurance.",
+      },
+    ],
+    education: {
+      school: "Collège La Cité",
+      program: "Computer Programming",
+      location: "Ottawa, Ontario",
+      courses: [
+        "Object-oriented programming",
+        "Android mobile development",
+        "Relational databases",
+        "Software quality assurance",
+        "Web development",
+        "Git and GitHub",
+      ],
+    },
+    github: {
+      eyebrow: "Public development",
+      title: "A portfolio that grows with my work.",
+      body: "Live public data comes directly from GitHub. Private coursework remains private.",
+      repos: "Public repositories",
+      followers: "Followers",
+      updated: "Recently updated",
+      loading: "Loading GitHub activity…",
+      fallback: "GitHub is unavailable right now. The public profile is still accessible.",
+      open: "Explore my GitHub",
+    },
+    notes: [
+      {
+        topic: "Android · Kotlin",
+        title: "Keeping a WebView inside an application",
+        summary:
+          "How WebViewClient, Serializable extras, and layouts work together in a two-activity Android app.",
+      },
+      {
+        topic: "C# · OOP",
+        title: "Thinking in objects, not in screens",
+        summary:
+          "A practical view of classes, responsibilities, validation, and persistence in a college project.",
+      },
+      {
+        topic: "SQL · Data",
+        title: "Turning business rules into reliable queries",
+        summary:
+          "Why constraints, joins, grouping, and explicit validation matter before building a dashboard.",
+      },
+    ],
+    terminal: {
+      title: "Try a command",
+      placeholder: "Type help and press Enter",
+      welcome: "Portfolio shell ready. Type “help” to begin.",
+      help: "Commands: help · skills · projects · contact · clear",
+      skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
+      projects: "CitéHub · Periodic Elements · Snow Operations · Portfolio",
+      contact: "GitHub: github.com/khaledabidi42-lgtm",
+      unknown: "Command not found. Try “help”.",
+    },
+    contact: {
+      name: "Full name",
+      email: "Work email",
+      company: "Company",
+      message: "Message",
+      submit: "Prepare message",
+      copied:
+        "Your message was copied. Open the GitHub profile to connect with Khaled.",
+      sent: "Your email application is ready with the message.",
+      missingEmail:
+        "A public email has not been added yet, so the message is copied instead.",
+      privacy: "No information is stored by this portfolio.",
+      direct: "Connect on GitHub",
+    },
+    footer: {
+      availability: "Open to CO-OP opportunities · May–December 2027",
+      source: "Built with Next.js and TypeScript.",
+    },
+  },
+  fr: {
+    nav: {
+      about: "À propos",
+      skills: "Compétences",
+      projects: "Projets",
+      journey: "Parcours",
+      writing: "Notes",
+      contact: "Contact",
+      github: "GitHub",
+    },
+    hero: {
+      eyebrow: "Disponible en stage CO-OP",
+      period: "mai – décembre 2027",
+      greeting: "Bonjour, je suis",
+      role: "Développeur logiciel en formation.",
+      intro:
+        "Étudiant en programmation informatique au Collège La Cité. Je construis des logiciels clairs et fiables sur mobile, ordinateur, données et Web.",
+      location: "Ottawa, Ontario, Canada",
+      projectCta: "Voir mes projets",
+      cvCta: "Voir mon CV",
+      contactCta: "Me contacter",
+    },
+    section: {
+      aboutEyebrow: "Un peu de moi",
+      aboutTitle: "Transformer les cours en logiciels concrets.",
+      aboutBody:
+        "Je suis Khaled Abidi, étudiant en programmation informatique au Collège La Cité à Ottawa. J’aime transformer un problème concret en application structurée, surtout lorsque la programmation orientée objet, Android, SQL et une interface claire se rencontrent.",
+      skillsEyebrow: "Outils techniques",
+      skillsTitle: "Des technologies apprises en construisant.",
+      skillsBody:
+        "Les niveaux indiquent ma contribution actuelle. Les projets et les laboratoires servent de preuves; aucun pourcentage artificiel.",
+      projectsEyebrow: "Projets sélectionnés",
+      projectsTitle: "Des projets liés à de vrais problèmes.",
+      projectsBody:
+        "Les travaux terminés sont identifiés comme académiques. Les idées futures restent clairement séparées des projets réalisés.",
+      journeyEyebrow: "Parcours",
+      journeyTitle: "L’école d’abord. Des progrès à chaque projet.",
+      notesEyebrow: "Notes techniques",
+      notesTitle: "Ce que j’apprends, expliqué simplement.",
+      contactEyebrow: "Démarrer une conversation",
+      contactTitle: "Un projet, une question ou une occasion CO-OP ?",
+    },
+    stats: [
+      { value: "4", label: "études de projets" },
+      { value: "10+", label: "outils utilisés en cours" },
+      { value: "FR · EN", label: "langues de travail" },
+      { value: "2027", label: "disponibilité CO-OP" },
+    ],
+    skillLevels: {
+      proficient: "Utilisé régulièrement",
+      intermediate: "Applicable en laboratoire",
+      learning: "En apprentissage",
+    },
+    projectFilters: {
+      all: "Tous",
+      dotnet: "C# / .NET",
+      android: "Android",
+      sql: "SQL",
+      web: "Web",
+    },
+    projectStatus: {
+      complete: "Terminé",
+      academic: "Académique",
+      planned: "Prévu",
+    },
+    projectActions: {
+      details: "Voir l’étude de cas",
+      close: "Fermer",
+      github: "Ouvrir GitHub",
+      unavailable: "Code source à ajouter",
+      overview: "Vue d’ensemble",
+      role: "Mon rôle",
+      challenge: "Défi",
+      outcome: "Résultat",
+      features: "Points forts",
+    },
+    experience: [
+      {
+        date: "2026",
+        title: "Développement logiciel — projets académiques",
+        company: "Collège La Cité · Ottawa",
+        body: "Projets autour de la programmation orientée objet, Android, des données, des tests, de Git et de la documentation technique.",
+      },
+      {
+        date: "En cours",
+        title: "Étudiant en programmation informatique",
+        company: "Collège La Cité",
+        body: "Développement d’une base solide en programmation, analyse logicielle, bases de données, applications mobiles et assurance qualité.",
+      },
+    ],
+    education: {
+      school: "Collège La Cité",
+      program: "Programmation informatique",
+      location: "Ottawa, Ontario",
+      courses: [
+        "Programmation orientée objet",
+        "Développement mobile Android",
+        "Bases de données relationnelles",
+        "Assurance qualité logicielle",
+        "Développement Web",
+        "Git et GitHub",
+      ],
+    },
+    github: {
+      eyebrow: "Développement public",
+      title: "Un portfolio qui évolue avec mon travail.",
+      body: "Les données publiques sont chargées directement depuis GitHub. Les travaux privés restent privés.",
+      repos: "Dépôts publics",
+      followers: "Abonnés",
+      updated: "Mis à jour récemment",
+      loading: "Chargement de l’activité GitHub…",
+      fallback: "GitHub est temporairement indisponible. Le profil public reste accessible.",
+      open: "Explorer mon GitHub",
+    },
+    notes: [
+      {
+        topic: "Android · Kotlin",
+        title: "Garder une page Web dans une application",
+        summary:
+          "Comment WebViewClient, les extras Serializable et les layouts travaillent ensemble dans une application à deux activités.",
+      },
+      {
+        topic: "C# · POO",
+        title: "Penser en objets, pas seulement en écrans",
+        summary:
+          "Une approche pratique des classes, responsabilités, validations et mécanismes de persistance.",
+      },
+      {
+        topic: "SQL · Données",
+        title: "Transformer une règle métier en requête fiable",
+        summary:
+          "Pourquoi les contraintes, jointures, regroupements et validations sont essentiels avant un tableau de bord.",
+      },
+    ],
+    terminal: {
+      title: "Essaie une commande",
+      placeholder: "Écris help puis Entrée",
+      welcome: "Terminal du portfolio prêt. Écris « help ».",
+      help: "Commandes : help · skills · projects · contact · clear",
+      skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
+      projects: "CitéHub · Éléments périodiques · Déneigement · Portfolio",
+      contact: "GitHub : github.com/khaledabidi42-lgtm",
+      unknown: "Commande inconnue. Essaie « help ».",
+    },
+    contact: {
+      name: "Nom complet",
+      email: "Courriel professionnel",
+      company: "Entreprise",
+      message: "Message",
+      submit: "Préparer le message",
+      copied:
+        "Ton message a été copié. Ouvre le profil GitHub pour joindre Khaled.",
+      sent: "Ton application de courriel est prête avec le message.",
+      missingEmail:
+        "Aucun courriel public n’a encore été ajouté; le message est donc copié.",
+      privacy: "Ce portfolio ne stocke aucune information.",
+      direct: "Contacter sur GitHub",
+    },
+    footer: {
+      availability: "Ouvert aux stages CO-OP · mai–décembre 2027",
+      source: "Conçu avec Next.js et TypeScript.",
+    },
+  },
+} satisfies Record<Language, unknown>;
+
+export const skillGroups: { title: LocalizedText; skills: Skill[] }[] = [
+  {
+    title: { en: "Programming", fr: "Programmation" },
+    skills: [
+      { name: "C#", level: "intermediate" },
+      { name: "Java", level: "intermediate" },
+      { name: "Kotlin", level: "intermediate" },
+      { name: "JavaScript", level: "intermediate" },
+      { name: "Python", level: "learning" },
+    ],
+  },
+  {
+    title: { en: "Web & mobile", fr: "Web et mobile" },
+    skills: [
+      { name: "HTML / CSS", level: "intermediate" },
+      { name: "React", level: "learning" },
+      { name: "Next.js", level: "learning" },
+      { name: "Android Studio", level: "intermediate" },
+      { name: "XML Views", level: "proficient" },
+    ],
+  },
+  {
+    title: { en: "Data & backend", fr: "Données et backend" },
+    skills: [
+      { name: "SQL", level: "intermediate" },
+      { name: "SQL Server", level: "intermediate" },
+      { name: "JSON", level: "proficient" },
+      { name: ".NET fundamentals", level: "intermediate" },
+      { name: "REST concepts", level: "learning" },
+    ],
+  },
+  {
+    title: { en: "Engineering tools", fr: "Outils d’ingénierie" },
+    skills: [
+      { name: "Git / GitHub", level: "intermediate" },
+      { name: "Visual Studio", level: "intermediate" },
+      { name: "VS Code", level: "proficient" },
+      { name: "SSMS", level: "intermediate" },
+      { name: "Unit testing", level: "intermediate" },
+    ],
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: "citehub",
+    title: "CitéHub",
+    eyebrow: {
+      en: "Campus resource management",
+      fr: "Gestion des ressources du campus",
+    },
+    summary: {
+      en: "A C# academic system for bookings, resources, conflict detection, and JSON persistence.",
+      fr: "Un système académique en C# pour les réservations, les ressources, les conflits horaires et la persistance JSON.",
+    },
+    description: {
+      en: "CitéHub models the main workflow of a campus reservation service: resources are registered, requests are validated, conflicts are detected, and data is saved in a structured format.",
+      fr: "CitéHub modélise le fonctionnement d’un service de réservation : les ressources sont enregistrées, les demandes validées, les conflits détectés et les données sauvegardées dans un format structuré.",
+    },
+    category: "dotnet",
+    status: "academic",
+    technologies: ["C#", ".NET", "JSON", "OOP", "Git"],
+    features: {
+      en: [
+        "Students, staff, and reservable resources",
+        "Booking, cancellation, and conflict rules",
+        "Priority handling and validation",
+        "JSON persistence and documentation",
+      ],
+      fr: [
+        "Étudiants, personnel et ressources réservables",
+        "Réservation, annulation et conflits",
+        "Priorités et validations",
+        "Persistance JSON et documentation",
+      ],
+    },
+    role: {
+      en: "Academic team project contribution focused on object design, business rules, and maintainable C# code.",
+      fr: "Contribution de projet académique axée sur la conception objet, les règles métier et un code C# maintenable.",
+    },
+    challenge: {
+      en: "Preventing two reservations from claiming the same resource and time while keeping the model easy to extend.",
+      fr: "Empêcher deux réservations de prendre la même ressource au même moment tout en gardant un modèle extensible.",
+    },
+    outcome: {
+      en: "A structured console prototype that demonstrates domain modeling, validation, and explicit persistence.",
+      fr: "Un prototype console structuré démontrant la modélisation, la validation et la persistance explicite.",
+    },
+    accent: "#6C8CFF",
+    code: "01",
+  },
+  {
+    id: "periodic-elements",
+    title: "Periodic Elements Explorer",
+    eyebrow: {
+      en: "Android · Kotlin · WebView",
+      fr: "Android · Kotlin · WebView",
+    },
+    summary: {
+      en: "A native Android grid that loads 119 supplied elements, shows six properties, and opens each Wikipedia page.",
+      fr: "Une grille Android native qui charge 119 éléments fournis, affiche six propriétés et ouvre chaque page Wikipédia.",
+    },
+    description: {
+      en: "This native Kotlin app reads a local JSON file from assets, builds a GridView with a custom BaseAdapter, opens a second activity, and displays the selected Wikipedia page inside a WebView.",
+      fr: "Cette application Kotlin native lit un fichier JSON depuis assets, construit un GridView avec BaseAdapter, ouvre une seconde activité et affiche la page Wikipédia choisie dans un WebView.",
+    },
+    category: "android",
+    status: "academic",
+    technologies: ["Kotlin", "Android", "BaseAdapter", "ConstraintLayout", "JSON"],
+    features: {
+      en: [
+        "Immediate loading from local JSON",
+        "GridView with six visible properties",
+        "Explicit Intent and Serializable transfer",
+        "Portrait and landscape layouts",
+      ],
+      fr: [
+        "Chargement immédiat depuis un JSON local",
+        "GridView avec six propriétés visibles",
+        "Intent explicite et transfert Serializable",
+        "Layouts portrait et paysage",
+      ],
+    },
+    role: {
+      en: "Implemented the complete app flow, layouts, menus, data handling, adapter, navigation, and WebView integration.",
+      fr: "Implémentation complète du parcours, des layouts, menus, données, adaptateur, navigation et intégration WebView.",
+    },
+    challenge: {
+      en: "Keeping the interface readable and functional in portrait and landscape while preserving the selected element after recreation.",
+      fr: "Garder l’interface lisible et fonctionnelle en portrait et paysage tout en conservant l’élément sélectionné après recréation.",
+    },
+    outcome: {
+      en: "A tested debug build with all 119 records, working menus, orientation support, and internal Wikipedia navigation.",
+      fr: "Une version de test fonctionnelle avec les 119 enregistrements, menus, orientation et navigation Wikipédia interne.",
+    },
+    accent: "#2DD4BF",
+    code: "02",
+  },
+  {
+    id: "snow-operations",
+    title: "Snow Operations",
+    eyebrow: {
+      en: "Relational data · SQL Server",
+      fr: "Données relationnelles · SQL Server",
+    },
+    summary: {
+      en: "A SQL coursework model for clients, contracts, storm events, operators, costs, and revenue.",
+      fr: "Un modèle SQL de cours pour les clients, contrats, tempêtes, opérateurs, coûts et revenus.",
+    },
+    description: {
+      en: "The project explores the database design of a snow-removal operation, from normalized entities and constraints to joins, grouping, and operational reporting.",
+      fr: "Le projet explore la conception d’une base de données de déneigement, des entités normalisées aux contraintes, jointures, regroupements et rapports.",
+    },
+    category: "sql",
+    status: "academic",
+    technologies: ["SQL Server", "T-SQL", "DDL", "Joins", "GROUP BY"],
+    features: {
+      en: [
+        "Client, contract, storm, and operator entities",
+        "Keys, constraints, and relationships",
+        "Operational joins and aggregate reports",
+        "Cost and revenue questions",
+      ],
+      fr: [
+        "Entités client, contrat, tempête et opérateur",
+        "Clés, contraintes et relations",
+        "Jointures et rapports agrégés",
+        "Questions de coûts et revenus",
+      ],
+    },
+    role: {
+      en: "Designed and queried relational structures using the concepts practiced in database labs.",
+      fr: "Conception et interrogation de structures relationnelles selon les notions pratiquées en laboratoire.",
+    },
+    challenge: {
+      en: "Keeping the schema aligned with real business rules and producing reports that remain readable.",
+      fr: "Aligner le schéma sur les règles métier et produire des rapports lisibles.",
+    },
+    outcome: {
+      en: "A strong foundation for a future ASP.NET Core dashboard with verified SQL questions and results.",
+      fr: "Une base solide pour un futur tableau de bord ASP.NET Core avec des requêtes SQL vérifiées.",
+    },
+    accent: "#F8B84E",
+    code: "03",
+  },
+  {
+    id: "portfolio",
+    title: "Developer Portfolio",
+    eyebrow: {
+      en: "Next.js · TypeScript · Accessibility",
+      fr: "Next.js · TypeScript · Accessibilité",
+    },
+    summary: {
+      en: "This bilingual, responsive portfolio with filtering, themes, GitHub data, a terminal, and a printable CV.",
+      fr: "Ce portfolio bilingue et adaptatif avec filtres, thèmes, données GitHub, terminal et CV imprimable.",
+    },
+    description: {
+      en: "The portfolio itself is a production-oriented web project: it combines content management, client interactions, live public API data, accessible components, and a print-ready resume.",
+      fr: "Le portfolio est lui-même un projet Web orienté production : contenu centralisé, interactions client, API publique, composants accessibles et CV imprimable.",
+    },
+    category: "web",
+    status: "complete",
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Motion"],
+    features: {
+      en: [
+        "French and English content",
+        "Dark and light themes",
+        "Project filters and case studies",
+        "Live GitHub profile and printable CV",
+      ],
+      fr: [
+        "Contenu français et anglais",
+        "Thèmes sombre et clair",
+        "Filtres et études de projet",
+        "Profil GitHub en direct et CV imprimable",
+      ],
+    },
+    role: {
+      en: "Designed the visual system, information architecture, interactions, accessibility, and deployment-ready project structure.",
+      fr: "Conception du système visuel, de l’architecture d’information, des interactions, de l’accessibilité et de la structure de déploiement.",
+    },
+    challenge: {
+      en: "Presenting real evidence in under 30 seconds without hiding incomplete or unverified information.",
+      fr: "Présenter des preuves réelles en moins de 30 secondes sans cacher les informations incomplètes ou non vérifiées.",
+    },
+    outcome: {
+      en: "A fast single-page portfolio that can grow with future projects, articles, certifications, and a configured contact address.",
+      fr: "Un portfolio rapide pouvant évoluer avec les futurs projets, articles, certifications et une adresse de contact configurée.",
+    },
+    accent: "#C084FC",
+    code: "04",
+  },
+  {
+    id: "jobtrack",
+    title: "JobTrack",
+    eyebrow: {
+      en: "Planned CO-OP workflow app",
+      fr: "Application CO-OP planifiée",
+    },
+    summary: {
+      en: "A planned application for organizing job applications, interviews, reminders, and outcomes.",
+      fr: "Une application prévue pour organiser candidatures, entrevues, rappels et résultats.",
+    },
+    description: {
+      en: "JobTrack is a future project concept kept visible in the roadmap without being presented as completed work.",
+      fr: "JobTrack est une idée de projet futur visible dans la feuille de route sans être présentée comme un travail terminé.",
+    },
+    category: "web",
+    status: "planned",
+    technologies: ["React", "ASP.NET Core", "PostgreSQL", "Authentication"],
+    features: {
+      en: [
+        "Application status workflow",
+        "Interview calendar and reminders",
+        "Recruiter notes and follow-ups",
+        "Personal conversion dashboard",
+      ],
+      fr: [
+        "Suivi du statut des candidatures",
+        "Calendrier et rappels d’entrevue",
+        "Notes recruteurs et suivis",
+        "Tableau de bord personnel",
+      ],
+    },
+    role: {
+      en: "Roadmap item planned as a complete full-stack student project.",
+      fr: "Projet de feuille de route prévu comme application étudiante full-stack complète.",
+    },
+    challenge: {
+      en: "Designing a workflow that is useful for students and simple enough to use every week.",
+      fr: "Concevoir un parcours utile aux étudiants et assez simple pour être utilisé chaque semaine.",
+    },
+    outcome: {
+      en: "A clearly marked next project rather than an invented completed product.",
+      fr: "Un prochain projet clairement identifié, plutôt qu’un produit terminé inventé.",
+    },
+    accent: "#3B82F6",
+    code: "05",
+  },
+];
