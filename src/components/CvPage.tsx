@@ -20,6 +20,7 @@ export default function CvPage() {
     "periodic-elements",
     "snow-operations",
     "portfolio",
+    "brevano",
   ]);
   const visibleProjects = projects.filter((project) => visibleProjectIds.has(project.id));
 

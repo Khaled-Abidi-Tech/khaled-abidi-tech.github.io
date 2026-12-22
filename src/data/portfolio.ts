@@ -82,7 +82,7 @@ export const copy = {
       contactTitle: "Have a project, a question, or a CO-OP opportunity?",
     },
     stats: [
-      { value: "6", label: "project case studies" },
+      { value: "7", label: "project case studies" },
       { value: "10+", label: "tools used in coursework" },
       { value: "FR · EN", label: "working languages" },
       { value: "2027", label: "CO-OP availability" },
@@ -179,7 +179,7 @@ export const copy = {
       welcome: "Portfolio shell ready. Type “help” to begin.",
       help: "Commands: help · skills · projects · contact · clear",
       skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
-      projects: "CitéHub · Periodic Elements · Snow Operations · Portfolio",
+      projects: "CitéHub · Periodic Elements · Snow Operations · BRÉVANO · Portfolio",
       contact: "GitHub: github.com/khaledabidi42-lgtm",
       unknown: "Command not found. Try “help”.",
     },
@@ -246,7 +246,7 @@ export const copy = {
       contactTitle: "Un projet, une question ou une occasion CO-OP ?",
     },
     stats: [
-      { value: "6", label: "études de projets" },
+      { value: "7", label: "études de projets" },
       { value: "10+", label: "outils utilisés en cours" },
       { value: "FR · EN", label: "langues de travail" },
       { value: "2027", label: "disponibilité CO-OP" },
@@ -343,7 +343,7 @@ export const copy = {
       welcome: "Terminal du portfolio prêt. Écris « help ».",
       help: "Commandes : help · skills · projects · contact · clear",
       skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
-      projects: "CitéHub · Éléments périodiques · Déneigement · Portfolio",
+      projects: "CitéHub · Éléments périodiques · Déneigement · BRÉVANO · Portfolio",
       contact: "GitHub : github.com/khaledabidi42-lgtm",
       unknown: "Commande inconnue. Essaie « help ».",
     },
@@ -699,6 +699,56 @@ export const projects: Project[] = [
     repositoryUrl: "https://github.com/khaledabidi42-lgtm/khaledabidi42-lgtm.github.io",
   },
   {
+    id: "brevano",
+    title: "BRÉVANO",
+    eyebrow: {
+      en: "Responsive café concept · Static web",
+      fr: "Concept de café adaptatif · Web statique",
+    },
+    summary: {
+      en: "A completed five-page café concept with a searchable menu, product quick views, and a persistent selection.",
+      fr: "Un concept de café terminé en cinq pages avec catalogue filtrable, fiches produit et sélection persistante.",
+    },
+    description: {
+      en: "BRÉVANO is a responsive HTML, CSS, and JavaScript demonstration for a Montréal café. It combines credited illustrative photography with clearly identified demo information, transparent CAD pricing, Bariolo-inspired references, and daily closing at 22:00.",
+      fr: "BRÉVANO est une démonstration adaptative en HTML, CSS et JavaScript pour un café montréalais. Elle associe des photos d’illustration créditées à des informations de démonstration explicites, des prix transparents en dollars canadiens, des références inspirées de Bariolo et une fermeture à 22 h chaque jour.",
+    },
+    category: "web",
+    status: "complete",
+    technologies: ["HTML", "CSS", "JavaScript", "localStorage"],
+    features: {
+      en: [
+        "Five static pages with responsive navigation",
+        "Menu filtering, text search, and product quick views",
+        "Persistent selection with quantities and copy-to-clipboard",
+        "Credited photos, mille-feuille, ice cream, and Bariolo-inspired references",
+        "Clearly marked demonstration hours, prices, and contact details",
+      ],
+      fr: [
+        "Cinq pages statiques avec navigation adaptative",
+        "Filtres, recherche textuelle et fiches produit rapides",
+        "Sélection persistante avec quantités et copie de la liste",
+        "Photos créditées, mille-feuille, glaces et références inspirées de Bariolo",
+        "Horaires, prix et coordonnées clairement indiqués comme démonstration",
+      ],
+    },
+    role: {
+      en: "Built the five-page information architecture, responsive presentation, catalogue interactions, quick views, and persistent selection.",
+      fr: "Conception de l’architecture sur cinq pages, de la présentation adaptative, des interactions du catalogue, des fiches rapides et de la sélection persistante.",
+    },
+    challenge: {
+      en: "Giving the concept a polished commercial feel while clearly separating public references, illustrations, demo contacts, and unconfirmed prices.",
+      fr: "Donner au concept une présentation commerciale soignée tout en distinguant clairement les références publiques, illustrations, contacts fictifs et prix à confirmer.",
+    },
+    outcome: {
+      en: "A complete responsive static site with a usable catalogue flow and explicit disclaimers; the local selection is not a confirmed order.",
+      fr: "Un site statique adaptatif complet avec un parcours de catalogue fonctionnel et des avertissements explicites; la sélection locale ne vaut pas commande confirmée.",
+    },
+    accent: "#D99A5B",
+    code: "07",
+    repositoryUrl: "https://github.com/Khaled-Abidi/Cafe-Ben-Yedder",
+  },
+  {
     id: "jobtrack",
     title: "JobTrack",
     eyebrow: {
@@ -743,6 +793,6 @@ export const projects: Project[] = [
       fr: "Un prochain projet clairement identifié, plutôt qu’un produit terminé inventé.",
     },
     accent: "#3B82F6",
-    code: "07",
+    code: "08",
   },
 ];
