@@ -48,16 +48,16 @@ Pushes to `main` run `.github/workflows/deploy.yml` and publish the portfolio to
 
 ## Optional contact configuration
 
-The portfolio intentionally does not invent a private email address or LinkedIn profile. To enable direct contact links, provide your own public values in `.env.local`:
+The supplied public LinkedIn profile is enabled by default: [Khaled Abidi](https://www.linkedin.com/in/khaled-abidi). The email address remains optional. To configure or override public contact values locally, use `.env.local`:
 
 ```dotenv
 NEXT_PUBLIC_CONTACT_EMAIL=your-public-email@example.com
-NEXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/your-profile
+NEXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/khaled-abidi
 ```
 
-For GitHub Pages, add the same `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_LINKEDIN_URL` names as repository Actions variables. The deployment workflow reads these public values and hides each contact link until its real value is available.
+For GitHub Pages, add the same `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_LINKEDIN_URL` names as repository Actions variables. The deployment workflow reads these public values; a missing or blank LinkedIn variable uses the default profile, and a missing email hides the email link.
 
-Without an email, the contact form prepares and copies the message for the visitor while linking to GitHub.
+Without an email, the contact form copies the message and links directly to LinkedIn. It never claims to send a message.
 
 ## Main files
 

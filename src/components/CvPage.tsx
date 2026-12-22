@@ -3,17 +3,22 @@
 import {
   ArrowLeft,
   Download,
+  ExternalLink,
   GitFork,
   MapPin,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { profile, projects } from "@/data/portfolio";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function CvPage() {
   const [language, setLanguage] = useState<"en" | "fr">("en");
   const isFrench = language === "fr";
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const visibleProjectIds = new Set([
     "citehub",
@@ -58,7 +63,9 @@ export default function CvPage() {
           </div>
           <div className="cv-header-meta">
             <span><MapPin aria-hidden="true" /> Ottawa, Ontario, Canada</span>
-            <span><GitFork aria-hidden="true" /> github.com/{profile.githubUser}</span>
+            <span><GitFork aria-hidden="true" /> <a href={profile.githubUrl} target="_blank" rel="noreferrer">github.com/{profile.githubUser}</a></span>
+            <span><ExternalLink aria-hidden="true" /> <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn · Khaled Abidi</a></span>
+            {profile.email ? <span><a href={`mailto:${profile.email}`}>{profile.email}</a></span> : null}
             <span><Sparkles aria-hidden="true" /> {isFrench ? "Stage CO-OP : mai–décembre 2027" : "CO-OP: May–December 2027"}</span>
           </div>
         </header>

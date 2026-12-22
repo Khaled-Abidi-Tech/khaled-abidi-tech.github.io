@@ -33,8 +33,8 @@ export const profile = {
   availability: "May – December 2027",
   githubUser: "khaledabidi42-lgtm",
   githubUrl: "https://github.com/khaledabidi42-lgtm",
-  linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || "https://www.linkedin.com/in/khaled-abidi",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
 };
 
 export const copy = {
@@ -180,7 +180,7 @@ export const copy = {
       help: "Commands: help · skills · projects · contact · clear",
       skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
       projects: "CitéHub · Periodic Elements · Snow Operations · BRÉVANO · Portfolio · CV Generator",
-      contact: "GitHub: github.com/khaledabidi42-lgtm",
+      contact: `LinkedIn: ${profile.linkedinUrl} · GitHub: ${profile.githubUrl}`,
       unknown: "Command not found. Try “help”.",
     },
     contact: {
@@ -188,14 +188,13 @@ export const copy = {
       email: "Work email",
       company: "Company",
       message: "Message",
-      submit: "Prepare message",
-      copied:
-        "Your message was copied. Open the GitHub profile to connect with Khaled.",
-      sent: "Your email application is ready with the message.",
-      missingEmail:
-        "A public email has not been added yet, so the message is copied instead.",
+      submit: "Open email draft",
+      copyMessage: "Copy message",
+      copied: "Message copied, not sent. Open LinkedIn and paste your message to contact Khaled.",
+      sent: "Your email application can open the draft. Review and send it to complete your message.",
+      copyFailed: "Couldn't copy the message. You can copy your text manually and contact Khaled on LinkedIn.",
       privacy: "No information is stored by this portfolio.",
-      direct: "Connect on GitHub",
+      direct: "Contact on LinkedIn",
     },
     footer: {
       availability: "Open to CO-OP opportunities · May–December 2027",
@@ -344,7 +343,7 @@ export const copy = {
       help: "Commandes : help · skills · projects · contact · clear",
       skills: "C# · Java · Kotlin · JavaScript · SQL · Android · Git",
       projects: "CitéHub · Éléments périodiques · Déneigement · BRÉVANO · Portfolio · Générateur de CV",
-      contact: "GitHub : github.com/khaledabidi42-lgtm",
+      contact: `LinkedIn : ${profile.linkedinUrl} · GitHub : ${profile.githubUrl}`,
       unknown: "Commande inconnue. Essaie « help ».",
     },
     contact: {
@@ -352,14 +351,13 @@ export const copy = {
       email: "Courriel professionnel",
       company: "Entreprise",
       message: "Message",
-      submit: "Préparer le message",
-      copied:
-        "Ton message a été copié. Ouvre le profil GitHub pour joindre Khaled.",
-      sent: "Ton application de courriel est prête avec le message.",
-      missingEmail:
-        "Aucun courriel public n’a encore été ajouté; le message est donc copié.",
+      submit: "Ouvrir le brouillon de courriel",
+      copyMessage: "Copier le message",
+      copied: "Message copié, mais non envoyé. Ouvrez LinkedIn et collez votre message pour joindre Khaled.",
+      sent: "Votre application de courriel peut ouvrir le brouillon. Vérifiez le message puis envoyez-le.",
+      copyFailed: "La copie a échoué. Vous pouvez copier votre texte manuellement et joindre Khaled sur LinkedIn.",
       privacy: "Ce portfolio ne stocke aucune information.",
-      direct: "Contacter sur GitHub",
+      direct: "Contacter sur LinkedIn",
     },
     footer: {
       availability: "Ouvert aux stages CO-OP · mai–décembre 2027",

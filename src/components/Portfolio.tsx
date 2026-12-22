@@ -351,7 +351,7 @@ function GitHubPanel({ language }: { language: Language }) {
 
 function ContactForm({ language }: { language: Language }) {
   const text = copy[language].contact;
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<"" | "sent" | "copied" | "copyFailed">("");
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -367,15 +367,15 @@ function ContactForm({ language }: { language: Language }) {
 
     if (profile.email) {
       window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus(text.sent);
+      setStatus("sent");
       return;
     }
 
     try {
       await navigator.clipboard.writeText(`${subject}\n\n${body}`);
-      setStatus(`${text.copied} ${text.missingEmail}`);
+      setStatus("copied");
     } catch {
-      setStatus(text.missingEmail);
+      setStatus("copyFailed");
     }
   };
 
@@ -402,11 +402,20 @@ function ContactForm({ language }: { language: Language }) {
       <div className="form-footer">
         <button className="button button-primary" type="submit">
           <Send aria-hidden="true" />
-          {text.submit}
+          {profile.email ? text.submit : text.copyMessage}
         </button>
         <span>{text.privacy}</span>
       </div>
-      {status ? <p className="form-status" role="status">{status}</p> : null}
+      {status ? (
+        <p className="form-status" role="status">
+          {text[status]}{" "}
+          {status !== "sent" ? (
+            <a className="text-link" href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+              {text.direct} <ArrowUpRight aria-hidden="true" />
+            </a>
+          ) : null}
+        </p>
+      ) : null}
     </form>
   );
 }
@@ -523,6 +532,9 @@ export default function Portfolio() {
                 <span><MapPin aria-hidden="true" /> {t.hero.location}</span>
                 <a href={profile.githubUrl} target="_blank" rel="noreferrer">
                   <GitFork aria-hidden="true" /> {t.nav.github}
+                </a>
+                <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+                  <ExternalLink aria-hidden="true" /> LinkedIn
                 </a>
               </div>
               <div className="hero-actions">
