@@ -12,8 +12,8 @@ import {
   CircleDot,
   Code2,
   Database,
+  Download,
   ExternalLink,
-  FileText,
   GitFork,
   GraduationCap,
   Mail,
@@ -30,9 +30,11 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import {
   copy,
+  learningPriorities,
   type Language,
   profile,
   projects,
+  roadmapProjects,
   type Project,
   skillGroups,
   type Skill,
@@ -190,6 +192,23 @@ function ProjectDialog({
             </div>
           </div>
 
+          {project.architecture || project.tests ? (
+            <div className="project-evidence-grid">
+              {project.architecture ? (
+                <div>
+                  <h4>{t.projectActions.architecture}</h4>
+                  <p>{project.architecture[language]}</p>
+                </div>
+              ) : null}
+              {project.tests ? (
+                <div>
+                  <h4>{t.projectActions.validation}</h4>
+                  <p>{project.tests[language]}</p>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
           <h4>{t.projectActions.features}</h4>
           <ul className="feature-list">
             {project.features[language].map((feature) => (
@@ -207,6 +226,12 @@ function ProjectDialog({
           </div>
 
           <div className="dialog-actions">
+            {project.demoUrl ? (
+              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="button button-primary">
+                <ExternalLink aria-hidden="true" />
+                {t.projectActions.demo}
+              </a>
+            ) : null}
             {project.repositoryUrl ? (
               <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className="button button-primary">
                 <GitFork aria-hidden="true" />
@@ -442,6 +467,7 @@ export default function Portfolio() {
     [t.nav.about, "#about"],
     [t.nav.skills, "#skills"],
     [t.nav.projects, "#projects"],
+    [t.nav.roadmap, "#roadmap"],
     [t.nav.journey, "#journey"],
     [t.nav.writing, "#notes"],
     [t.nav.contact, "#contact"],
@@ -530,10 +556,14 @@ export default function Portfolio() {
                   {t.hero.projectCta}
                   <ArrowDown aria-hidden="true" />
                 </a>
-                <Link className="button button-secondary" href="/cv">
-                  <FileText aria-hidden="true" />
+                <a
+                  className="button button-secondary"
+                  href={language === "fr" ? "/Khaled-Abidi-CV-FR.pdf" : "/Khaled-Abidi-CV.pdf"}
+                  download={language === "fr" ? "Khaled-Abidi-CV-FR.pdf" : "Khaled-Abidi-CV.pdf"}
+                >
+                  <Download aria-hidden="true" />
                   {t.hero.cvCta}
-                </Link>
+                </a>
                 <a className="button button-quiet" href="#contact">{t.hero.contactCta}</a>
               </div>
             </motion.div>
@@ -594,7 +624,7 @@ export default function Portfolio() {
                   <ArrowRight aria-hidden="true" />
                 </a>
                 <Link className="text-link" href="/cv">
-                  {t.hero.cvCta}
+                  {t.hero.cvPageCta}
                   <ExternalLink aria-hidden="true" />
                 </Link>
               </div>
@@ -651,6 +681,32 @@ export default function Portfolio() {
                 <i />
                 {t.skillLevels[level]}
               </span>
+            ))}
+          </div>
+          <div className="learning-focus-heading">
+            <span className="section-kicker">{t.section.focusEyebrow}</span>
+            <h3>{t.section.focusTitle}</h3>
+          </div>
+          <div className="learning-priority-grid">
+            {learningPriorities.map((item, index) => (
+              <motion.article
+                className={`learning-priority-card priority-${item.priority}`}
+                key={item.title.en}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.06 }}
+              >
+                <div className="learning-priority-topline">
+                  <span>0{index + 1}</span>
+                  <strong>{t.learningPriorities[item.priority]}</strong>
+                </div>
+                <h4>{item.title[language]}</h4>
+                <p>{item.body[language]}</p>
+                <div className="tag-list">
+                  {item.items.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
+              </motion.article>
             ))}
           </div>
         </section>
@@ -718,6 +774,66 @@ export default function Portfolio() {
           </motion.div>
         </section>
 
+        <section className="section-shell section-block roadmap-section" id="roadmap">
+          <motion.div className="section-heading" {...fadeUp}>
+            <div>
+              <span className="section-kicker">{t.section.roadmapEyebrow}</span>
+              <h2>{t.section.roadmapTitle}</h2>
+            </div>
+            <p>{t.section.roadmapBody}</p>
+          </motion.div>
+          <div className="roadmap-grid">
+            {roadmapProjects.map((project, index) => {
+              const icons = {
+                dotnet: <Server aria-hidden="true" />,
+                web: <Code2 aria-hidden="true" />,
+                data: <Database aria-hidden="true" />,
+                platform: <Braces aria-hidden="true" />,
+              };
+              return (
+                <motion.article
+                  className={`roadmap-card roadmap-${project.priority}`}
+                  key={project.id}
+                  style={{ "--roadmap-accent": project.accent } as React.CSSProperties}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.06 }}
+                >
+                  <div className="roadmap-card-top">
+                    <span className="roadmap-icon">{icons[project.category]}</span>
+                    <span className="roadmap-number">{project.code}</span>
+                  </div>
+                  <div className="roadmap-status-row">
+                    <span>{t.roadmapLabels.concept}</span>
+                    <strong>{t.roadmapLabels[project.priority]}</strong>
+                  </div>
+                  <span className="section-kicker">{project.eyebrow[language]}</span>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary[language]}</p>
+                  <div className="roadmap-problem">
+                    <small>{t.roadmapLabels.problem}</small>
+                    <p>{project.problem[language]}</p>
+                  </div>
+                  <div className="tag-list">
+                    {project.technologies.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+          <div className="roadmap-disclaimer">
+            <span aria-hidden="true" />
+            <p>
+              {language === "en"
+                ? "These concepts are intentionally separated from completed work. Public repositories, screenshots, tests, architecture, and live demos will be added only after each project is built."
+                : "Ces concepts sont volontairement séparés des travaux terminés. Dépôts publics, captures, tests, architecture et démos seront ajoutés seulement après leur réalisation."}
+            </p>
+          </div>
+        </section>
+
         <section className="section-shell section-block" id="journey">
           <motion.div className="section-heading" {...fadeUp}>
             <div>
@@ -755,8 +871,12 @@ export default function Portfolio() {
                   <span key={course}><ChevronRight aria-hidden="true" /> {course}</span>
                 ))}
               </div>
+              <div className="certification-note">
+                <BookOpen aria-hidden="true" />
+                <p>{t.education.certification}</p>
+              </div>
               <Link className="text-link" href="/cv">
-                {t.hero.cvCta}
+                {t.hero.cvPageCta}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             </motion.article>
@@ -769,7 +889,7 @@ export default function Portfolio() {
               <span className="section-kicker">{t.github.eyebrow}</span>
               <h2>{t.github.title}</h2>
               <p>{t.github.body}</p>
-              <TerminalPanel language={language} />
+              <TerminalPanel key={language} language={language} />
             </motion.div>
             <GitHubPanel language={language} />
           </div>
@@ -887,7 +1007,7 @@ export default function Portfolio() {
           <motion.button
             type="button"
             className="scroll-top"
-            aria-label="Back to top"
+            aria-label={language === "en" ? "Back to top" : "Retour en haut"}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}

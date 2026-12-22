@@ -9,15 +9,33 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { profile, projects } from "@/data/portfolio";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function CvPage() {
   const [language, setLanguage] = useState<"en" | "fr">("en");
   const isFrench = language === "fr";
 
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+      if (requestedLanguage === "en" || requestedLanguage === "fr") {
+        setLanguage(requestedLanguage);
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  const toggleLanguage = () => {
+    const nextLanguage = isFrench ? "en" : "fr";
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", nextLanguage);
+    window.history.replaceState({}, "", url);
+    setLanguage(nextLanguage);
+  };
+
   const visibleProjectIds = new Set([
     "citehub",
-    "periodic-elements",
     "snow-operations",
     "portfolio",
     "brevano",
@@ -33,7 +51,7 @@ export default function CvPage() {
           {isFrench ? "Retour au portfolio" : "Back to portfolio"}
         </Link>
         <div style={{ display: "flex", gap: 8 }}>
-          <button type="button" onClick={() => setLanguage(isFrench ? "en" : "fr")}>
+          <button type="button" onClick={toggleLanguage}>
             {isFrench ? "EN" : "FR"}
           </button>
           <a
@@ -69,14 +87,14 @@ export default function CvPage() {
               <h2>{isFrench ? "Profil" : "Profile"}</h2>
               <p>
                 {isFrench
-                  ? "Étudiant au Collège La Cité, intéressé par la programmation orientée objet, les applications Android, les bases de données et le développement Web."
-                  : "Collège La Cité student interested in object-oriented programming, Android applications, databases, and web development."}
+                  ? "Étudiant bilingue en programmation informatique au Collège La Cité. Je conçois des applications structurées en C#/.NET, SQL, Android et Web, avec une attention portée aux règles métier, aux tests et à la documentation."
+                  : "Bilingual Computer Programming student at Collège La Cité building structured C#/.NET, SQL, Android, and web applications with attention to business rules, testing, and documentation."}
               </p>
             </section>
             <section className="cv-section">
               <h2>{isFrench ? "Compétences" : "Skills"}</h2>
               <div className="cv-chips">
-                {["C#", "Java", "Kotlin", "JavaScript", "SQL", "Android", "HTML / CSS", "Git", "Next.js"].map((skill) => (
+                  {["C# / .NET", "Java", "Kotlin", "JavaScript", "TypeScript", "SQL Server", "Android", "React / Next.js", "HTML / CSS", "Git / GitHub"].map((skill) => (
                   <span key={skill}>{skill}</span>
                 ))}
               </div>
@@ -85,7 +103,7 @@ export default function CvPage() {
               <h2>{isFrench ? "Formation" : "Education"}</h2>
               <h3>Collège La Cité</h3>
               <p>{isFrench ? "Programmation informatique" : "Computer Programming"}</p>
-              <span>Ottawa, Ontario</span>
+              <span>{isFrench ? "Ottawa, Ontario · en cours" : "Ottawa, Ontario · in progress"}</span>
             </section>
             <section className="cv-section">
               <h2>{isFrench ? "Cours pertinents" : "Relevant courses"}</h2>
@@ -98,7 +116,7 @@ export default function CvPage() {
             </section>
             <section className="cv-section">
               <h2>{isFrench ? "Disponibilité" : "Availability"}</h2>
-              <p>{isFrench ? "Stage CO-OP de mai à décembre 2027." : "CO-OP placement from May to December 2027."}</p>
+              <p>{isFrench ? "Stage CO-OP de huit mois, de mai à décembre 2027, à Ottawa, Gatineau ou Kanata." : "Eight-month CO-OP placement from May to December 2027 in Ottawa, Gatineau, or Kanata."}</p>
             </section>
           </aside>
 
@@ -108,10 +126,24 @@ export default function CvPage() {
               {visibleProjects.map((project) => (
                 <div className="cv-project" key={project.id}>
                   <h3>{project.title}</h3>
-                  <strong>{project.technologies.join(" · ")}</strong>
+                  <div className="cv-project-meta">
+                    <strong>{project.technologies.join(" · ")}</strong>
+                    <span>
+                      {project.repositoryUrl ? (
+                        <a href={project.repositoryUrl} target="_blank" rel="noreferrer">
+                          {isFrench ? "Code" : "Source"}
+                        </a>
+                      ) : null}
+                      {project.demoUrl ? (
+                        <a href={project.demoUrl} target="_blank" rel="noreferrer">
+                          {isFrench ? "Démo" : "Live"}
+                        </a>
+                      ) : null}
+                    </span>
+                  </div>
                   <p>{project.summary[language]}</p>
                   <ul>
-                    {project.features[language].slice(0, 3).map((feature) => (
+                    {project.features[language].slice(0, 2).map((feature) => (
                       <li key={feature}>{feature}</li>
                     ))}
                   </ul>

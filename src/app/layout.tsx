@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Khaled Abidi | Software Developer & CO-OP Candidate",
   description:
-    "Bilingual portfolio of Khaled Abidi, a Computer Programming student at Collège La Cité in Ottawa, available for CO-OP from May to December 2027.",
+    "Bilingual EN/FR software portfolio for Khaled Abidi, a Computer Programming student in Ottawa building verified C#/.NET, SQL, Android, and web case studies. Available for CO-OP from May to December 2027.",
   applicationName: "Khaled Abidi Portfolio",
   authors: [{ name: "Khaled Abidi" }],
   keywords: [
@@ -34,14 +34,19 @@ export const metadata: Metadata = {
     "Ottawa",
     "Collège La Cité",
     "C#",
+    ".NET",
     "Android",
     "Kotlin",
     "SQL",
+    "SQL Server",
+    "React",
+    "Next.js",
+    "TypeScript",
   ],
   openGraph: {
     title: "Khaled Abidi | Software Developer",
     description:
-      "Computer Programming student in Ottawa, available for CO-OP from May to December 2027.",
+      "Bilingual C#/.NET, SQL, Android, and web case studies. Available for an Ottawa-area CO-OP from May to December 2027.",
     type: "website",
     locale: "en_CA",
     url: siteUrl,
