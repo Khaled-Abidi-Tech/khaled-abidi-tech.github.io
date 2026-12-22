@@ -746,7 +746,7 @@ export const projects: Project[] = [
     },
     accent: "#D99A5B",
     code: "07",
-    repositoryUrl: "https://github.com/Khaled-Abidi/Cafe-Ben-Yedder",
+    repositoryUrl: "https://github.com/khaledabidi42-lgtm/brevano-cafe",
   },
   {
     id: "jobtrack",
