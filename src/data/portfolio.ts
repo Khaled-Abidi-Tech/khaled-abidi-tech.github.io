@@ -26,7 +26,7 @@ export type Project = {
 };
 
 // Only accept a public Formspree form URL, not an email address or arbitrary endpoint.
-const configuredFormEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || "";
+const configuredFormEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || "https://formspree.io/f/xbgypogy";
 const formspreeEndpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(configuredFormEndpoint)
   ? configuredFormEndpoint
   : "";
