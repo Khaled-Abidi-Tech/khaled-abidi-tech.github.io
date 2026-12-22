@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Khaled Abidi | Software Developer & CO-OP Candidate",
   description:
-    "Bilingual EN/FR software portfolio for Khaled Abidi, a Computer Programming student in Ottawa building verified C#/.NET, SQL, Android, and web case studies. Available for CO-OP from May to December 2027.",
+    "Bilingual portfolio of Khaled Abidi, a Computer Programming student at Collège La Cité in Ottawa, available for CO-OP from May to December 2027.",
   applicationName: "Khaled Abidi Portfolio",
   authors: [{ name: "Khaled Abidi" }],
   keywords: [
@@ -34,38 +34,23 @@ export const metadata: Metadata = {
     "Ottawa",
     "Collège La Cité",
     "C#",
-    ".NET",
     "Android",
     "Kotlin",
     "SQL",
-    "SQL Server",
-    "React",
-    "Next.js",
-    "TypeScript",
   ],
   openGraph: {
     title: "Khaled Abidi | Software Developer",
     description:
-      "Bilingual C#/.NET, SQL, Android, and web case studies. Available for an Ottawa-area CO-OP from May to December 2027.",
+      "Computer Programming student in Ottawa, available for CO-OP from May to December 2027.",
     type: "website",
     locale: "en_CA",
     url: siteUrl,
-    siteName: "Khaled Abidi Portfolio",
-    images: [
-      {
-        url: "/social-card.png",
-        width: 1200,
-        height: 630,
-        alt: "Khaled Abidi software developer portfolio and CO-OP availability",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Khaled Abidi | Software Developer",
     description:
       "Bilingual portfolio, Android and SQL projects, and CO-OP availability for 2027.",
-    images: ["/social-card.png"],
   },
   robots: {
     index: true,

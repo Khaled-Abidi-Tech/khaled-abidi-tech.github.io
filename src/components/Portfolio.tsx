@@ -12,8 +12,8 @@ import {
   CircleDot,
   Code2,
   Database,
-  Download,
   ExternalLink,
+  FileText,
   GitFork,
   GraduationCap,
   Mail,
@@ -30,16 +30,14 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import {
   copy,
-  learningPriorities,
   type Language,
   profile,
   projects,
-  roadmapProjects,
   type Project,
   skillGroups,
   type Skill,
 } from "@/data/portfolio";
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 
 type Theme = "dark" | "light";
 
@@ -57,15 +55,6 @@ const fadeUp = {
   transition: { duration: 0.55, ease: "easeOut" as const },
 };
 
-const orderedProjects = [...projects].sort(
-  (a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99)
-    || Number(a.code) - Number(b.code),
-);
-
-const featuredProjects = orderedProjects.filter(
-  (project) => project.featuredOrder !== undefined,
-);
-
 function LanguageToggle({
   language,
   onChange,
@@ -74,10 +63,7 @@ function LanguageToggle({
   onChange: (language: Language) => void;
 }) {
   return (
-    <div
-      className="language-toggle"
-      aria-label={language === "en" ? "Language selector" : "Sélecteur de langue"}
-    >
+    <div className="language-toggle" aria-label="Language selector">
       <button
         type="button"
         className={language === "en" ? "active" : ""}
@@ -123,88 +109,6 @@ function ProjectMark({ project }: { project: Project }) {
   );
 }
 
-function FeaturedProjectVisual({
-  project,
-  language,
-}: {
-  project: Project;
-  language: Language;
-}) {
-  if (project.previewImage) {
-    return (
-      <div
-        className="featured-project-visual featured-project-preview"
-        role="img"
-        aria-label={language === "en"
-          ? `Public live demo preview for ${project.title}`
-          : `Aperçu de la démonstration publique de ${project.title}`}
-        style={{ backgroundImage: `url(${project.previewImage})` }}
-      >
-        <span className="featured-live-badge">
-          <CircleDot aria-hidden="true" />
-          {language === "en" ? "Live demo capture" : "Capture de la démo"}
-        </span>
-      </div>
-    );
-  }
-
-  if (project.id === "citehub") {
-    return (
-      <div
-        className="featured-project-visual architecture-preview"
-        role="img"
-        aria-label={language === "en"
-          ? "CitéHub architecture from resources and reservations to validation and JSON persistence"
-          : "Architecture de CitéHub, des ressources et réservations à la validation et à la persistance JSON"}
-      >
-        <div className="visual-window-bar">
-          <span />
-          <span />
-          <span />
-          <strong>{language === "en" ? "CitéHub architecture" : "Architecture CitéHub"}</strong>
-        </div>
-        <div className="architecture-flow">
-          <span>{language === "en" ? "Resource" : "Ressource"}</span>
-          <ArrowRight aria-hidden="true" />
-          <span>{language === "en" ? "Reservation" : "Réservation"}</span>
-          <ArrowRight aria-hidden="true" />
-          <span>{language === "en" ? "Conflict rules" : "Règles de conflit"}</span>
-          <ArrowRight aria-hidden="true" />
-          <span>JSON</span>
-        </div>
-        <div className="visual-code">
-          <span>{language === "en" ? "Validate(request)" : "Valider(requête)"}</span>
-          <span>{language === "en" ? "→ conflict check" : "→ contrôle du conflit"}</span>
-          <span>{language === "en" ? "→ persist state" : "→ sauvegarde de l’état"}</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className="featured-project-visual sql-preview"
-      role="img"
-      aria-label={language === "en"
-        ? "Snow Operations relational model and aggregate SQL report"
-        : "Modèle relationnel et rapport SQL agrégé de Snow Operations"}
-    >
-      <div className="sql-entities">
-        <span>Clients</span>
-        <span>{language === "en" ? "Contracts" : "Contrats"}</span>
-        <span>{language === "en" ? "Storm events" : "Événements météo"}</span>
-        <span>{language === "en" ? "Operators" : "Opérateurs"}</span>
-      </div>
-      <div className="sql-query">
-        <small>{language === "en" ? "SQL report preview" : "Aperçu du rapport SQL"}</small>
-        <code>SELECT storm_id, <strong>SUM(cost)</strong></code>
-        <code>FROM operations</code>
-        <code>GROUP BY storm_id;</code>
-      </div>
-    </div>
-  );
-}
-
 function SkillPill({ skill }: { skill: Skill }) {
   return (
     <span className={`skill-pill skill-${skill.level}`}>
@@ -224,50 +128,16 @@ function ProjectDialog({
   onClose: () => void;
 }) {
   const t = copy[language];
-  const dialogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const pageShell = document.querySelector<HTMLElement>(".site-shell");
-    const previousOverflow = document.body.style.overflow;
-
-    pageShell?.setAttribute("aria-hidden", "true");
-    if (pageShell) pageShell.inert = true;
-
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-        return;
-      }
-
-      if (event.key !== "Tab" || !dialogRef.current) return;
-      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
-        "a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])",
-      ));
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      if (event.key === "Escape") onClose();
     };
-
     document.body.style.overflow = "hidden";
-    dialogRef.current?.querySelector<HTMLElement>(".dialog-close")?.focus();
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
-      if (pageShell) {
-        pageShell.inert = false;
-        pageShell.removeAttribute("aria-hidden");
-      }
-      previouslyFocused?.focus();
     };
   }, [onClose]);
 
@@ -282,12 +152,10 @@ function ProjectDialog({
       }}
     >
       <motion.article
-        ref={dialogRef}
         className="project-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
-        aria-describedby="project-dialog-description"
         initial={{ opacity: 0, y: 28, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -297,6 +165,7 @@ function ProjectDialog({
           className="icon-button dialog-close"
           onClick={onClose}
           aria-label={t.projectActions.close}
+          autoFocus
         >
           <X aria-hidden="true" />
         </button>
@@ -304,7 +173,7 @@ function ProjectDialog({
         <div className="dialog-body">
           <span className="section-kicker">{project.eyebrow[language]}</span>
           <h3 id="project-dialog-title">{project.title}</h3>
-          <p className="dialog-lead" id="project-dialog-description">{project.description[language]}</p>
+          <p className="dialog-lead">{project.description[language]}</p>
 
           <div className="project-dialog-grid">
             <div>
@@ -320,23 +189,6 @@ function ProjectDialog({
               <p>{project.outcome[language]}</p>
             </div>
           </div>
-
-          {project.architecture || project.tests ? (
-            <div className="project-evidence-grid">
-              {project.architecture ? (
-                <div>
-                  <h4>{t.projectActions.architecture}</h4>
-                  <p>{project.architecture[language]}</p>
-                </div>
-              ) : null}
-              {project.tests ? (
-                <div>
-                  <h4>{t.projectActions.validation}</h4>
-                  <p>{project.tests[language]}</p>
-                </div>
-              ) : null}
-            </div>
-          ) : null}
 
           <h4>{t.projectActions.features}</h4>
           <ul className="feature-list">
@@ -355,12 +207,6 @@ function ProjectDialog({
           </div>
 
           <div className="dialog-actions">
-            {project.demoUrl ? (
-              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="button button-primary">
-                <ExternalLink aria-hidden="true" />
-                {t.projectActions.demo}
-              </a>
-            ) : null}
             {project.repositoryUrl ? (
               <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className="button button-primary">
                 <GitFork aria-hidden="true" />
@@ -506,7 +352,6 @@ function GitHubPanel({ language }: { language: Language }) {
 function ContactForm({ language }: { language: Language }) {
   const text = copy[language].contact;
   const [status, setStatus] = useState("");
-  const [manualMessage, setManualMessage] = useState("");
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -520,22 +365,17 @@ function ContactForm({ language }: { language: Language }) {
       String(form.get("message") || ""),
     ].join("\n");
 
-    const preparedMessage = `${subject}\n\n${body}`;
-
     if (profile.email) {
       window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setManualMessage("");
       setStatus(text.sent);
       return;
     }
 
     try {
-      await navigator.clipboard.writeText(preparedMessage);
-      setManualMessage("");
+      await navigator.clipboard.writeText(`${subject}\n\n${body}`);
       setStatus(`${text.copied} ${text.missingEmail}`);
     } catch {
-      setManualMessage(preparedMessage);
-      setStatus(text.copyFailed);
+      setStatus(text.missingEmail);
     }
   };
 
@@ -567,17 +407,6 @@ function ContactForm({ language }: { language: Language }) {
         <span>{text.privacy}</span>
       </div>
       {status ? <p className="form-status" role="status">{status}</p> : null}
-      {manualMessage ? (
-        <label className="manual-message">
-          <span>{text.manualCopy}</span>
-          <textarea
-            readOnly
-            value={manualMessage}
-            rows={8}
-            onFocus={(event) => event.currentTarget.select()}
-          />
-        </label>
-      ) : null}
     </form>
   );
 }
@@ -592,7 +421,7 @@ export default function Portfolio() {
   const t = copy[language];
 
   const filteredProjects = useMemo(
-    () => orderedProjects.filter((project) => filter === "all" || project.category === filter),
+    () => projects.filter((project) => filter === "all" || project.category === filter),
     [filter],
   );
 
@@ -613,28 +442,19 @@ export default function Portfolio() {
     [t.nav.about, "#about"],
     [t.nav.skills, "#skills"],
     [t.nav.projects, "#projects"],
-    [t.nav.roadmap, "#roadmap"],
     [t.nav.journey, "#journey"],
     [t.nav.writing, "#notes"],
     [t.nav.contact, "#contact"],
   ];
 
   return (
-    <>
-      <div className="site-shell">
+    <div className="site-shell">
       <header className="site-header">
-        <a
-          className="brand"
-          href="#top"
-          aria-label={language === "en" ? "K Khaled. home" : "K Khaled. accueil"}
-        >
+        <a className="brand" href="#top" aria-label="Khaled Abidi home">
           <span className="brand-mark">K</span>
           <span>Khaled<span className="brand-dot">.</span></span>
         </a>
-        <nav
-          className="desktop-nav"
-          aria-label={language === "en" ? "Main navigation" : "Navigation principale"}
-        >
+        <nav className="desktop-nav" aria-label="Main navigation">
           {navItems.map(([label, href]) => (
             <a href={href} key={href}>{label}</a>
           ))}
@@ -645,11 +465,7 @@ export default function Portfolio() {
             type="button"
             className="icon-button"
             onClick={() => setTheme((value) => (value === "dark" ? "light" : "dark"))}
-            aria-label={
-              theme === "dark"
-                ? (language === "en" ? "Use light theme" : "Utiliser le thème clair")
-                : (language === "en" ? "Use dark theme" : "Utiliser le thème sombre")
-            }
+            aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}
           >
             {theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
           </button>
@@ -658,7 +474,7 @@ export default function Portfolio() {
             className="icon-button mobile-menu-button"
             onClick={() => setMenuOpen((value) => !value)}
             aria-expanded={menuOpen}
-            aria-label={language === "en" ? "Toggle menu" : "Afficher ou masquer le menu"}
+            aria-label="Toggle menu"
           >
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
@@ -670,7 +486,7 @@ export default function Portfolio() {
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              aria-label={language === "en" ? "Mobile navigation" : "Navigation mobile"}
+              aria-label="Mobile navigation"
             >
               {navItems.map(([label, href]) => (
                 <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>
@@ -714,14 +530,10 @@ export default function Portfolio() {
                   {t.hero.projectCta}
                   <ArrowDown aria-hidden="true" />
                 </a>
-                <a
-                  className="button button-secondary"
-                  href={language === "fr" ? "/Khaled-Abidi-CV-FR.pdf" : "/Khaled-Abidi-CV.pdf"}
-                  download={language === "fr" ? "Khaled-Abidi-CV-FR.pdf" : "Khaled-Abidi-CV.pdf"}
-                >
-                  <Download aria-hidden="true" />
+                <Link className="button button-secondary" href="/cv">
+                  <FileText aria-hidden="true" />
                   {t.hero.cvCta}
-                </a>
+                </Link>
                 <a className="button button-quiet" href="#contact">{t.hero.contactCta}</a>
               </div>
             </motion.div>
@@ -776,21 +588,13 @@ export default function Portfolio() {
                   ? "I am looking for an eight-month CO-OP placement in Ottawa, Gatineau, or Kanata where I can contribute, learn from a team, and deliver dependable work."
                   : "Je cherche un stage CO-OP de huit mois à Ottawa, Gatineau ou Kanata afin de contribuer, d’apprendre avec une équipe et de livrer un travail fiable."}
               </p>
-              <div className="about-strengths" aria-label={language === "en" ? "Working strengths" : "Forces professionnelles"}>
-                {t.section.aboutStrengths.map((strength) => (
-                  <span key={strength}>
-                    <Check aria-hidden="true" />
-                    {strength}
-                  </span>
-                ))}
-              </div>
               <div className="about-links">
                 <a className="text-link" href="#contact">
                   {t.hero.contactCta}
                   <ArrowRight aria-hidden="true" />
                 </a>
                 <Link className="text-link" href="/cv">
-                  {t.hero.cvPageCta}
+                  {t.hero.cvCta}
                   <ExternalLink aria-hidden="true" />
                 </Link>
               </div>
@@ -838,10 +642,6 @@ export default function Portfolio() {
                 <div className="skill-list">
                   {group.skills.map((skill) => <SkillPill skill={skill} key={skill.name} />)}
                 </div>
-                <div className="skill-evidence">
-                  <span>{language === "en" ? "Evidence in" : "Preuves dans"}</span>
-                  <p>{group.evidence[language]}</p>
-                </div>
               </motion.article>
             ))}
           </div>
@@ -851,32 +651,6 @@ export default function Portfolio() {
                 <i />
                 {t.skillLevels[level]}
               </span>
-            ))}
-          </div>
-          <div className="learning-focus-heading">
-            <span className="section-kicker">{t.section.focusEyebrow}</span>
-            <h3>{t.section.focusTitle}</h3>
-          </div>
-          <div className="learning-priority-grid">
-            {learningPriorities.map((item, index) => (
-              <motion.article
-                className={`learning-priority-card priority-${item.priority}`}
-                key={item.title.en}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.06 }}
-              >
-                <div className="learning-priority-topline">
-                  <span>0{index + 1}</span>
-                  <strong>{t.learningPriorities[item.priority]}</strong>
-                </div>
-                <h4>{item.title[language]}</h4>
-                <p>{item.body[language]}</p>
-                <div className="tag-list">
-                  {item.items.map((skill) => <span key={skill}>{skill}</span>)}
-                </div>
-              </motion.article>
             ))}
           </div>
         </section>
@@ -889,41 +663,7 @@ export default function Portfolio() {
             </div>
             <p>{t.section.projectsBody}</p>
           </motion.div>
-
-          <div className="featured-showcase">
-            <div className="featured-showcase-heading">
-              <div>
-                <span className="section-kicker">{t.section.featuredEyebrow}</span>
-                <h3>{t.section.featuredTitle}</h3>
-              </div>
-              <p>{t.section.featuredBody}</p>
-            </div>
-            <div className="featured-projects-grid">
-              {featuredProjects.map((project, index) => (
-                <motion.article
-                  className="featured-project-card"
-                  key={project.id}
-                  style={{ "--featured-accent": project.accent } as React.CSSProperties}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.06 }}
-                >
-                  <FeaturedProjectVisual project={project} language={language} />
-                  <div className="featured-project-copy">
-                    <span>{project.highlight?.[language] ?? project.eyebrow[language]}</span>
-                    <h4>{project.title}</h4>
-                    <button type="button" onClick={() => setSelectedProject(project)}>
-                      {t.projectActions.details}
-                      <ArrowUpRight aria-hidden="true" />
-                    </button>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-
-          <div className="filter-bar" role="group" aria-label={language === "en" ? "Project filters" : "Filtres des projets"}>
+          <div className="filter-bar" role="group" aria-label="Project filters">
             {Object.entries(t.projectFilters).map(([key, label]) => (
               <button
                 type="button"
@@ -978,66 +718,6 @@ export default function Portfolio() {
           </motion.div>
         </section>
 
-        <section className="section-shell section-block roadmap-section" id="roadmap">
-          <motion.div className="section-heading" {...fadeUp}>
-            <div>
-              <span className="section-kicker">{t.section.roadmapEyebrow}</span>
-              <h2>{t.section.roadmapTitle}</h2>
-            </div>
-            <p>{t.section.roadmapBody}</p>
-          </motion.div>
-          <div className="roadmap-grid">
-            {roadmapProjects.map((project, index) => {
-              const icons = {
-                dotnet: <Server aria-hidden="true" />,
-                web: <Code2 aria-hidden="true" />,
-                data: <Database aria-hidden="true" />,
-                platform: <Braces aria-hidden="true" />,
-              };
-              return (
-                <motion.article
-                  className={`roadmap-card roadmap-${project.priority}`}
-                  key={project.id}
-                  style={{ "--roadmap-accent": project.accent } as React.CSSProperties}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.06 }}
-                >
-                  <div className="roadmap-card-top">
-                    <span className="roadmap-icon">{icons[project.category]}</span>
-                    <span className="roadmap-number">{project.code}</span>
-                  </div>
-                  <div className="roadmap-status-row">
-                    <span>{t.roadmapLabels.concept}</span>
-                    <strong>{t.roadmapLabels[project.priority]}</strong>
-                  </div>
-                  <span className="section-kicker">{project.eyebrow[language]}</span>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary[language]}</p>
-                  <div className="roadmap-problem">
-                    <small>{t.roadmapLabels.problem}</small>
-                    <p>{project.problem[language]}</p>
-                  </div>
-                  <div className="tag-list">
-                    {project.technologies.map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-          <div className="roadmap-disclaimer">
-            <span aria-hidden="true" />
-            <p>
-              {language === "en"
-                ? "These concepts are intentionally separated from completed work. Public repositories, screenshots, tests, architecture, and live demos will be added only after each project is built."
-                : "Ces concepts sont volontairement séparés des travaux terminés. Dépôts publics, captures, tests, architecture et démos seront ajoutés seulement après leur réalisation."}
-            </p>
-          </div>
-        </section>
-
         <section className="section-shell section-block" id="journey">
           <motion.div className="section-heading" {...fadeUp}>
             <div>
@@ -1075,12 +755,8 @@ export default function Portfolio() {
                   <span key={course}><ChevronRight aria-hidden="true" /> {course}</span>
                 ))}
               </div>
-              <div className="certification-note">
-                <BookOpen aria-hidden="true" />
-                <p>{t.education.certification}</p>
-              </div>
               <Link className="text-link" href="/cv">
-                {t.hero.cvPageCta}
+                {t.hero.cvCta}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             </motion.article>
@@ -1093,7 +769,7 @@ export default function Portfolio() {
               <span className="section-kicker">{t.github.eyebrow}</span>
               <h2>{t.github.title}</h2>
               <p>{t.github.body}</p>
-              <TerminalPanel key={language} language={language} />
+              <TerminalPanel language={language} />
             </motion.div>
             <GitHubPanel language={language} />
           </div>
@@ -1121,15 +797,10 @@ export default function Portfolio() {
                 <span>{note.topic}</span>
                 <h3>{note.title}</h3>
                 <p>{note.summary}</p>
-                <details className="note-details">
-                  <summary>
-                    {language === "en" ? "Read technical note" : "Lire la note technique"}
-                    <ArrowRight aria-hidden="true" />
-                  </summary>
-                  <div className="note-body">
-                    {note.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                  </div>
-                </details>
+                <a href="#contact">
+                  {language === "en" ? "Ask me about it" : "Me poser une question"}
+                  <ArrowRight aria-hidden="true" />
+                </a>
               </motion.article>
             ))}
           </div>
@@ -1202,11 +873,21 @@ export default function Portfolio() {
       </footer>
 
       <AnimatePresence>
+        {selectedProject ? (
+          <ProjectDialog
+            project={selectedProject}
+            language={language}
+            onClose={() => setSelectedProject(null)}
+          />
+        ) : null}
+      </AnimatePresence>
+
+      <AnimatePresence>
         {showTop ? (
           <motion.button
             type="button"
             className="scroll-top"
-            aria-label={language === "en" ? "Back to top" : "Retour en haut"}
+            aria-label="Back to top"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
@@ -1216,17 +897,6 @@ export default function Portfolio() {
           </motion.button>
         ) : null}
       </AnimatePresence>
-      </div>
-
-      <AnimatePresence>
-        {selectedProject ? (
-          <ProjectDialog
-            project={selectedProject}
-            language={language}
-            onClose={() => setSelectedProject(null)}
-          />
-        ) : null}
-      </AnimatePresence>
-    </>
+    </div>
   );
 }
