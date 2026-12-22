@@ -51,7 +51,8 @@ export const copy = {
       eyebrow: "Available for Co-op",
       period: "May – December 2027",
       greeting: "Hi, I'm",
-      role: "Software developer in progress.",
+      role:
+        "Software Developer | Computer Programming Student | Seeking CO-OP May–December 2027",
       intro:
         "Computer Programming student at Collège La Cité, building clear, reliable software across mobile, desktop, data, and the web.",
       location: "Ottawa, Ontario, Canada",
@@ -214,7 +215,8 @@ export const copy = {
       eyebrow: "Disponible en stage CO-OP",
       period: "mai – décembre 2027",
       greeting: "Bonjour, je suis",
-      role: "Développeur logiciel en formation.",
+      role:
+        "Développeur logiciel | Étudiant en programmation informatique | Recherche un stage CO-OP mai–décembre 2027",
       intro:
         "Étudiant en programmation informatique au Collège La Cité. Je construis des logiciels clairs et fiables sur mobile, ordinateur, données et Web.",
       location: "Ottawa, Ontario, Canada",

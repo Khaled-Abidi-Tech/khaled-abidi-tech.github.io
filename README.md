@@ -48,6 +48,8 @@ NEXT_PUBLIC_CONTACT_EMAIL=your-public-email@example.com
 NEXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/your-profile
 ```
 
+For GitHub Pages, add the same `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_LINKEDIN_URL` names as repository Actions variables. The deployment workflow reads these public values and hides each contact link until its real value is available.
+
 Without an email, the contact form prepares and copies the message for the visitor while linking to GitHub.
 
 ## Main files

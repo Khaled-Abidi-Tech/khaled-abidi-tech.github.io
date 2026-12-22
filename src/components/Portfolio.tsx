@@ -16,6 +16,7 @@ import {
   FileText,
   GitFork,
   GraduationCap,
+  Mail,
   MapPin,
   Menu,
   Moon,
@@ -820,6 +821,26 @@ export default function Portfolio() {
                   </span>
                   <ArrowUpRight aria-hidden="true" />
                 </a>
+                {profile.linkedinUrl ? (
+                  <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
+                    <ExternalLink aria-hidden="true" />
+                    <span>
+                      <small>LinkedIn</small>
+                      {language === "en" ? "View my profile" : "Voir mon profil"}
+                    </span>
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ) : null}
+                {profile.email ? (
+                  <a href={`mailto:${profile.email}`}>
+                    <Mail aria-hidden="true" />
+                    <span>
+                      <small>{language === "en" ? "Email" : "Courriel"}</small>
+                      {profile.email}
+                    </span>
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ) : null}
                 <div className="contact-location">
                   <MapPin aria-hidden="true" />
                   <span>
