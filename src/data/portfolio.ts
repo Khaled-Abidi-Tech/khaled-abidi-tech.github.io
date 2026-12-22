@@ -130,7 +130,7 @@ export const copy = {
         body: "Built coursework around object-oriented programming, Android, data, testing, version control, and technical documentation.",
       },
       {
-        date: "Ongoing",
+        date: "May 2026 – Present",
         title: "Computer Programming student",
         company: "Collège La Cité",
         body: "Developing a broad foundation in programming, software analysis, databases, mobile applications, and quality assurance.",
@@ -299,7 +299,7 @@ export const copy = {
         body: "Projets autour de la programmation orientée objet, Android, des données, des tests, de Git et de la documentation technique.",
       },
       {
-        date: "En cours",
+        date: "Mai 2026 – En cours",
         title: "Étudiant en programmation informatique",
         company: "Collège La Cité",
         body: "Développement d’une base solide en programmation, analyse logicielle, bases de données, applications mobiles et assurance qualité.",
@@ -580,8 +580,8 @@ export const projects: Project[] = [
       fr: "Android · Kotlin · WebView",
     },
     summary: {
-      en: "A native Android grid that loads 119 supplied elements, shows six properties, and opens each Wikipedia page.",
-      fr: "Une grille Android native qui charge 119 éléments fournis, affiche six propriétés et ouvre chaque page Wikipédia.",
+      en: "A native Android grid that loads 119 supplied records, shows six properties, and opens each Wikipedia page.",
+      fr: "Une grille Android native qui charge 119 enregistrements fournis, affiche six propriétés et ouvre chaque page Wikipédia.",
     },
     description: {
       en: "This native Kotlin app reads a local JSON file from assets, builds a GridView with a custom BaseAdapter, opens a second activity, and displays the selected Wikipedia page inside a WebView.",

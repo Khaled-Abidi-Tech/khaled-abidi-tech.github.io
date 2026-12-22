@@ -10,7 +10,7 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 - Authentic project screenshots, simplified technical diagrams, and a professional profile portrait
 - Live public GitHub profile data
 - Interactive terminal and privacy-first contact form
-- Responsive CV page with English and French one-page PDFs
+- Responsive CV page with English and French one-page PDFs, plus single-column ATS-friendly versions; language selection persists between the portfolio and CV
 - Metadata, sitemap, robots rules, and custom icon
 - Static export deployed automatically to GitHub Pages
 
@@ -72,3 +72,6 @@ When configured, the form submits to Formspree and shows a confirmation only aft
 - `src/app/globals.css` - responsive, dark/light, and print styles
 - `public/Khaled-Abidi-CV.pdf` - English CV
 - `public/Khaled-Abidi-CV-FR.pdf` - French CV
+- `public/Khaled-Abidi-CV-ATS.pdf` - English single-column ATS-friendly CV
+- `public/Khaled-Abidi-CV-ATS-FR.pdf` - French single-column ATS-friendly CV
+- `src/data/cv.ts` - bilingual CV content and approved public CV contact

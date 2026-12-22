@@ -38,6 +38,7 @@ import {
   type Skill,
 } from "@/data/portfolio";
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import { usePortfolioLanguage } from "@/hooks/usePortfolioLanguage";
 
 type Theme = "dark" | "light";
 
@@ -542,7 +543,7 @@ function ContactForm({ language }: { language: Language }) {
 }
 
 export default function Portfolio() {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = usePortfolioLanguage();
   const [theme, setTheme] = useState<Theme>("dark");
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("all");

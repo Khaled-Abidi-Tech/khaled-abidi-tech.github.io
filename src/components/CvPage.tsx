@@ -1,34 +1,22 @@
 "use client";
 
-import {
-  ArrowLeft,
-  Download,
-  ExternalLink,
-  GitFork,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+import { ArrowLeft, Download, ExternalLink, GitFork, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
-import { profile, projects } from "@/data/portfolio";
-import { useEffect, useState } from "react";
+import { profile } from "@/data/portfolio";
+import { cvCopy, cvEmail, cvPortfolioUrl } from "@/data/cv";
+import { usePortfolioLanguage } from "@/hooks/usePortfolioLanguage";
+import { useEffect } from "react";
 
 export default function CvPage() {
-  const [language, setLanguage] = useState<"en" | "fr">("en");
+  const [language, setLanguage] = usePortfolioLanguage();
   const isFrench = language === "fr";
+  const t = cvCopy[language];
+  const pdf = isFrench ? "Khaled-Abidi-CV-FR.pdf" : "Khaled-Abidi-CV.pdf";
+  const atsPdf = isFrench ? "Khaled-Abidi-CV-ATS-FR.pdf" : "Khaled-Abidi-CV-ATS.pdf";
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
-
-  const visibleProjectIds = new Set([
-    "citehub",
-    "periodic-elements",
-    "snow-operations",
-    "portfolio",
-    "brevano",
-    "khaled-cv-generator",
-  ]);
-  const visibleProjects = projects.filter((project) => visibleProjectIds.has(project.id));
 
   return (
     <main className="cv-page">
@@ -37,16 +25,18 @@ export default function CvPage() {
           <ArrowLeft aria-hidden="true" />
           {isFrench ? "Retour au portfolio" : "Back to portfolio"}
         </Link>
-        <div style={{ display: "flex", gap: 8 }}>
-          <button type="button" onClick={() => setLanguage(isFrench ? "en" : "fr")}>
-            {isFrench ? "EN" : "FR"}
-          </button>
-          <a
-            href={isFrench ? "/Khaled-Abidi-CV-FR.pdf" : "/Khaled-Abidi-CV.pdf"}
-            download={isFrench ? "Khaled-Abidi-CV-FR.pdf" : "Khaled-Abidi-CV.pdf"}
-          >
+        <div className="cv-toolbar-actions">
+          <div className="cv-language" role="group" aria-label={isFrench ? "Langue du CV" : "CV language"}>
+            <button type="button" lang="en" aria-pressed={!isFrench} onClick={() => setLanguage("en")}>EN</button>
+            <button type="button" lang="fr" aria-pressed={isFrench} onClick={() => setLanguage("fr")}>FR</button>
+          </div>
+          <a className="cv-download-primary" href={`/${pdf}`} download={pdf}>
             <Download aria-hidden="true" />
-            {isFrench ? "Télécharger le PDF" : "Download PDF"}
+            {isFrench ? "CV PDF" : "Resume PDF"}
+          </a>
+          <a href={`/${atsPdf}`} download={atsPdf} title={isFrench ? "Version à une colonne pour les candidatures en ligne" : "Single-column version for online applications"}>
+            <Download aria-hidden="true" />
+            {isFrench ? "CV ATS" : "ATS resume"}
           </a>
         </div>
       </div>
@@ -55,86 +45,55 @@ export default function CvPage() {
         <header className="cv-header">
           <div>
             <h1>{profile.name}</h1>
-            <p>
-              {isFrench
-                ? "Étudiant en programmation informatique · Développeur logiciel"
-                : "Computer Programming Student · Software Developer"}
-            </p>
+            <p>{t.title}</p>
+            <p className="cv-availability">{t.location}</p>
           </div>
           <div className="cv-header-meta">
-            <span><MapPin aria-hidden="true" /> Ottawa, Ontario, Canada</span>
-            <span><GitFork aria-hidden="true" /> <a href={profile.githubUrl} target="_blank" rel="noreferrer">github.com/{profile.githubUser}</a></span>
+            <span><Mail aria-hidden="true" /> <a href={`mailto:${cvEmail}`}>{cvEmail}</a></span>
+            <span><MapPin aria-hidden="true" /> Ottawa · Kanata · Gatineau</span>
+            <span><ExternalLink aria-hidden="true" /> <a href={cvPortfolioUrl}>Portfolio</a></span>
+            <span><GitFork aria-hidden="true" /> <a href={profile.githubUrl} target="_blank" rel="noreferrer">GitHub</a></span>
             <span><ExternalLink aria-hidden="true" /> <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn · Khaled Abidi</a></span>
-            {profile.email ? <span><a href={`mailto:${profile.email}`}>{profile.email}</a></span> : null}
-            <span><Sparkles aria-hidden="true" /> {isFrench ? "Stage CO-OP : mai–décembre 2027" : "CO-OP: May–December 2027"}</span>
           </div>
         </header>
 
         <div className="cv-layout">
           <aside>
             <section className="cv-section">
-              <h2>{isFrench ? "Profil" : "Profile"}</h2>
-              <p>
-                {isFrench
-                  ? "Étudiant au Collège La Cité, intéressé par la programmation orientée objet, les applications Android, les bases de données et le développement Web."
-                  : "Collège La Cité student interested in object-oriented programming, Android applications, databases, and web development."}
-              </p>
+              <h2>{t.sections.profile}</h2>
+              <p>{t.summary}</p>
             </section>
             <section className="cv-section">
-              <h2>{isFrench ? "Compétences" : "Skills"}</h2>
-              <div className="cv-chips">
-                {["C#", "Java", "Kotlin", "JavaScript", "SQL", "Android", "HTML / CSS", "Git", "Next.js"].map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
-            </section>
-            <section className="cv-section">
-              <h2>{isFrench ? "Formation" : "Education"}</h2>
-              <h3>Collège La Cité</h3>
-              <p>{isFrench ? "Programmation informatique" : "Computer Programming"}</p>
-              <span>Ottawa, Ontario</span>
-            </section>
-            <section className="cv-section">
-              <h2>{isFrench ? "Cours pertinents" : "Relevant courses"}</h2>
-              <ul>
-                <li>{isFrench ? "Programmation orientée objet" : "Object-oriented programming"}</li>
-                <li>{isFrench ? "Développement Android" : "Android development"}</li>
-                <li>{isFrench ? "Bases de données relationnelles" : "Relational databases"}</li>
-                <li>{isFrench ? "Assurance qualité logicielle" : "Software quality assurance"}</li>
-              </ul>
-            </section>
-            <section className="cv-section">
-              <h2>{isFrench ? "Disponibilité" : "Availability"}</h2>
-              <p>{isFrench ? "Stage CO-OP de mai à décembre 2027." : "CO-OP placement from May to December 2027."}</p>
-            </section>
-          </aside>
-
-          <div>
-            <section className="cv-section">
-              <h2>{isFrench ? "Projets sélectionnés" : "Selected projects"}</h2>
-              {visibleProjects.map((project) => (
-                <div className="cv-project" key={project.id}>
-                  <h3>{project.title}</h3>
-                  <strong>{project.technologies.join(" · ")}</strong>
-                  <p>{project.summary[language]}</p>
-                  <ul>
-                    {project.features[language].slice(0, 3).map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
+              <h2>{t.sections.skills}</h2>
+              {t.skills.map((skill) => (
+                <div className="cv-skill-group" key={skill.title}>
+                  <h3>{skill.title}</h3>
+                  <p>{skill.body}</p>
                 </div>
               ))}
             </section>
             <section className="cv-section">
-              <h2>{isFrench ? "Approche de travail" : "Working approach"}</h2>
-              <ul>
-                <li>{isFrench ? "Comprendre le problème avant de coder." : "Understand the problem before coding."}</li>
-                <li>{isFrench ? "Décomposer les fonctionnalités en responsabilités claires." : "Break features into clear responsibilities."}</li>
-                <li>{isFrench ? "Valider les entrées, les erreurs et les changements d’état." : "Validate inputs, errors, and state changes."}</li>
-                <li>{isFrench ? "Documenter les décisions et tester le résultat." : "Document decisions and test the result."}</li>
-              </ul>
+              <h2>{t.sections.education}</h2>
+              <h3>{t.education}</h3>
+              <p>{t.edu_detail}</p>
+              <p>{t.courses}</p>
             </section>
-          </div>
+            <section className="cv-section">
+              <h2>{t.sections.languages}</h2>
+              {t.languages.split(" | ").map((item) => <p key={item}>{item}</p>)}
+            </section>
+          </aside>
+
+          <section className="cv-section">
+            <h2>{t.sections.projects}</h2>
+            {t.projects.map((project) => (
+              <div className="cv-project" key={project.title}>
+                <h3>{project.url ? <a href={project.url} target="_blank" rel="noreferrer">{project.title}</a> : project.title}</h3>
+                <strong>{project.tech}</strong>
+                <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+              </div>
+            ))}
+          </section>
         </div>
       </article>
     </main>
