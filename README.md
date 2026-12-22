@@ -57,7 +57,11 @@ NEXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/khaled-abidi
 
 For GitHub Pages, add the same `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_LINKEDIN_URL` names as repository Actions variables. The deployment workflow reads these public values; a missing or blank LinkedIn variable uses the default profile, and a missing email hides the email link.
 
-Without an email, the contact form copies the message and links directly to LinkedIn. It never claims to send a message.
+For direct message submission without displaying the recipient's email address, create a form in [Formspree](https://formspree.io/), verify the recipient address, and copy the form endpoint from its Integration tab.
+
+Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in `.env.local` for local development and as a GitHub Actions repository variable for GitHub Pages. Its value must be the form-specific URL provided by Formspree (not an email address). Run the deployment workflow again after configuring the variable.
+
+When configured, the form submits to Formspree and shows a confirmation only after a successful HTTP response. With no Formspree endpoint, it opens an email draft if a public email is configured, or copies the message and links directly to LinkedIn. It never claims that a copied message was sent.
 
 ## Main files
 

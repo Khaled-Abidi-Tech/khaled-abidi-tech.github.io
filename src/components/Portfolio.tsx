@@ -351,11 +351,38 @@ function GitHubPanel({ language }: { language: Language }) {
 
 function ContactForm({ language }: { language: Language }) {
   const text = copy[language].contact;
-  const [status, setStatus] = useState<"" | "sent" | "copied" | "copyFailed">("");
+  const [status, setStatus] = useState<"" | "sent" | "copied" | "copyFailed" | "delivered" | "deliveryFailed" | "rateLimited">("");
+  const [isSending, setIsSending] = useState(false);
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    if (isSending) return;
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    setStatus("");
+
+    if (profile.formspreeEndpoint) {
+      setIsSending(true);
+      try {
+        const response = await fetch(profile.formspreeEndpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: form,
+        });
+        if (response.ok) {
+          setStatus("delivered");
+          formElement.reset();
+        } else {
+          setStatus(response.status === 429 ? "rateLimited" : "deliveryFailed");
+        }
+      } catch {
+        setStatus("deliveryFailed");
+      } finally {
+        setIsSending(false);
+      }
+      return;
+    }
+
     const subject = `${form.get("company") || form.get("name")} — ${form.get("name")}`;
     const body = [
       `${text.name}: ${form.get("name")}`,
@@ -380,7 +407,7 @@ function ContactForm({ language }: { language: Language }) {
   };
 
   return (
-    <form className="contact-form" onSubmit={submit}>
+    <form className="contact-form" onSubmit={submit} aria-busy={isSending}>
       <div className="field-row">
         <label>
           <span>{text.name}</span>
@@ -400,16 +427,22 @@ function ContactForm({ language }: { language: Language }) {
         <textarea name="message" rows={6} required />
       </label>
       <div className="form-footer">
-        <button className="button button-primary" type="submit">
+        <button className="button button-primary" type="submit" disabled={isSending}>
           <Send aria-hidden="true" />
-          {profile.email ? text.submit : text.copyMessage}
+          {isSending
+            ? text.sending
+            : profile.formspreeEndpoint
+              ? text.sendMessage
+              : profile.email
+                ? text.submit
+                : text.copyMessage}
         </button>
-        <span>{text.privacy}</span>
+        <span>{profile.formspreeEndpoint ? text.formspreePrivacy : text.privacy}</span>
       </div>
       {status ? (
         <p className="form-status" role="status">
           {text[status]}{" "}
-          {status !== "sent" ? (
+          {status !== "sent" && status !== "delivered" ? (
             <a className="text-link" href={profile.linkedinUrl} target="_blank" rel="noreferrer">
               {text.direct} <ArrowUpRight aria-hidden="true" />
             </a>

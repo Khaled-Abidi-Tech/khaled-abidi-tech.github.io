@@ -25,6 +25,12 @@ export type Project = {
   repositoryUrl?: string;
 };
 
+// Only accept a public Formspree form URL, not an email address or arbitrary endpoint.
+const configuredFormEndpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() || "";
+const formspreeEndpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(configuredFormEndpoint)
+  ? configuredFormEndpoint
+  : "";
+
 export const profile = {
   name: "Khaled Abidi",
   shortName: "Khaled.",
@@ -35,6 +41,7 @@ export const profile = {
   githubUrl: "https://github.com/khaledabidi42-lgtm",
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || "https://www.linkedin.com/in/khaled-abidi",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
+  formspreeEndpoint,
 };
 
 export const copy = {
@@ -189,6 +196,12 @@ export const copy = {
       company: "Company",
       message: "Message",
       submit: "Open email draft",
+      sendMessage: "Send message",
+      sending: "Sending…",
+      delivered: "Your message has been submitted. Thank you for reaching out!",
+      deliveryFailed: "Your message could not be submitted. Please try again or contact Khaled on LinkedIn.",
+      rateLimited: "Too many requests. Please try again later or contact Khaled on LinkedIn.",
+      formspreePrivacy: "Your contact details and message are processed by Formspree to forward your inquiry.",
       copyMessage: "Copy message",
       copied: "Message copied, not sent. Open LinkedIn and paste your message to contact Khaled.",
       sent: "Your email application can open the draft. Review and send it to complete your message.",
@@ -352,6 +365,12 @@ export const copy = {
       company: "Entreprise",
       message: "Message",
       submit: "Ouvrir le brouillon de courriel",
+      sendMessage: "Envoyer le message",
+      sending: "Envoi en cours…",
+      delivered: "Votre message a été transmis. Merci de votre intérêt !",
+      deliveryFailed: "Votre message n’a pas pu être transmis. Réessayez ou contactez Khaled sur LinkedIn.",
+      rateLimited: "Trop de demandes. Réessayez plus tard ou contactez Khaled sur LinkedIn.",
+      formspreePrivacy: "Vos coordonnées et votre message sont traités par Formspree pour transmettre votre demande.",
       copyMessage: "Copier le message",
       copied: "Message copié, mais non envoyé. Ouvrez LinkedIn et collez votre message pour joindre Khaled.",
       sent: "Votre application de courriel peut ouvrir le brouillon. Vérifiez le message puis envoyez-le.",
