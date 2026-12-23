@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type { FormEvent } from "react";
 import { usePortfolioLanguage } from "@/hooks/usePortfolioLanguage";
 import styles from "./jobtrack.module.css";
@@ -120,7 +121,7 @@ export default function JobTrack() {
   return (
     <main className={styles.root}>
       <header className={styles.header}>
-        <a href="/" className={styles.back}>← {t.home}</a>
+        <Link href="/" prefetch={false} className={styles.back}>← {t.home}</Link>
         <div className={styles.languages} aria-label="Language / Langue">
           {(["en","fr"] as const).map(lang => <button key={lang} type="button" aria-pressed={language === lang} onClick={() => setLanguage(lang)}>{lang.toUpperCase()}</button>)}
         </div>
