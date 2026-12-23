@@ -1,0 +1,12 @@
+# Optional anonymous public demo API, no storage of visitor applications.
+services:
+  - type: web
+    name: khaled-jobtrack-demo-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./projects/jobtrack/api/Dockerfile
+    dockerContext: ./projects/jobtrack/api
+    healthCheckPath: /health
+    envVars:
+      - key: JobTrack__Mode
+        value: PublicDemo

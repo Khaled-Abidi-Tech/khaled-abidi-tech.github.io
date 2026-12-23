@@ -49,3 +49,10 @@ Prototype bilingue assisté par IA pour suivre les candidatures CO-OP : ajout, �
 | DELETE | /applications/{id} | Remove entry |
 
 See the GitHub Actions quality workflow for build and smoke-test results.
+
+
+## Optional public API — no sign-in / API publique sans compte
+
+The root `render.yaml` deploys **public-demo mode only**, a free Docker web service with read-only fictional examples. It does not connect to PostgreSQL, accept visitor applications, or expose local CRUD. No database or paid resource is required. To enable the optional sample import after deployment, set the GitHub Pages repository variable `NEXT_PUBLIC_JOBTRACK_DEMO_API_URL` to the actual HTTPS Render service origin and rebuild. Browser entries are never transmitted to this service; PostgreSQL CRUD is still local-only.
+
+Le mode public ne conserve aucune candidature et ne nécessite aucun compte. Il sert uniquement des exemples fictifs. Les vraies candidatures restent dans le navigateur ou dans l'instance PostgreSQL locale. Créer le service Render nécessite un compte d'hébergement autorisé; aucun compte JobTrack n'est requis. Le service gratuit peut se mettre en veille.

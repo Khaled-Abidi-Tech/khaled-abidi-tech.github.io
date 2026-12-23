@@ -27,7 +27,6 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Link from "next/link";
 import {
   copy,
@@ -46,15 +45,7 @@ type Theme = "dark" | "light";
 type GitHubProfile = {
   avatar_url: string;
   public_repos: number;
-  followers: number;
   updated_at: string;
-};
-
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.55, ease: "easeOut" as const },
 };
 
 function LanguageToggle({
@@ -272,25 +263,21 @@ function ProjectDialog({
   }, [onClose]);
 
   return (
-    <motion.div
+    <div
       className="dialog-backdrop"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <motion.article
+      <article
         className="project-dialog"
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
         aria-describedby="project-dialog-description"
-        initial={{ opacity: 0, y: 28, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 16, scale: 0.98 }}
+
       >
         <button
           type="button"
@@ -380,8 +367,8 @@ function ProjectDialog({
             </button>
           </div>
         </div>
-      </motion.article>
-    </motion.div>
+      </article>
+    </div>
   );
 }
 
@@ -451,10 +438,11 @@ function GitHubPanel({ language }: { language: Language }) {
   const text = copy[language].github;
   const [data, setData] = useState<GitHubProfile | null>(null);
   const [failed, setFailed] = useState(false);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`https://api.github.com/users/${profile.githubUser}`, {
+    const loadProfile = () => fetch(`https://api.github.com/users/${profile.githubUser}`, {
       signal: controller.signal,
       headers: { Accept: "application/vnd.github+json" },
     })
@@ -466,11 +454,18 @@ function GitHubPanel({ language }: { language: Language }) {
       .catch((error: unknown) => {
         if (!(error instanceof DOMException && error.name === "AbortError")) setFailed(true);
       });
-    return () => controller.abort();
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        void loadProfile();
+      }
+    }, { rootMargin: "250px" });
+    if (panelRef.current) observer.observe(panelRef.current);
+    return () => { observer.disconnect(); controller.abort(); };
   }, []);
 
   return (
-    <motion.aside className="github-card" {...fadeUp}>
+    <aside ref={panelRef} className="github-card">
       <div className="github-topline">
         <span className="github-logo">
           <GitFork aria-hidden="true" />
@@ -490,10 +485,6 @@ function GitHubPanel({ language }: { language: Language }) {
             <span>{text.repos}</span>
           </div>
           <div>
-            <strong>{data.followers}</strong>
-            <span>{text.followers}</span>
-          </div>
-          <div>
             <strong>{new Date(data.updated_at).getFullYear()}</strong>
             <span>{text.updated}</span>
           </div>
@@ -503,7 +494,7 @@ function GitHubPanel({ language }: { language: Language }) {
         {text.open}
         <ArrowUpRight aria-hidden="true" />
       </a>
-    </motion.aside>
+    </aside>
   );
 }
 
@@ -659,14 +650,11 @@ export default function Portfolio() {
   ];
 
   const renderProject = (project: Project) => (
-    <motion.article
-                  layout
+    <article
+
                   className="project-card"
                   key={project.id}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.28 }}
+
                 >
                   <ProjectMark project={project} language={language} />
                   <div className="project-card-body">
@@ -702,11 +690,11 @@ export default function Portfolio() {
                       ) : null}
                     </div>
                   </div>
-                </motion.article>
+                </article>
   );
 
   return (
-    <MotionConfig reducedMotion="user">
+    
     <div className="site-shell">
       <a className="skip-link" href="#main-content">{language === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <header className="site-header">
@@ -739,29 +727,27 @@ export default function Portfolio() {
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
-        <AnimatePresence>
+        
           {menuOpen ? (
-            <motion.nav
+            <nav
               className="mobile-nav"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
+
               aria-label={language === "fr" ? "Navigation mobile" : "Mobile navigation"}
             >
               {navItems.map(([label, href]) => (
                 <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>
               ))}
-            </motion.nav>
+            </nav>
           ) : null}
-        </AnimatePresence>
+        
       </header>
 
       <main id="main-content" tabIndex={-1}>
         <section className="hero section-shell" id="top">
           <div className="hero-grid">
-            <motion.div
+            <div
               className="hero-copy"
-              initial={false}
+
             >
               <div className="availability-badge">
                 <span className="status-dot" />
@@ -791,7 +777,7 @@ export default function Portfolio() {
                   {t.hero.projectCta}
                   <ArrowDown aria-hidden="true" />
                 </a>
-                <Link className="button button-secondary" href="/cv">
+                <Link prefetch={false} className="button button-secondary" href="/cv">
                   <FileText aria-hidden="true" />
                   {t.hero.cvCta}
                 </Link>
@@ -800,11 +786,11 @@ export default function Portfolio() {
               <a className="text-link hero-ats-link" href={language === "fr" ? "/Khaled-Abidi-CV-ATS-FR.pdf" : "/Khaled-Abidi-CV-ATS.pdf"} download>
                 <Download aria-hidden="true" /> {t.hero.atsCta}
               </a>
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               className="hero-visual"
-              initial={false}
+
             >
               <div className="visual-grid" aria-hidden="true" />
               <div className="profile-card">
@@ -830,7 +816,7 @@ export default function Portfolio() {
               <div className="floating-chip chip-kotlin"><Smartphone /> Kotlin</div>
               <div className="floating-chip chip-sql"><Database /> SQL</div>
               <div className="floating-chip chip-dotnet"><Braces /> C#</div>
-            </motion.div>
+            </div>
           </div>
           <a className="scroll-cue" href="#about">
             <span>{language === "en" ? "Scroll to discover" : "Défiler pour découvrir"}</span>
@@ -839,7 +825,7 @@ export default function Portfolio() {
         </section>
 
         <section className="section-shell section-block" id="about">
-          <motion.div className="section-grid about-grid" {...fadeUp}>
+          <div className="section-grid about-grid">
             <div>
               <span className="section-kicker">{t.section.aboutEyebrow}</span>
               <h2>{t.section.aboutTitle}</h2>
@@ -856,38 +842,35 @@ export default function Portfolio() {
                   {t.hero.contactCta}
                   <ArrowRight aria-hidden="true" />
                 </a>
-                <Link className="text-link" href="/cv">
+                <Link prefetch={false} className="text-link" href="/cv">
                   {t.hero.cvCta}
                   <ExternalLink aria-hidden="true" />
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
           <div className="stats-grid">
-            {t.stats.map((stat, index) => (
-              <motion.div
+            {t.stats.map((stat) => (
+              <div
                 className="stat-card"
                 key={stat.label}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
+
               >
                 <strong>{stat.value}</strong>
                 <span>{stat.label}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
 
         <section className="section-shell section-block" id="projects">
-          <motion.div className="section-heading" {...fadeUp}>
+          <div className="section-heading">
             <div>
               <span className="section-kicker">{t.section.projectsEyebrow}</span>
               <h2>{filter === "all" ? t.section.projectsTitle : t.section.filteredProjects}</h2>
             </div>
             <p>{t.section.projectsBody}</p>
-          </motion.div>
+          </div>
           <div className="filter-bar" role="group" aria-label={language === "fr" ? "Filtres des projets" : "Project filters"}>
             {Object.entries(t.projectFilters).map(([key, label]) => (
               <button
@@ -901,17 +884,17 @@ export default function Portfolio() {
               </button>
             ))}
           </div>
-          <motion.div layout className={`projects-grid ${filter === "all" ? "featured-projects-grid" : ""}`}>
-            <AnimatePresence mode="popLayout">
+          <div className={`projects-grid ${filter === "all" ? "featured-projects-grid" : ""}`}>
+            
               {(filter === "all" ? featuredProjects : filteredProjects).map(renderProject)}
-            </AnimatePresence>
-          </motion.div>
+            
+          </div>
           {filter === "all" && otherProjects.length > 0 ? (
             <div className="more-projects">
               <h3 className="projects-subheading">{t.section.moreProjects}</h3>
-              <motion.div layout className="projects-grid">
-                <AnimatePresence mode="popLayout">{otherProjects.map(renderProject)}</AnimatePresence>
-              </motion.div>
+              <div className="projects-grid">
+                {otherProjects.map(renderProject)}
+              </div>
             </div>
           ) : null}
           {filter === "all" && plannedProjects.length > 0 ? (
@@ -937,22 +920,19 @@ export default function Portfolio() {
         </section>
 
         <section className="section-shell section-block" id="skills">
-          <motion.div className="section-heading" {...fadeUp}>
+          <div className="section-heading">
             <div>
               <span className="section-kicker">{t.section.skillsEyebrow}</span>
               <h2>{t.section.skillsTitle}</h2>
             </div>
             <p>{t.section.skillsBody}</p>
-          </motion.div>
+          </div>
           <div className="skills-grid">
-            {skillGroups.map((group, index) => (
-              <motion.article
+            {skillGroups.map((group) => (
+              <article
                 className="skill-card"
                 key={group.title.en}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.06 }}
+
               >
                 <div className="skill-heading">
                   <span>0{index + 1}</span>
@@ -961,7 +941,7 @@ export default function Portfolio() {
                 <div className="skill-list">
                   {group.skills.map((skill) => <SkillPill skill={skill} key={skill.name} />)}
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
           <div className="skill-legend">
@@ -975,32 +955,29 @@ export default function Portfolio() {
         </section>
 
         <section className="section-shell section-block" id="journey">
-          <motion.div className="section-heading" {...fadeUp}>
+          <div className="section-heading">
             <div>
               <span className="section-kicker">{t.section.journeyEyebrow}</span>
               <h2>{t.section.journeyTitle}</h2>
             </div>
-          </motion.div>
+          </div>
           <div className="journey-grid">
             <div className="timeline">
-              {t.experience.map((item, index) => (
-                <motion.article
+              {t.experience.map((item) => (
+                <article
                   className="timeline-item"
                   key={`${item.date}-${item.title}`}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
+
                 >
                   <span className="timeline-dot" />
                   <div className="timeline-date">{item.date}</div>
                   <h3>{item.title}</h3>
                   <span className="timeline-company">{item.company}</span>
                   <p>{item.body}</p>
-                </motion.article>
+                </article>
               ))}
             </div>
-            <motion.article className="education-card" {...fadeUp}>
+            <article className="education-card">
               <div className="education-icon"><GraduationCap aria-hidden="true" /></div>
               <span className="section-kicker">{language === "en" ? "Education" : "Formation"}</span>
               <h3>{t.education.school}</h3>
@@ -1011,33 +988,33 @@ export default function Portfolio() {
                   <span key={course}><ChevronRight aria-hidden="true" /> {course}</span>
                 ))}
               </div>
-              <Link className="text-link" href="/cv">
+              <Link prefetch={false} className="text-link" href="/cv">
                 {t.hero.cvCta}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
-            </motion.article>
+            </article>
           </div>
         </section>
 
         <section className="section-shell section-block github-section">
           <div className="github-layout">
-            <motion.div {...fadeUp}>
+            <div>
               <span className="section-kicker">{t.github.eyebrow}</span>
               <h2>{t.github.title}</h2>
               <p>{t.github.body}</p>
               <TerminalPanel language={language} />
-            </motion.div>
+            </div>
             <GitHubPanel language={language} />
           </div>
         </section>
 
         <section className="section-shell section-block" id="notes">
-          <motion.div className="section-heading" {...fadeUp}>
+          <div className="section-heading">
             <div>
               <span className="section-kicker">{t.section.notesEyebrow}</span>
               <h2>{t.section.notesTitle}</h2>
             </div>
-          </motion.div>
+          </div>
           <div className="notes-grid">
             {t.notes.map((note) => (
               <article className="note-card" key={note.id} id={note.id}>
@@ -1071,7 +1048,7 @@ export default function Portfolio() {
 
         <section className="contact-section" id="contact">
           <div className="section-shell contact-grid">
-            <motion.div className="contact-copy" {...fadeUp}>
+            <div className="contact-copy">
               <span className="section-kicker">{t.section.contactEyebrow}</span>
               <h2>{t.section.contactTitle}</h2>
               <p>
@@ -1116,10 +1093,10 @@ export default function Portfolio() {
                   </span>
                 </div>
               </div>
-            </motion.div>
-            <motion.div {...fadeUp}>
+            </div>
+            <div>
               <ContactForm language={language} />
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>
@@ -1135,7 +1112,6 @@ export default function Portfolio() {
         </div>
       </footer>
 
-      <AnimatePresence>
         {selectedProject ? (
           <ProjectDialog
             project={selectedProject}
@@ -1143,24 +1119,20 @@ export default function Portfolio() {
             onClose={closeProject}
           />
         ) : null}
-      </AnimatePresence>
 
-      <AnimatePresence>
         {showTop ? (
-          <motion.button
+          <button
             type="button"
             className="scroll-top"
             aria-label={language === "fr" ? "Retour en haut" : "Back to top"}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
+
             onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
           >
             <ArrowUp aria-hidden="true" />
-          </motion.button>
+          </button>
         ) : null}
-      </AnimatePresence>
+      
     </div>
-    </MotionConfig>
+    
   );
 }

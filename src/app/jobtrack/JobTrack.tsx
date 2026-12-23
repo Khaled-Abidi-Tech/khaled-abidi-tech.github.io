@@ -16,12 +16,15 @@ const initial: Entry[] = [
 const storageKey = "jobtrack-v1";
 const api = process.env.NEXT_PUBLIC_JOBTRACK_API_URL?.replace(/\/$/, "") ?? "";
 const localApi = api === "http://localhost:5088" || api === "http://127.0.0.1:5088" ? api : "";
+const configuredDemoApi = process.env.NEXT_PUBLIC_JOBTRACK_DEMO_API_URL?.replace(/\/$/, "") ?? "";
+// Only GET synthetic samples from a configured HTTPS Render service; never transmit local entries.
+const demoApi = /^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(configuredDemoApi) ? configuredDemoApi : "";
 const words = {
   en: {
-    home:"Back to portfolio", title:"JobTrack", tagline:"Your co-op applications, organized.", demo:"Interactive prototype · AI-assisted", local:"Browser-only demo. Sample companies are fictional. Changes stay in this browser; do not enter sensitive information.", api:"Local API mode. Data is stored in your local PostgreSQL database. Not for shared or public use.", failed:"Unable to save or load entries. Please try again.", total:"Total", active:"Active", interviews:"Interviews", offers:"Offers", newEntry:"Add application", edit:"Edit application", company:"Company", role:"Role", status:"Status", deadline:"Deadline", nextAction:"Next action", save:"Save application", add:"Add application", cancel:"Cancel", applications:"Applications", search:"Search company or role", all:"All statuses", empty:"No matching applications.", remove:"Delete", editButton:"Edit", confirm:"Delete this application?", noDate:"No deadline", loading:"Loading…", source:"Source and local API setup", saved:"Saved", applied:"Applied", interview:"Interview", offer:"Offer", closed:"Closed", storage:"Browser storage is unavailable. Changes may be lost when you leave.", noAction:"No next action"
+    home:"Back to portfolio", title:"JobTrack", tagline:"Your co-op applications, organized.", demo:"Interactive prototype · AI-assisted", local:"Browser-only demo. Sample companies are fictional. Changes stay in this browser; do not enter sensitive information.", api:"Local API mode. Data is stored in your local PostgreSQL database. Not for shared or public use.", failed:"Unable to save or load entries. Please try again.", total:"Total", active:"Active", interviews:"Interviews", offers:"Offers", newEntry:"Add application", edit:"Edit application", company:"Company", role:"Role", status:"Status", deadline:"Deadline", nextAction:"Next action", save:"Save application", add:"Add application", cancel:"Cancel", applications:"Applications", search:"Search company or role", all:"All statuses", empty:"No matching applications.", remove:"Delete", editButton:"Edit", confirm:"Delete this application?", noDate:"No deadline", loading:"Loading…", source:"Source and local API setup", saved:"Saved", applied:"Applied", interview:"Interview", offer:"Offer", closed:"Closed", storage:"Browser storage is unavailable. Changes may be lost when you leave.", noAction:"No next action", samples:"Load fictional API examples", sampleSuccess:"Fictional examples imported. Your own entries stay on this device.", sampleError:"The example API is unavailable. Browser features still work."
   },
   fr: {
-    home:"Retour au portfolio", title:"JobTrack", tagline:"Organisez vos candidatures CO-OP.", demo:"Prototype interactif · assisté par IA", local:"Démo dans le navigateur seulement. Les entreprises sont fictives. Les modifications restent ici ; évitez les renseignements sensibles.", api:"Mode API locale. Les données résident dans votre base PostgreSQL locale. Non destiné à un usage partagé ou public.", failed:"Impossible de sauvegarder ou charger les candidatures. Réessayez.", total:"Total", active:"Actives", interviews:"Entrevues", offers:"Offres", newEntry:"Ajouter une candidature", edit:"Modifier une candidature", company:"Entreprise", role:"Poste", status:"Statut", deadline:"Échéance", nextAction:"Prochaine action", save:"Enregistrer", add:"Ajouter", cancel:"Annuler", applications:"Candidatures", search:"Rechercher une entreprise ou un poste", all:"Tous les statuts", empty:"Aucune candidature correspondante.", remove:"Supprimer", editButton:"Modifier", confirm:"Supprimer cette candidature ?", noDate:"Sans échéance", loading:"Chargement…", source:"Code source et installation de l’API locale", saved:"À suivre", applied:"Postulé", interview:"Entrevue", offer:"Offre", closed:"Clôturé", storage:"Le stockage du navigateur est indisponible. Les changements pourraient être perdus en quittant la page.", noAction:"Aucune action prévue"
+    home:"Retour au portfolio", title:"JobTrack", tagline:"Organisez vos candidatures CO-OP.", demo:"Prototype interactif · assisté par IA", local:"Démo dans le navigateur seulement. Les entreprises sont fictives. Les modifications restent ici ; évitez les renseignements sensibles.", api:"Mode API locale. Les données résident dans votre base PostgreSQL locale. Non destiné à un usage partagé ou public.", failed:"Impossible de sauvegarder ou charger les candidatures. Réessayez.", total:"Total", active:"Actives", interviews:"Entrevues", offers:"Offres", newEntry:"Ajouter une candidature", edit:"Modifier une candidature", company:"Entreprise", role:"Poste", status:"Statut", deadline:"Échéance", nextAction:"Prochaine action", save:"Enregistrer", add:"Ajouter", cancel:"Annuler", applications:"Candidatures", search:"Rechercher une entreprise ou un poste", all:"Tous les statuts", empty:"Aucune candidature correspondante.", remove:"Supprimer", editButton:"Modifier", confirm:"Supprimer cette candidature ?", noDate:"Sans échéance", loading:"Chargement…", source:"Code source et installation de l’API locale", saved:"À suivre", applied:"Postulé", interview:"Entrevue", offer:"Offre", closed:"Clôturé", storage:"Le stockage du navigateur est indisponible. Les changements pourraient être perdus en quittant la page.", noAction:"Aucune action prévue", samples:"Charger les exemples fictifs de l’API", sampleSuccess:"Exemples fictifs importés. Vos données restent sur cet appareil.", sampleError:"L’API de démonstration est indisponible. Les fonctions locales restent disponibles."
   }
 };
 function isEntry(value: unknown): value is Entry {
@@ -46,6 +49,7 @@ export default function JobTrack() {
   const [search, setSearch] = useState("");
   const [error, setError] = useState<"load" | "storage" | null>(null);
   const [busy, setBusy] = useState(false);
+  const [sampleStatus, setSampleStatus] = useState<"success" | "error" | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -71,6 +75,20 @@ export default function JobTrack() {
       try { localStorage.setItem(storageKey, JSON.stringify(next)); }
       catch { setError("storage"); }
     }
+  }
+  async function importExamples() {
+    if (!demoApi || localApi || busy || !ready) return;
+    setBusy(true); setSampleStatus(null);
+    try {
+      const response = await fetch(demoApi + "/samples", { method: "GET", credentials: "omit", signal: AbortSignal.timeout(15000) });
+      if (!response.ok) throw new Error("Sample API unavailable");
+      const samples: unknown = await response.json();
+      if (!Array.isArray(samples) || !samples.every(isEntry)) throw new Error("Invalid sample data");
+      const ids = new Set(entries.map(item => item.id));
+      persist([...entries, ...samples.filter(item => !ids.has(item.id))]);
+      setSampleStatus("success");
+    } catch { setSampleStatus("error"); }
+    finally { setBusy(false); }
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -111,6 +129,8 @@ export default function JobTrack() {
       <h1>{t.title}</h1><p className={styles.intro}>{t.tagline}</p>
       <p className={styles.notice}>{localApi ? t.api : t.local}</p>
       {error && <p role="alert" className={styles.notice}>{error === "storage" ? t.storage : t.failed}</p>}
+      {demoApi && !localApi && <button type="button" disabled={busy || !ready} onClick={() => void importExamples()}>{t.samples}</button>}
+      {sampleStatus && <p role="status" className={styles.notice}>{sampleStatus === "success" ? t.sampleSuccess : t.sampleError}</p>}
       <section className={styles.stats} aria-label={t.applications}>
         {stats.map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
       </section>

@@ -2,7 +2,31 @@ using System.Globalization;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
-// This prototype is single-user, local-only. Do not expose it to the internet.
+
+// Public mode cannot access the local database or accept user-submitted applications.
+// Only fixed, fictional examples are served. Local CRUD remains bound to loopback.
+var mode = builder.Configuration["JobTrack:Mode"] ?? "Local";
+if (mode == "PublicDemo")
+{
+    var port = int.TryParse(builder.Configuration["PORT"], out var configuredPort)
+        && configuredPort is > 0 and <= 65535 ? configuredPort : 10000;
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+    builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+        policy.WithOrigins("https://khaled-abidi-tech.github.io", "http://localhost:3000", "http://127.0.0.1:3000")
+            .WithMethods("GET").AllowAnyHeader()));
+    var demo = builder.Build();
+    demo.UseCors();
+    demo.MapGet("/health", () => Results.Ok(new { status = "ready", mode = "public-demo", acceptsApplications = false }));
+    demo.MapGet("/samples", () => Results.Ok(new[] {
+        new Entry(Guid.Parse("10000000-0000-0000-0000-000000000001"), "Demo Studio", "Software Co-op", "applied", "", "Review sample posting"),
+        new Entry(Guid.Parse("10000000-0000-0000-0000-000000000002"), "Demo Labs", "Developer Intern", "interview", "", "Prepare sample interview")
+    }));
+    demo.Run();
+    return;
+}
+if (mode != "Local") throw new InvalidOperationException("Unknown JobTrack mode.");
+
+// This prototype is single-user, local-only. Do not expose local mode to the internet.
 builder.WebHost.UseUrls("http://127.0.0.1:5088");
 var connectionString = builder.Configuration.GetConnectionString("JobTrack")
     ?? throw new InvalidOperationException("Set ConnectionStrings__JobTrack.");

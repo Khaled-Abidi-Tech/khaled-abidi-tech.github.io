@@ -11,11 +11,20 @@ try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
     const page = await context.newPage();
-    await page.route("https://api.github.com/**", route => route.fulfill({ status: 503, body: "{}" }));
+    await page.route("https://api.github.com/**", route => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ public_repos: 7, followers: 42, updated_at: "2026-12-22T00:00:00Z" }) }));
     let submitted = 0;
+    let formResponse = 200;
     await page.route("https://formspree.io/**", route => {
       submitted++;
-      return route.fulfill({ status: 200, contentType: "application/json", headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' });
+      if (formResponse === 0) return route.abort();
+      return route.fulfill({ status: formResponse, contentType: "application/json", headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' });
+    });
+    let sampleGets = 0;
+    await page.route("https://example-jobtrack-demo.onrender.com/**", route => {
+      assert.equal(route.request().method(), "GET");
+      assert.equal(route.request().postData(), null);
+      sampleGets++;
+      return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify([{ id: "remote-fictional", company: "Fictional remote company", role: "Sample API role", status: "saved", deadline: "", nextAction: "" }]) });
     });
     await page.goto(base, { waitUntil: "networkidle" });
     await page.locator(".project-card").first().waitFor();
@@ -50,6 +59,9 @@ try {
       assert(await summary.evaluate(node => node.parentElement.open));
       await summary.click();
     }
+    // Required fields and invalid email must prevent sending.
+    await page.locator(".contact-form button[type=submit]").click();
+    assert.equal(submitted, 0);
     // A simulated successful delivery, never an actual email.
     await page.locator("input[name=name]").fill("Demo Test");
     await page.locator("input[name=email]").fill("test@example.invalid");
@@ -58,6 +70,27 @@ try {
     await page.locator(".contact-form .form-status").waitFor();
     assert.equal(submitted, 1);
     assert.equal(await page.locator("input[name=name]").inputValue(), "");
+    await page.locator("input[name=name]").fill("Demo Test");
+    await page.locator("input[name=email]").fill("invalid-email");
+    await page.locator("textarea[name=message]").fill("Failure handling smoke test");
+    await page.locator(".contact-form button[type=submit]").click();
+    assert.equal(submitted, 1);
+    await page.locator("input[name=email]").fill("test@example.invalid");
+    for (const [code, expected] of [[429, "Too many requests."], [500, "Your message could not be submitted."], [0, "Your message could not be submitted."]]) {
+      formResponse = code;
+      await page.locator(".contact-form button[type=submit]").click();
+      await page.waitForFunction(({ text }) => document.querySelector(".contact-form .form-status")?.textContent?.includes(text) && !document.querySelector(".contact-form button[type=submit]").disabled, { text: expected });
+      assert.equal(await page.locator("textarea[name=message]").inputValue(), "Failure handling smoke test");
+    }
+    assert.equal(submitted, 4);
+    formResponse = 200;
+    await page.locator(".contact-form button[type=submit]").click();
+    await page.waitForFunction(() => document.querySelector('input[name=name]').value === "");
+    assert.equal(submitted, 5);
+    await page.locator(".github-stats").waitFor();
+    assert.equal(await page.locator(".github-stats > div").count(), 2);
+    assert.equal(await page.locator(".github-stats").getByText("Followers", { exact: true }).count(), 0);
+
     await page.screenshot({ path: "quality-results/portfolio-" + viewport.width + ".png", fullPage: true });
     for (const href of await page.locator("a[href$='.pdf'],a[href^='/project-previews/']").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")))) {
       assert((await context.request.get(new URL(href, base).href)).ok(), href);
@@ -71,6 +104,9 @@ try {
     }
     await page.goto(base + "/jobtrack/");
     await page.getByRole("heading", { name: "JobTrack", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Load fictional API examples", exact: true }).click();
+    await page.getByRole("heading", { name: "Sample API role", exact: true }).waitFor();
+    assert.equal(sampleGets, 1);
     await page.getByLabel("Company", { exact: true }).fill("Quality Example");
     await page.getByLabel("Role", { exact: true }).fill("Test role");
     await page.getByRole("button", { name: "Add application", exact: true }).click();

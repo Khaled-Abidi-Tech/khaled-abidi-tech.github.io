@@ -1667,7 +1667,7 @@ textarea:focus-visible {
 
 .github-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 9px;
   margin: 25px 0;
 }
@@ -2805,3 +2805,9 @@ textarea:focus-visible {
 }
 
 .technical-proof{margin:1.3rem 0;padding:1rem;border:1px solid currentColor;border-radius:12px;overflow-wrap:anywhere}.technical-proof h4{margin:0 0 .5rem}.technical-proof ul{padding-inline-start:1.4rem;list-style:disc}.technical-proof li{margin:.35rem 0}.technical-proof p{margin:.45rem 0 1rem}.roadmap-item{flex-wrap:wrap}
+
+/* Lightweight, user-triggered transitions; no entrance animation hides readable content. */
+@keyframes portfolio-dialog-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog, .mobile-nav { animation: portfolio-dialog-in 160ms ease-out both; }
+}
