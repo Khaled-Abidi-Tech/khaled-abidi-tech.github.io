@@ -87,6 +87,7 @@ try {
     await page.locator(".contact-form button[type=submit]").click();
     await page.waitForFunction(() => document.querySelector('input[name=name]').value === "");
     assert.equal(submitted, 5);
+    await page.locator(".github-card").scrollIntoViewIfNeeded();
     await page.locator(".github-stats").waitFor();
     assert.equal(await page.locator(".github-stats > div").count(), 2);
     assert.equal(await page.locator(".github-stats").getByText("Followers", { exact: true }).count(), 0);
