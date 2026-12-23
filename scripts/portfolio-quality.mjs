@@ -33,6 +33,19 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2));
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     report.push({ page: "/", viewport, violations: axe.violations.map(({ id, impact, description, nodes }) => ({ id, impact, description, nodes: nodes.map(node => node.target) })) });
+    assert.equal(axe.violations.length, 0, JSON.stringify(axe.violations.map(v => v.id)));
+    const cardDetails = page.locator(".project-card button[aria-haspopup=dialog]");
+    for (let i = 0; i < await cardDetails.count(); i++) {
+      await cardDetails.nth(i).click();
+      const dialog = page.getByRole("dialog");
+      await dialog.waitFor();
+      assert(await dialog.locator("h3").isVisible());
+      for (const href of await dialog.locator("a[href^=\"/\"]").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")))) {
+        assert((await context.request.get(new URL(href, base).href)).ok(), href);
+      }
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+    }
     await page.getByRole("button", { name: "View case study: CitéHub", exact: true }).click();
     await page.getByRole("dialog").waitFor();
     assert(await page.getByText("Five test suites in the source").isVisible());
@@ -51,8 +64,20 @@ try {
     assert(await toggle.isVisible(), "Language toggle must be visible");
     await toggle.getByRole("button", { name: "FR", exact: true }).click();
     await page.waitForFunction(() => document.documentElement.lang === "fr");
+    for (let i = 0; i < await cardDetails.count(); i++) {
+      await cardDetails.nth(i).click();
+      await page.getByRole("dialog").waitFor();
+      await page.keyboard.press("Escape");
+      await page.getByRole("dialog").waitFor({ state: "hidden" });
+    }
     await toggle.getByRole("button", { name: "EN", exact: true }).click();
     await page.waitForFunction(() => document.documentElement.lang === "en");
+    await page.getByRole("button", { name: "Use light theme", exact: true }).click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "light");
+    const lightAxe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    report.push({ page: "/ (light)", viewport, violations: lightAxe.violations.map(({ id, impact, description, nodes }) => ({ id, impact, description, nodes: nodes.map(node => node.target) })) });
+    assert.equal(lightAxe.violations.length, 0, JSON.stringify(lightAxe.violations.map(v => v.id)));
+    await page.getByRole("button", { name: "Use dark theme", exact: true }).click();
     assert.equal(await page.locator(".technical-article").count(), 3);
     for (const summary of await page.locator(".technical-article summary").all()) {
       await summary.click();
@@ -69,6 +94,7 @@ try {
     await page.locator(".contact-form button[type=submit]").click();
     await page.locator(".contact-form .form-status").waitFor();
     assert.equal(submitted, 1);
+    assert(await page.locator(".form-status").getByRole("link", { name: "Contact on LinkedIn" }).isVisible());
     assert.equal(await page.locator("input[name=name]").inputValue(), "");
     await page.locator("input[name=name]").fill("Demo Test");
     await page.locator("input[name=email]").fill("invalid-email");
@@ -124,6 +150,7 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2));
     const jobAxe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     report.push({ page: "/jobtrack/", viewport, violations: jobAxe.violations.map(({ id, impact, description, nodes }) => ({ id, impact, description, nodes: nodes.map(node => node.target) })) });
+    assert.equal(jobAxe.violations.length, 0, JSON.stringify(jobAxe.violations.map(v => v.id)));
     await page.screenshot({ path: "quality-results/jobtrack-" + viewport.width + ".png", fullPage: true });
     page.once("dialog", dialog => dialog.accept());
     await page.getByRole("button", { name: "Delete", exact: true }).click();

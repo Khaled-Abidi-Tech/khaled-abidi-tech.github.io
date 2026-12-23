@@ -84,8 +84,8 @@ When configured, the form submits to Formspree and shows a confirmation only aft
 
 ## JobTrack prototype / Prototype JobTrack
 
-[Interactive demo](https://khaled-abidi-tech.github.io/jobtrack/) · [Local backend setup](projects/jobtrack/README.md). AI-assisted prototype; the public demo stores data in the browser. The optional ASP.NET Core/PostgreSQL API runs locally only.
+[Interactive demo](https://khaled-abidi-tech.github.io/jobtrack/) · [Local backend setup](projects/jobtrack/README.md). AI-assisted prototype; the public demo stores data in the browser. The ASP.NET Core/PostgreSQL CRUD API runs locally only. An optional public read-only sample API can be deployed separately; it accepts no personal applications and stores nothing.
 
 ## Automated quality checks
 
-See [the Quality workflow](https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io/actions/workflows/quality.yml) for browser, accessibility, Lighthouse and local API smoke tests. Results are measured by CI, not guaranteed in advance.
+See [the Quality workflow](https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io/actions/workflows/quality.yml) for browser, accessibility, Lighthouse and local API smoke tests. Results are measured by CI, not guaranteed in advance. Browser checks cover both languages, all project dialogs, the light and dark themes, ATS downloads, contact submission and error handling, and JobTrack. The form success message confirms service acceptance, not inbox delivery; LinkedIn remains a direct alternative.
