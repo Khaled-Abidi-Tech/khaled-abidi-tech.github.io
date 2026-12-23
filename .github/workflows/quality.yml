@@ -17,7 +17,18 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm install --no-save --package-lock=false --legacy-peer-deps playwright@1.55.0 @axe-core/playwright@4 lighthouse@12
-      - run: npx playwright install --with-deps chromium
+      - name: Select Chromium executable
+        run: |
+          candidate=$(node --input-type=module -e "import { chromium } from 'playwright'; console.log(chromium.executablePath())")
+          if [ ! -x "$candidate" ]; then
+            candidate=$(command -v google-chrome || command -v chromium || true)
+          fi
+          if [ -z "$candidate" ]; then
+            npx playwright install chromium
+            candidate=$(node --input-type=module -e "import { chromium } from 'playwright'; console.log(chromium.executablePath())")
+          fi
+          test -x "$candidate"
+          echo "CHROME_PATH=$candidate" >> "$GITHUB_ENV"
       - name: Browser tests
         run: |
           mkdir -p quality-results
@@ -29,7 +40,6 @@ jobs:
         run: |
           mkdir -p quality-results
           if ! curl -fsS http://127.0.0.1:4173/ >/dev/null; then npx serve out -l 4173 >/tmp/portfolio-server.log 2>&1 & sleep 3; fi
-          export CHROME_PATH=$(node --input-type=module -e "import { chromium } from 'playwright'; console.log(chromium.executablePath())")
           npx lighthouse http://127.0.0.1:4173/ --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=quality-results/lighthouse.json
           node -e "const r=require('./quality-results/lighthouse.json'); console.log(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])))"
       - uses: actions/upload-artifact@v4

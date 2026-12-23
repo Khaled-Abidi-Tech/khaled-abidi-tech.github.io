@@ -5,7 +5,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const base = "http://127.0.0.1:4173";
 await mkdir("quality-results", { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 const report = [];
 try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -15,7 +15,7 @@ try {
     let submitted = 0;
     await page.route("https://formspree.io/**", route => {
       submitted++;
-      return route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+      return route.fulfill({ status: 200, contentType: "application/json", headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' });
     });
     await page.goto(base, { waitUntil: "networkidle" });
     await page.locator(".project-card").first().waitFor();
@@ -39,11 +39,16 @@ try {
       const menu = page.locator("button[aria-expanded=false]").first();
       if (await menu.isVisible()) await menu.click();
     }
-    if (await toggle.isVisible()) {
-      await toggle.getByRole("button", { name: "FR", exact: true }).click();
-      await page.waitForFunction(() => document.documentElement.lang === "fr");
-      await toggle.getByRole("button", { name: "EN", exact: true }).click();
-      await page.waitForFunction(() => document.documentElement.lang === "en");
+    assert(await toggle.isVisible(), "Language toggle must be visible");
+    await toggle.getByRole("button", { name: "FR", exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === "fr");
+    await toggle.getByRole("button", { name: "EN", exact: true }).click();
+    await page.waitForFunction(() => document.documentElement.lang === "en");
+    assert.equal(await page.locator(".technical-article").count(), 3);
+    for (const summary of await page.locator(".technical-article summary").all()) {
+      await summary.click();
+      assert(await summary.evaluate(node => node.parentElement.open));
+      await summary.click();
     }
     // A simulated successful delivery, never an actual email.
     await page.locator("input[name=name]").fill("Demo Test");

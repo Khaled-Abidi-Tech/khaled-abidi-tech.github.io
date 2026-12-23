@@ -133,7 +133,7 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
       <div className="project-mark project-mark--preview project-mark--uml" style={accent}>
         <div className="preview-browser">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cite ? "/project-previews/citehub-uml.png" : "/project-previews/snow-erd.png"} alt={cite ? (fr ? "Diagramme UML simplifié des classes du projet CitéHub" : "Simplified class diagram of the CitéHub project") : (fr ? "Schéma relationnel des six tables SQL et de leurs clés" : "Relational diagram of six SQL tables and their keys")} width={cite ? 1600 : 1414} height={cite ? 1137 : 1276} loading="lazy" decoding="async" />
+          <img src={cite ? "/project-previews/citehub-uml-800.webp" : "/project-previews/snow-erd-800.webp"} srcSet={cite ? "/project-previews/citehub-uml-800.webp 800w, /project-previews/citehub-uml.png 1600w" : "/project-previews/snow-erd-800.webp 800w, /project-previews/snow-erd.png 1414w"} sizes="(max-width: 650px) 340px, 600px" alt={cite ? (fr ? "Diagramme UML simplifié des classes du projet CitéHub" : "Simplified class diagram of the CitéHub project") : (fr ? "Schéma relationnel des six tables SQL et de leurs clés" : "Relational diagram of six SQL tables and their keys")} width={cite ? 1600 : 1414} height={cite ? 1137 : 1276} loading="lazy" decoding="async" />
         </div>
         <span className="preview-caption preview-caption--web">{cite ? (fr ? "Diagramme UML" : "UML class diagram") : (fr ? "Schéma relationnel SQL" : "SQL relational schema")}</span>
       </div>
@@ -146,7 +146,7 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
         <div className={preview.mobile ? "preview-phone" : "preview-browser"}>
           {/* Static GitHub Pages export; source screenshots are served locally without an image server. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={preview.src} alt={preview.alt[language]} loading="lazy" decoding="async" />
+          <img src={preview.mobile ? preview.src.replace(".png", "-400.webp") : preview.src} alt={preview.alt[language]} loading="lazy" decoding="async" />
         </div>
         {preview.mobile ? (
           <div className="preview-mobile-copy">
@@ -335,7 +335,7 @@ function ProjectDialog({
           {project.id === "citehub" ? (
             <section className="technical-proof" aria-label={language === "fr" ? "Scénarios de tests" : "Test scenarios"}>
               <h4>{language === "fr" ? "Cinq suites de tests dans le code source" : "Five test suites in the source"}</h4>
-              <p>{language === "fr" ? "Scénarios identifiés dans le dépôt académique privé. L’exécution est vérifiée séparément par CI ; aucune donnée personnelle n’est publiée." : "Scenarios identified in the private academic repository. Execution is checked separately by CI; no personal data is published."}</p>
+              <p>{language === "fr" ? "Scénarios identifiés dans le dépôt académique privé. L’exécution automatique sur GitHub Actions a réussi le 22 décembre 2026 ; aucune donnée personnelle n’est publiée." : "Scenarios identified in the private academic repository. The automated GitHub Actions run passed on December 22, 2026; no personal data is published."}</p>
               <ul>
                 {(language === "fr" ? ["Créneaux : égalité, hachage et limites adjacentes", "Réservations : conflits, priorité, attente, annulation, notification et tarifs", "Formations requises et recherche flexible", "Initialisation répétée sans doublons", "Persistance JSON et restauration des types"] : ["Time slots: equality, hashing and adjacent boundaries", "Bookings: conflicts, priority, waiting, cancellation, notification and fares", "Required training and flexible search", "Repeated initialization without duplicates", "JSON persistence and type restoration"]).map(item => <li key={item}>{item}</li>)}
               </ul>
@@ -710,7 +710,7 @@ export default function Portfolio() {
     <div className="site-shell">
       <a className="skip-link" href="#main-content">{language === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label={language === "fr" ? "Accueil de Khaled Abidi" : "Khaled Abidi home"}>
+        <a className="brand" href="#top" aria-label={language === "fr" ? "K Khaled. — Accueil" : "K Khaled. — Home"}>
           <span className="brand-mark">K</span>
           <span>Khaled<span className="brand-dot">.</span></span>
         </a>
@@ -761,9 +761,7 @@ export default function Portfolio() {
           <div className="hero-grid">
             <motion.div
               className="hero-copy"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65 }}
+              initial={false}
             >
               <div className="availability-badge">
                 <span className="status-dot" />
@@ -776,7 +774,7 @@ export default function Portfolio() {
               </h1>
               <h2>
                 {t.hero.role}
-                <span className="typing-caret" aria-hidden="true" />
+                
               </h2>
               <p className="hero-intro">{t.hero.intro}</p>
               <div className="hero-meta">
@@ -806,9 +804,7 @@ export default function Portfolio() {
 
             <motion.div
               className="hero-visual"
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.75, delay: 0.12 }}
+              initial={false}
             >
               <div className="visual-grid" aria-hidden="true" />
               <div className="profile-card">
@@ -818,7 +814,7 @@ export default function Portfolio() {
                 </div>
                 <div className="profile-avatar">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="profile-photo" src="/khaled-abidi.webp" alt={language === "en" ? "Professional portrait of Khaled Abidi" : "Portrait professionnel de Khaled Abidi"} width={1254} height={1254} fetchPriority="high" />
+                  <img className="profile-photo" src="/khaled-abidi-400.webp" srcSet="/khaled-abidi-400.webp 400w, /khaled-abidi.webp 1254w" sizes="(max-width: 650px) 145px, 185px" alt={language === "en" ? "Professional portrait of Khaled Abidi" : "Portrait professionnel de Khaled Abidi"} width={1254} height={1254} fetchPriority="high" />
                   <i className="avatar-ring ring-one" />
                   <i className="avatar-ring ring-two" />
                 </div>
