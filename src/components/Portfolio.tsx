@@ -935,7 +935,6 @@ export default function Portfolio() {
 
               >
                 <div className="skill-heading">
-                  <span>0{index + 1}</span>
                   <h3>{group.title[language]}</h3>
                 </div>
                 <div className="skill-list">
