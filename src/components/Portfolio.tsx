@@ -113,7 +113,7 @@ const projectPreviews: Record<string, { src: string; mobile: boolean; alt: Recor
   },
 };
 
-function ProjectMark({ project, language }: { project: Project; language: Language }) {
+function ProjectMark({ project, language, detail = false }: { project: Project; language: Language; detail?: boolean }) {
   const fr = language === "fr";
   const preview = projectPreviews[project.id];
   const accent = { "--project-accent": project.accent } as React.CSSProperties;
@@ -124,7 +124,7 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
       <div className="project-mark project-mark--preview project-mark--uml" style={accent}>
         <div className="preview-browser">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cite ? "/project-previews/citehub-uml-800.webp" : "/project-previews/snow-erd-800.webp"} srcSet={cite ? "/project-previews/citehub-uml-800.webp 800w, /project-previews/citehub-uml.png 1600w" : "/project-previews/snow-erd-800.webp 800w, /project-previews/snow-erd.png 1414w"} sizes="(max-width: 650px) 340px, 600px" alt={cite ? (fr ? "Diagramme UML simplifié des classes du projet CitéHub" : "Simplified class diagram of the CitéHub project") : (fr ? "Schéma relationnel des six tables SQL et de leurs clés" : "Relational diagram of six SQL tables and their keys")} width={cite ? 1600 : 1414} height={cite ? 1137 : 1276} loading="lazy" decoding="async" />
+          <img src={cite ? "/project-previews/citehub-uml-800.webp" : "/project-previews/snow-erd-800.webp"} srcSet={cite ? (detail ? "/project-previews/citehub-uml-800.webp 800w, /project-previews/citehub-uml.png 1600w" : "/project-previews/citehub-uml-400.webp 400w, /project-previews/citehub-uml-800.webp 800w") : (detail ? "/project-previews/snow-erd-800.webp 800w, /project-previews/snow-erd.png 1414w" : "/project-previews/snow-erd-400.webp 400w, /project-previews/snow-erd-800.webp 800w")} sizes={detail ? "(max-width: 650px) 320px, 800px" : "(max-width: 650px) 270px, (min-width: 1080px) 340px, 430px"} alt={cite ? (fr ? "Diagramme UML simplifié des classes du projet CitéHub" : "Simplified class diagram of the CitéHub project") : (fr ? "Schéma relationnel des six tables SQL et de leurs clés" : "Relational diagram of six SQL tables and their keys")} width={cite ? 1600 : 1414} height={cite ? 1137 : 1276} loading="lazy" decoding="async" />
         </div>
         <span className="preview-caption preview-caption--web">{cite ? (fr ? "Diagramme UML" : "UML class diagram") : (fr ? "Schéma relationnel SQL" : "SQL relational schema")}</span>
       </div>
@@ -137,7 +137,7 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
         <div className={preview.mobile ? "preview-phone" : "preview-browser"}>
           {/* Static GitHub Pages export; source screenshots are served locally without an image server. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={preview.mobile ? preview.src.replace(".png", "-400.webp") : preview.src} alt={preview.alt[language]} loading="lazy" decoding="async" />
+          <img src={preview.mobile ? preview.src.replace(".png", "-400.webp") : preview.src} srcSet={preview.mobile ? `${preview.src.replace(".png", "-200.webp")} 200w, ${preview.src.replace(".png", "-400.webp")} 400w` : undefined} sizes={preview.mobile ? (detail ? "140px" : "100px") : undefined} alt={preview.alt[language]} loading="lazy" decoding="async" />
         </div>
         {preview.mobile ? (
           <div className="preview-mobile-copy">
@@ -288,7 +288,7 @@ function ProjectDialog({
         >
           <X aria-hidden="true" />
         </button>
-        <ProjectMark project={project} language={language} />
+        <ProjectMark project={project} language={language} detail />
         <div className="dialog-body">
           <span className="section-kicker">{project.eyebrow[language]}</span>
           <h3 id="project-dialog-title">{project.title}</h3>
@@ -595,7 +595,7 @@ function ContactForm({ language }: { language: Language }) {
       {status ? (
         <p className="form-status" role="status">
           {text[status]}{" "}
-          {status !== "sent" && status !== "delivered" ? (
+          {status !== "sent" ? (
             <a className="text-link" href={profile.linkedinUrl} target="_blank" rel="noreferrer">
               {text.direct} <ArrowUpRight aria-hidden="true" />
             </a>

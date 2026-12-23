@@ -18,7 +18,7 @@
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
   --font-body: var(--font-inter), Arial, sans-serif;
   --font-display: var(--font-space-grotesk), Arial, sans-serif;
-  --font-code: var(--font-jetbrains-mono), monospace;
+  --font-code: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 [data-theme="light"] {
@@ -284,7 +284,6 @@ textarea:focus-visible {
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.1);
-  animation: pulse 2.4s ease-in-out infinite;
 }
 
 .hero-overline {
@@ -327,7 +326,6 @@ textarea:focus-visible {
   margin-left: 7px;
   vertical-align: -0.12em;
   background: var(--blue);
-  animation: blink 1s steps(1) infinite;
 }
 
 .hero-intro {
@@ -456,10 +454,8 @@ textarea:focus-visible {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: var(--purple);
+  background: radial-gradient(circle, color-mix(in srgb, var(--purple) 18%, transparent), transparent 72%);
   content: "";
-  filter: blur(120px);
-  opacity: 0.18;
 }
 
 .profile-card-top {
@@ -518,7 +514,6 @@ textarea:focus-visible {
   border: 1px solid rgba(139, 92, 246, 0.32);
   border-radius: 50%;
   inset: -22px;
-  animation: spin 18s linear infinite;
 }
 
 .avatar-ring::after {
@@ -605,19 +600,16 @@ textarea:focus-visible {
 .chip-kotlin {
   top: 13%;
   right: -1%;
-  animation: float 5s ease-in-out infinite;
 }
 
 .chip-sql {
   bottom: 18%;
   left: -5%;
-  animation: float 5.8s ease-in-out 0.8s infinite;
 }
 
 .chip-dotnet {
   right: 3%;
   bottom: 6%;
-  animation: float 6.2s ease-in-out 1.5s infinite;
 }
 
 .scroll-cue {
@@ -635,7 +627,6 @@ textarea:focus-visible {
 .scroll-cue svg {
   width: 16px;
   height: 16px;
-  animation: bob 2s ease-in-out infinite;
 }
 
 .section-grid {
@@ -2810,4 +2801,9 @@ textarea:focus-visible {
 @keyframes portfolio-dialog-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: no-preference) {
   .project-dialog, .mobile-nav { animation: portfolio-dialog-in 160ms ease-out both; }
+}
+
+/* Keep the mobile header legible without a costly backdrop blur. */
+@media (max-width: 650px) {
+  .site-header, .profile-card, .floating-chip { backdrop-filter: none; }
 }
