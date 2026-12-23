@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://khaledabidi42-lgtm.github.io";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://khaled-abidi-tech.github.io";
 
 const inter = Inter({
   variable: "--font-inter",

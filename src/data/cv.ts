@@ -1,6 +1,6 @@
 // Public CV contact approved by Khaled Abidi. Keep the portfolio's contact form configuration separate.
 export const cvEmail = "2758272@collegelacite.ca";
-export const cvPortfolioUrl = "https://khaledabidi42-lgtm.github.io/";
+export const cvPortfolioUrl = "https://khaled-abidi-tech.github.io/";
 export const cvCopy = {
   "en": {
     "title": "Computer Programming Student | Software Development Co-op",
@@ -57,7 +57,7 @@ export const cvCopy = {
           "Built a native Android app loading 119 supplied records and displaying six properties per item.",
           "Implemented navigation, portrait/landscape layouts and WebView detail browsing."
         ],
-        "url": "https://github.com/khaledabidi42-lgtm/periodic-table-reference-android"
+        "url": "https://github.com/Khaled-Abidi-Tech/periodic-table-reference-android"
       },
       {
         "title": "Developer Portfolio & CV Generator",
@@ -66,7 +66,7 @@ export const cvCopy = {
           "Developed a bilingual responsive portfolio with project filtering, GitHub integration and a Formspree contact form.",
           "Built a separate CV generator with dynamic sections, live preview, themes and print-to-PDF."
         ],
-        "url": "https://khaledabidi42-lgtm.github.io/"
+        "url": "https://khaled-abidi-tech.github.io/"
       }
     ],
     "contact": "Contact",
@@ -130,7 +130,7 @@ export const cvCopy = {
           "Développement d’une app Android native traitant 119 enregistrements fournis et affichant six propriétés par entrée.",
           "Navigation, affichages portrait/paysage et consultation des détails dans WebView."
         ],
-        "url": "https://github.com/khaledabidi42-lgtm/periodic-table-reference-android"
+        "url": "https://github.com/Khaled-Abidi-Tech/periodic-table-reference-android"
       },
       {
         "title": "Portfolio et générateur de CV",
@@ -139,7 +139,7 @@ export const cvCopy = {
           "Portfolio Web bilingue et adaptatif avec filtres, intégration GitHub et formulaire de contact Formspree.",
           "Générateur de CV distinct avec sections dynamiques, aperçu en direct, thèmes et export PDF."
         ],
-        "url": "https://khaledabidi42-lgtm.github.io/"
+        "url": "https://khaled-abidi-tech.github.io/"
       }
     ],
     "contact": "Contact",

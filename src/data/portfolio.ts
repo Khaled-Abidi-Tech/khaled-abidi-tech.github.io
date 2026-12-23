@@ -37,8 +37,8 @@ export const profile = {
   initials: "KA",
   location: "Ottawa, Ontario, Canada",
   availability: "May – December 2027",
-  githubUser: "khaledabidi42-lgtm",
-  githubUrl: "https://github.com/khaledabidi42-lgtm",
+  githubUser: "Khaled-Abidi-Tech",
+  githubUrl: "https://github.com/Khaled-Abidi-Tech",
   linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || "https://www.linkedin.com/in/khaled-abidi",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
   formspreeEndpoint,
@@ -522,7 +522,7 @@ export const projects: Project[] = [
     },
     accent: "#F472B6",
     code: "02",
-    repositoryUrl: "https://github.com/khaledabidi42-lgtm/number-name-reveal-android",
+    repositoryUrl: "https://github.com/Khaled-Abidi-Tech/number-name-reveal-android",
   },
   {
     id: "student-list",
@@ -570,7 +570,7 @@ export const projects: Project[] = [
     },
     accent: "#60A5FA",
     code: "03",
-    repositoryUrl: "https://github.com/khaledabidi42-lgtm/student-list-android",
+    repositoryUrl: "https://github.com/Khaled-Abidi-Tech/student-list-android",
   },
   {
     id: "periodic-elements",
@@ -618,7 +618,7 @@ export const projects: Project[] = [
     },
     accent: "#2DD4BF",
     code: "04",
-    repositoryUrl: "https://github.com/khaledabidi42-lgtm/periodic-table-reference-android",
+    repositoryUrl: "https://github.com/Khaled-Abidi-Tech/periodic-table-reference-android",
   },
   {
     id: "snow-operations",
@@ -713,7 +713,7 @@ export const projects: Project[] = [
     },
     accent: "#C084FC",
     code: "06",
-    repositoryUrl: "https://github.com/khaledabidi42-lgtm/khaledabidi42-lgtm.github.io",
+    repositoryUrl: "https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io",
   },
   {
     id: "brevano",
@@ -763,7 +763,7 @@ export const projects: Project[] = [
     },
     accent: "#D99A5B",
     code: "07",
-    repositoryUrl: "https://github.com/khaledabidi42-lgtm/brevano-cafe",
+    repositoryUrl: "https://github.com/Khaled-Abidi-Tech/brevano-cafe",
   },
   {
     id: "khaled-cv-generator",
@@ -813,7 +813,7 @@ export const projects: Project[] = [
     },
     accent: "#22D3EE",
     code: "08",
-    repositoryUrl: "https://github.com/khaledabidi42-lgtm/khaled-cv-generator",
+    repositoryUrl: "https://github.com/Khaled-Abidi-Tech/khaled-cv-generator",
   },
   {
     id: "jobtrack",

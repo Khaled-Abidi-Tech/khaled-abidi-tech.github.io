@@ -18,8 +18,8 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 
 **Khaled Abidi — CV Generator / Générateur de CV** is a responsive static HTML, CSS, and JavaScript application for building a CV with a live preview, dynamic experience and education rows, competencies, three themes, a 390px mobile layout, and print/save-as-PDF support.
 
-- [Live project](https://khaledabidi42-lgtm.github.io/khaled-cv-generator/)
-- [Source repository](https://github.com/khaledabidi42-lgtm/khaled-cv-generator)
+- [Live project](https://khaled-abidi-tech.github.io/khaled-cv-generator/)
+- [Source repository](https://github.com/Khaled-Abidi-Tech/khaled-cv-generator)
 
 ## Run locally
 
@@ -45,7 +45,7 @@ The production build is generated in `out`; `npm start` serves that static versi
 
 Pushes to `main` run `.github/workflows/deploy.yml` and publish the portfolio to:
 
-`https://khaledabidi42-lgtm.github.io`
+`https://khaled-abidi-tech.github.io`
 
 ## Optional contact configuration
 
