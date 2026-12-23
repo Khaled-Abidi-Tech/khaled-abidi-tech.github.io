@@ -710,8 +710,8 @@ export default function Portfolio() {
     <div className="site-shell">
       <a className="skip-link" href="#main-content">{language === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label={language === "fr" ? "K Khaled. — Accueil" : "K Khaled. — Home"}>
-          <span className="brand-mark">K</span>
+        <a className="brand" href="#top">
+          <span className="brand-mark" aria-hidden="true">K</span>
           <span>Khaled<span className="brand-dot">.</span></span>
         </a>
         <nav className="desktop-nav" aria-label={language === "fr" ? "Navigation principale" : "Main navigation"}>
