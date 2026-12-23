@@ -7,11 +7,13 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 - French and English content
 - Dark and light themes
 - Eight filterable project case studies across .NET, Android, SQL, and web
-- Authentic project screenshots, simplified technical diagrams, and a professional profile portrait
+- Authentic project screenshots, a source-derived simplified CitéHub class diagram, and a professional profile portrait
+- Live demos of BRÉVANO and the CV Generator; direct language-matched ATS PDF download
 - Live public GitHub profile data
 - Interactive terminal and privacy-first contact form
 - Responsive CV page with English and French one-page PDFs, plus single-column ATS-friendly versions; language selection persists between the portfolio and CV
-- Metadata, sitemap, robots rules, and custom icon
+- Page-specific canonical URLs, a social-sharing preview, sitemap, robots rules, and custom icon
+- Keyboard-accessible dialogs, skip navigation, and reduced-motion support
 - Static export deployed automatically to GitHub Pages
 
 ## Featured project
@@ -74,4 +76,6 @@ When configured, the form submits to Formspree and shows a confirmation only aft
 - `public/Khaled-Abidi-CV-FR.pdf` - French CV
 - `public/Khaled-Abidi-CV-ATS.pdf` - English single-column ATS-friendly CV
 - `public/Khaled-Abidi-CV-ATS-FR.pdf` - French single-column ATS-friendly CV
+- `public/social-preview.jpg` - 1200 × 630 portrait-based social preview
+- `public/project-previews/citehub-uml.png` - simplified class diagram based on CitéHub’s private academic UML; no personal data or private source included
 - `src/data/cv.ts` - bilingual CV content and approved public CV contact

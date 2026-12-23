@@ -44,10 +44,14 @@ export const metadata: Metadata = {
       "Computer Programming student in Ottawa, available for CO-OP from May to December 2027.",
     type: "website",
     locale: "en_CA",
-    url: siteUrl,
+    url: "/",
+    siteName: "Khaled Abidi Portfolio",
+    alternateLocale: ["fr_CA"],
+    images: [{ url: "/social-preview.jpg", width: 1200, height: 630, alt: "Khaled Abidi — Software development CO-OP portfolio, May–December 2027" }],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/social-preview.jpg"],
     title: "Khaled Abidi | Software Developer",
     description:
       "Bilingual portfolio, Android and SQL projects, and CO-OP availability for 2027.",
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: "/",
   },
 };
 

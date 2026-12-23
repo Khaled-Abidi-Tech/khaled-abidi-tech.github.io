@@ -12,6 +12,7 @@ import {
   CircleDot,
   Code2,
   Database,
+  Download,
   ExternalLink,
   FileText,
   GitFork,
@@ -26,7 +27,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Link from "next/link";
 import {
   copy,
@@ -37,7 +38,7 @@ import {
   skillGroups,
   type Skill,
 } from "@/data/portfolio";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePortfolioLanguage } from "@/hooks/usePortfolioLanguage";
 
 type Theme = "dark" | "light";
@@ -64,11 +65,12 @@ function LanguageToggle({
   onChange: (language: Language) => void;
 }) {
   return (
-    <div className="language-toggle" aria-label="Language selector">
+    <div className="language-toggle" role="group" aria-label={language === "fr" ? "Choix de la langue" : "Language selector"}>
       <button
         type="button"
         className={language === "en" ? "active" : ""}
         onClick={() => onChange("en")}
+        lang="en"
         aria-pressed={language === "en"}
       >
         EN
@@ -77,6 +79,7 @@ function LanguageToggle({
         type="button"
         className={language === "fr" ? "active" : ""}
         onClick={() => onChange("fr")}
+        lang="fr"
         aria-pressed={language === "fr"}
       >
         FR
@@ -122,6 +125,18 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
   const fr = language === "fr";
   const preview = projectPreviews[project.id];
   const accent = { "--project-accent": project.accent } as React.CSSProperties;
+
+  if (project.id === "citehub") {
+    return (
+      <div className="project-mark project-mark--preview project-mark--uml" style={accent}>
+        <div className="preview-browser">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/project-previews/citehub-uml.png" alt={fr ? "Diagramme UML simplifié des classes du projet CitéHub" : "Simplified class diagram of the CitéHub project"} width={1600} height={1137} loading="lazy" decoding="async" />
+        </div>
+        <span className="preview-caption preview-caption--web">{fr ? "Diagramme UML" : "UML class diagram"}</span>
+      </div>
+    );
+  }
 
   if (preview) {
     return (
@@ -217,16 +232,40 @@ function ProjectDialog({
   onClose: () => void;
 }) {
   const t = copy[language];
+  const dialogRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const controls = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      )).filter((element) => element.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (!first || !last) return;
+      const outside = !dialogRef.current.contains(document.activeElement);
+      if (event.shiftKey && (document.activeElement === first || outside)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || outside)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
+    closeRef.current?.focus();
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus({ preventScroll: true });
     };
   }, [onClose]);
 
@@ -242,9 +281,11 @@ function ProjectDialog({
     >
       <motion.article
         className="project-dialog"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
+        aria-describedby="project-dialog-description"
         initial={{ opacity: 0, y: 28, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -254,7 +295,7 @@ function ProjectDialog({
           className="icon-button dialog-close"
           onClick={onClose}
           aria-label={t.projectActions.close}
-          autoFocus
+          ref={closeRef}
         >
           <X aria-hidden="true" />
         </button>
@@ -262,7 +303,7 @@ function ProjectDialog({
         <div className="dialog-body">
           <span className="section-kicker">{project.eyebrow[language]}</span>
           <h3 id="project-dialog-title">{project.title}</h3>
-          <p className="dialog-lead">{project.description[language]}</p>
+          <p className="dialog-lead" id="project-dialog-description">{project.description[language]}</p>
 
           <div className="project-dialog-grid">
             <div>
@@ -289,6 +330,13 @@ function ProjectDialog({
             ))}
           </ul>
 
+          {project.id === "citehub" ? (
+            <a className="text-link uml-full-link" href="/project-previews/citehub-uml.png" target="_blank" rel="noreferrer">
+              {language === "fr" ? "Agrandir le diagramme UML simplifié" : "Enlarge the simplified UML diagram"}
+              <ExternalLink aria-hidden="true" />
+            </a>
+          ) : null}
+
           <div className="tag-list">
             {project.technologies.map((technology) => (
               <span key={technology}>{technology}</span>
@@ -296,15 +344,18 @@ function ProjectDialog({
           </div>
 
           <div className="dialog-actions">
+            {project.demoUrl ? (
+              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="button button-primary">
+                <ExternalLink aria-hidden="true" /> {t.projectActions.demo}
+              </a>
+            ) : null}
             {project.repositoryUrl ? (
-              <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className="button button-primary">
+              <a href={project.repositoryUrl} target="_blank" rel="noreferrer" className={`button ${project.demoUrl ? "button-secondary" : "button-primary"}`}>
                 <GitFork aria-hidden="true" />
                 {t.projectActions.github}
               </a>
             ) : (
-              <button type="button" className="button button-secondary" disabled>
-                {t.projectActions.unavailable}
-              </button>
+              <span className="source-note">{project.status === "academic" ? t.projectActions.privateSource : t.projectActions.unavailable}</span>
             )}
             <button type="button" className="button button-secondary" onClick={onClose}>
               {t.projectActions.close}
@@ -452,11 +503,14 @@ function ContactForm({ language }: { language: Language }) {
 
     if (profile.formspreeEndpoint) {
       setIsSending(true);
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
       try {
         const response = await fetch(profile.formspreeEndpoint, {
           method: "POST",
           headers: { Accept: "application/json" },
           body: form,
+          signal: controller.signal,
         });
         if (response.ok) {
           setStatus("delivered");
@@ -467,6 +521,7 @@ function ContactForm({ language }: { language: Language }) {
       } catch {
         setStatus("deliveryFailed");
       } finally {
+        window.clearTimeout(timeout);
         setIsSending(false);
       }
       return;
@@ -500,20 +555,20 @@ function ContactForm({ language }: { language: Language }) {
       <div className="field-row">
         <label>
           <span>{text.name}</span>
-          <input name="name" autoComplete="name" required />
+          <input name="name" autoComplete="name" maxLength={100} required />
         </label>
         <label>
           <span>{text.email}</span>
-          <input name="email" type="email" autoComplete="email" required />
+          <input name="email" type="email" autoComplete="email" maxLength={254} required />
         </label>
       </div>
       <label>
         <span>{text.company}</span>
-        <input name="company" autoComplete="organization" />
+        <input name="company" autoComplete="organization" maxLength={120} />
       </label>
       <label>
         <span>{text.message}</span>
-        <textarea name="message" rows={6} required />
+        <textarea name="message" rows={6} maxLength={3000} required />
       </label>
       <div className="form-footer">
         <button className="button button-primary" type="submit" disabled={isSending}>
@@ -548,6 +603,7 @@ export default function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const closeProject = useCallback(() => setSelectedProject(null), []);
   const [showTop, setShowTop] = useState(false);
   const t = copy[language];
 
@@ -581,13 +637,15 @@ export default function Portfolio() {
   ];
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="site-shell">
+      <a className="skip-link" href="#main-content">{language === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Khaled Abidi home">
+        <a className="brand" href="#top" aria-label={language === "fr" ? "Accueil de Khaled Abidi" : "Khaled Abidi home"}>
           <span className="brand-mark">K</span>
           <span>Khaled<span className="brand-dot">.</span></span>
         </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
+        <nav className="desktop-nav" aria-label={language === "fr" ? "Navigation principale" : "Main navigation"}>
           {navItems.map(([label, href]) => (
             <a href={href} key={href}>{label}</a>
           ))}
@@ -598,7 +656,7 @@ export default function Portfolio() {
             type="button"
             className="icon-button"
             onClick={() => setTheme((value) => (value === "dark" ? "light" : "dark"))}
-            aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}
+            aria-label={language === "fr" ? (theme === "dark" ? "Activer le thème clair" : "Activer le thème sombre") : (theme === "dark" ? "Use light theme" : "Use dark theme")}
           >
             {theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
           </button>
@@ -607,7 +665,7 @@ export default function Portfolio() {
             className="icon-button mobile-menu-button"
             onClick={() => setMenuOpen((value) => !value)}
             aria-expanded={menuOpen}
-            aria-label="Toggle menu"
+            aria-label={language === "fr" ? "Afficher ou masquer le menu" : "Toggle menu"}
           >
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
@@ -619,7 +677,7 @@ export default function Portfolio() {
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
-              aria-label="Mobile navigation"
+              aria-label={language === "fr" ? "Navigation mobile" : "Mobile navigation"}
             >
               {navItems.map(([label, href]) => (
                 <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>
@@ -629,7 +687,7 @@ export default function Portfolio() {
         </AnimatePresence>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="hero section-shell" id="top">
           <div className="hero-grid">
             <motion.div
@@ -672,6 +730,9 @@ export default function Portfolio() {
                 </Link>
                 <a className="button button-quiet" href="#contact">{t.hero.contactCta}</a>
               </div>
+              <a className="text-link hero-ats-link" href={language === "fr" ? "/Khaled-Abidi-CV-ATS-FR.pdf" : "/Khaled-Abidi-CV-ATS.pdf"} download>
+                <Download aria-hidden="true" /> {t.hero.atsCta}
+              </a>
             </motion.div>
 
             <motion.div
@@ -800,7 +861,7 @@ export default function Portfolio() {
             </div>
             <p>{t.section.projectsBody}</p>
           </motion.div>
-          <div className="filter-bar" role="group" aria-label="Project filters">
+          <div className="filter-bar" role="group" aria-label={language === "fr" ? "Filtres des projets" : "Project filters"}>
             {Object.entries(t.projectFilters).map(([key, label]) => (
               <button
                 type="button"
@@ -840,14 +901,24 @@ export default function Portfolio() {
                         <span key={technology}>{technology}</span>
                       ))}
                     </div>
-                    <button
-                      type="button"
-                      className="project-link"
-                      onClick={() => setSelectedProject(project)}
-                    >
-                      {t.projectActions.details}
-                      <ArrowUpRight aria-hidden="true" />
-                    </button>
+                    <div className="project-card-actions">
+                      <button
+                        type="button"
+                        className="project-link"
+                        aria-haspopup="dialog"
+                        aria-label={`${t.projectActions.details}: ${project.title}`}
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        {t.projectActions.details}
+                        <ArrowUpRight aria-hidden="true" />
+                      </button>
+                      {project.demoUrl ? (
+                        <a className="project-link project-demo-link" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${t.projectActions.demo}: ${project.title}`}>
+                          {t.projectActions.demo}
+                          <ExternalLink aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 </motion.article>
               ))}
@@ -1014,7 +1085,7 @@ export default function Portfolio() {
           <ProjectDialog
             project={selectedProject}
             language={language}
-            onClose={() => setSelectedProject(null)}
+            onClose={closeProject}
           />
         ) : null}
       </AnimatePresence>
@@ -1024,16 +1095,17 @@ export default function Portfolio() {
           <motion.button
             type="button"
             className="scroll-top"
-            aria-label="Back to top"
+            aria-label={language === "fr" ? "Retour en haut" : "Back to top"}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
           >
             <ArrowUp aria-hidden="true" />
           </motion.button>
         ) : null}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }

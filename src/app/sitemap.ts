@@ -8,14 +8,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: siteUrl,
-      lastModified: "2026-12-21",
+      url: `${siteUrl.replace(/\/$/, "")}/`,
+      lastModified: "2026-12-22",
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${siteUrl}/cv/`,
-      lastModified: "2026-12-21",
+      url: `${siteUrl.replace(/\/$/, "")}/cv/`,
+      lastModified: "2026-12-22",
       changeFrequency: "monthly",
       priority: 0.7,
     },

@@ -23,6 +23,7 @@ export type Project = {
   accent: string;
   code: string;
   repositoryUrl?: string;
+  demoUrl?: string;
 };
 
 // Only accept a public Formspree form URL, not an email address or arbitrary endpoint.
@@ -66,6 +67,7 @@ export const copy = {
       location: "Ottawa, Ontario, Canada",
       projectCta: "Explore my work",
       cvCta: "View CV",
+      atsCta: "Download ATS résumé (PDF)",
       contactCta: "Let's connect",
     },
     section: {
@@ -115,7 +117,9 @@ export const copy = {
       details: "View case study",
       close: "Close",
       github: "Open GitHub",
-      unavailable: "Source link pending",
+      demo: "Live demo",
+      unavailable: "Source not yet published",
+      privateSource: "Academic source kept private",
       overview: "Overview",
       role: "My role",
       challenge: "Challenge",
@@ -235,6 +239,7 @@ export const copy = {
       location: "Ottawa, Ontario, Canada",
       projectCta: "Voir mes projets",
       cvCta: "Voir mon CV",
+      atsCta: "Télécharger le CV ATS (PDF)",
       contactCta: "Me contacter",
     },
     section: {
@@ -284,7 +289,9 @@ export const copy = {
       details: "Voir l’étude de cas",
       close: "Fermer",
       github: "Ouvrir GitHub",
-      unavailable: "Code source à ajouter",
+      demo: "Démo en direct",
+      unavailable: "Code source non publié",
+      privateSource: "Code académique conservé privé",
       overview: "Vue d’ensemble",
       role: "Mon rôle",
       challenge: "Défi",
@@ -451,19 +458,19 @@ export const projects: Project[] = [
       en: [
         "Students, staff, and reservable resources",
         "Booking, cancellation, and conflict rules",
-        "Priority handling and validation",
+        "Priority handling, waiting list, and validation",
         "JSON persistence and documentation",
       ],
       fr: [
         "Étudiants, personnel et ressources réservables",
         "Réservation, annulation et conflits",
-        "Priorités et validations",
+        "Priorités, file d’attente et validations",
         "Persistance JSON et documentation",
       ],
     },
     role: {
-      en: "Academic team project contribution focused on object design, business rules, and maintainable C# code.",
-      fr: "Contribution de projet académique axée sur la conception objet, les règles métier et un code C# maintenable.",
+      en: "Designed the class diagram and implemented classes, interfaces, business rules, conflict detection, and JSON persistence in an academic team project.",
+      fr: "Conception du diagramme de classes et implémentation des classes, interfaces, règles métier, détection des conflits et persistance JSON dans un projet académique en équipe.",
     },
     challenge: {
       en: "Preventing two reservations from claiming the same resource and time while keeping the model easy to extend.",
@@ -764,6 +771,7 @@ export const projects: Project[] = [
     accent: "#D99A5B",
     code: "07",
     repositoryUrl: "https://github.com/Khaled-Abidi-Tech/brevano-cafe",
+    demoUrl: "https://khaled-abidi-tech.github.io/brevano-cafe/",
   },
   {
     id: "khaled-cv-generator",
@@ -814,6 +822,7 @@ export const projects: Project[] = [
     accent: "#22D3EE",
     code: "08",
     repositoryUrl: "https://github.com/Khaled-Abidi-Tech/khaled-cv-generator",
+    demoUrl: "https://khaled-abidi-tech.github.io/khaled-cv-generator/",
   },
   {
     id: "jobtrack",
