@@ -6,9 +6,9 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 
 - French and English content
 - Dark and light themes
-- Eight completed project case studies, with three featured projects (.NET, Android and web), filters, and a separate planned-project roadmap
+- Eight completed project case studies, with three featured projects (.NET, Android and web), filters, and a separate interactive JobTrack prototype
 - Three bilingual technical articles on Android WebView, C# object-oriented design and SQL reporting, with illustrative code examples
-- Authentic project screenshots, a source-derived simplified CitéHub class diagram, and a professional profile portrait
+- Authentic project screenshots, a source-derived simplified CitéHub class diagram and a relational SQL schema, and a professional profile portrait
 - Live demos of BRÉVANO and the CV Generator; direct language-matched ATS PDF download
 - Live public GitHub profile data
 - Interactive terminal and privacy-first contact form
@@ -80,3 +80,12 @@ When configured, the form submits to Formspree and shows a confirmation only aft
 - `public/social-preview.jpg` - 1200 × 630 portrait-based social preview
 - `public/project-previews/citehub-uml.png` - simplified class diagram based on CitéHub’s private academic UML; no personal data or private source included
 - `src/data/cv.ts` - bilingual CV content and approved public CV contact
+
+
+## JobTrack prototype / Prototype JobTrack
+
+[Interactive demo](https://khaled-abidi-tech.github.io/jobtrack/) · [Local backend setup](projects/jobtrack/README.md). AI-assisted prototype; the public demo stores data in the browser. The optional ASP.NET Core/PostgreSQL API runs locally only.
+
+## Automated quality checks
+
+See [the Quality workflow](https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io/actions/workflows/quality.yml) for browser, accessibility, Lighthouse and local API smoke tests. Results are measured by CI, not guaranteed in advance.

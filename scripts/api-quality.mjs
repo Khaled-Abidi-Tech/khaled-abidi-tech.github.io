@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+const url = "http://127.0.0.1:5088/applications";
+const call = (path = "", method = "GET", body) => fetch(url + path, { method, headers: { "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) });
+const draft = { company: "Fictional Test", role: "Intern", status: "saved", deadline: "2027-05-01", nextAction: "Review" };
+const bad = await call("", "POST", { ...draft, status: "unexpected" });
+assert.equal(bad.status, 400);
+const created = await call("", "POST", draft);
+assert.equal(created.status, 201);
+const entry = await created.json();
+assert(entry.id);
+const list = await (await call()).json();
+assert(list.some(e => e.id === entry.id && e.deadline === draft.deadline));
+const changed = await call("/" + entry.id, "PUT", { ...draft, status: "interview" });
+assert.equal(changed.status, 200);
+assert.equal((await changed.json()).status, "interview");
+assert.equal((await call("/" + entry.id, "DELETE")).status, 204);
+assert.equal((await call("/" + entry.id, "DELETE")).status, 404);
+console.log("API validation, create, read, update and delete passed.");

@@ -19,5 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    { url: `${siteUrl.replace(/\/$/, "")}/jobtrack/`, lastModified: "2026-12-22", changeFrequency: "monthly", priority: 0.6 },
   ];
 }

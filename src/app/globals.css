@@ -2803,3 +2803,5 @@ textarea:focus-visible {
   .technical-article-body { grid-template-columns: minmax(0, 1fr); }
   .technical-code pre { padding: 14px; font-size: 0.76rem; }
 }
+
+.technical-proof{margin:1.3rem 0;padding:1rem;border:1px solid currentColor;border-radius:12px;overflow-wrap:anywhere}.technical-proof h4{margin:0 0 .5rem}.technical-proof ul{padding-inline-start:1.4rem;list-style:disc}.technical-proof li{margin:.35rem 0}.technical-proof p{margin:.45rem 0 1rem}.roadmap-item{flex-wrap:wrap}

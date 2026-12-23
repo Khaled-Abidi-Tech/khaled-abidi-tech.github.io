@@ -127,14 +127,15 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
   const preview = projectPreviews[project.id];
   const accent = { "--project-accent": project.accent } as React.CSSProperties;
 
-  if (project.id === "citehub") {
+  if (project.id === "citehub" || project.id === "snow-operations") {
+    const cite = project.id === "citehub";
     return (
       <div className="project-mark project-mark--preview project-mark--uml" style={accent}>
         <div className="preview-browser">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/project-previews/citehub-uml.png" alt={fr ? "Diagramme UML simplifié des classes du projet CitéHub" : "Simplified class diagram of the CitéHub project"} width={1600} height={1137} loading="lazy" decoding="async" />
+          <img src={cite ? "/project-previews/citehub-uml.png" : "/project-previews/snow-erd.png"} alt={cite ? (fr ? "Diagramme UML simplifié des classes du projet CitéHub" : "Simplified class diagram of the CitéHub project") : (fr ? "Schéma relationnel des six tables SQL et de leurs clés" : "Relational diagram of six SQL tables and their keys")} width={cite ? 1600 : 1414} height={cite ? 1137 : 1276} loading="lazy" decoding="async" />
         </div>
-        <span className="preview-caption preview-caption--web">{fr ? "Diagramme UML" : "UML class diagram"}</span>
+        <span className="preview-caption preview-caption--web">{cite ? (fr ? "Diagramme UML" : "UML class diagram") : (fr ? "Schéma relationnel SQL" : "SQL relational schema")}</span>
       </div>
     );
   }
@@ -161,7 +162,7 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
     );
   }
 
-  const isPlanned = project.status === "planned";
+  const isPlanned = project.status === "planned" || project.status === "prototype";
   const visual = project.id === "citehub"
     ? {
         title: "CitéHub · C# / .NET",
@@ -186,7 +187,7 @@ function ProjectMark({ project, language }: { project: Project; language: Langua
         : {
             title: "JobTrack",
             steps: fr ? ["Candidatures", "Entrevues", "Suivis"] : ["Applications", "Interviews", "Follow-ups"],
-            caption: fr ? "Concept du parcours à développer" : "Proposed workflow to be built",
+            caption: fr ? "Prototype interactif" : "Interactive prototype",
             icon: <FileText aria-hidden="true" />,
           };
 
@@ -331,6 +332,22 @@ function ProjectDialog({
             ))}
           </ul>
 
+          {project.id === "citehub" ? (
+            <section className="technical-proof" aria-label={language === "fr" ? "Scénarios de tests" : "Test scenarios"}>
+              <h4>{language === "fr" ? "Cinq suites de tests dans le code source" : "Five test suites in the source"}</h4>
+              <p>{language === "fr" ? "Scénarios identifiés dans le dépôt académique privé. L’exécution est vérifiée séparément par CI ; aucune donnée personnelle n’est publiée." : "Scenarios identified in the private academic repository. Execution is checked separately by CI; no personal data is published."}</p>
+              <ul>
+                {(language === "fr" ? ["Créneaux : égalité, hachage et limites adjacentes", "Réservations : conflits, priorité, attente, annulation, notification et tarifs", "Formations requises et recherche flexible", "Initialisation répétée sans doublons", "Persistance JSON et restauration des types"] : ["Time slots: equality, hashing and adjacent boundaries", "Bookings: conflicts, priority, waiting, cancellation, notification and fares", "Required training and flexible search", "Repeated initialization without duplicates", "JSON persistence and type restoration"]).map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+          ) : null}
+          {project.id === "snow-operations" ? (
+            <section className="technical-proof">
+              <h4>{language === "fr" ? "Données et relations vérifiables" : "Verifiable data relationships"}</h4>
+              <p>{language === "fr" ? "Six tables et six relations issues du script SQL de création sauvegardé : clés primaires et étrangères, contrainte unique, colonnes obligatoires et règles CHECK. Aucune donnée client n’est publiée." : "Six tables and six relationships from the saved SQL creation script: primary and foreign keys, a unique constraint, required columns and CHECK rules. No client records are published."}</p>
+              <a className="text-link uml-full-link" href="/project-previews/snow-erd.png" target="_blank" rel="noreferrer">{language === "fr" ? "Agrandir le schéma relationnel" : "Enlarge the relational schema"} <ExternalLink aria-hidden="true" /></a>
+            </section>
+          ) : null}
           {project.id === "citehub" ? (
             <a className="text-link uml-full-link" href="/project-previews/citehub-uml.png" target="_blank" rel="noreferrer">
               {language === "fr" ? "Agrandir le diagramme UML simplifié" : "Enlarge the simplified UML diagram"}
@@ -611,13 +628,13 @@ export default function Portfolio() {
   const filteredProjects = useMemo(
     () => [...projects]
       .sort((a, b) => projectPriority.indexOf(a.id) - projectPriority.indexOf(b.id))
-      .filter((project) => project.status !== "planned" && (filter === "all" || project.category === filter)),
+      .filter((project) => project.status !== "planned" && project.status !== "prototype" && (filter === "all" || project.category === filter)),
     [filter],
   );
 
   const featuredProjects = filteredProjects.filter((project) => featuredProjectIds.has(project.id));
   const otherProjects = filteredProjects.filter((project) => !featuredProjectIds.has(project.id));
-  const plannedProjects = projects.filter((project) => project.status === "planned");
+  const plannedProjects = projects.filter((project) => project.status === "planned" || project.status === "prototype");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -907,13 +924,14 @@ export default function Portfolio() {
               {plannedProjects.map((project) => (
                 <div className="roadmap-item" key={project.id}>
                   <div className="roadmap-copy">
-                    <span className="project-status status-planned">{t.projectStatus.planned}</span>
+                    <span className="project-status status-planned">{t.projectStatus[project.status]}</span>
                     <h4>{project.title}</h4>
                     <p>{project.summary[language]}</p>
                     <div className="tag-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
                   </div>
+                  {project.demoUrl ? <a className="button button-primary" href={project.demoUrl}>{language === "fr" ? "Essayer la démo" : "Try the demo"} <ArrowUpRight aria-hidden="true" /></a> : null}
                   <button type="button" className="project-link" aria-haspopup="dialog" onClick={() => setSelectedProject(project)}>
-                    {language === "fr" ? "Voir le concept" : "View concept"}
+                    {language === "fr" ? "Voir les détails" : "View details"}
                     <ArrowUpRight aria-hidden="true" />
                   </button>
                 </div>

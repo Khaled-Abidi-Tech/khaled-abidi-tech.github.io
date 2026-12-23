@@ -1,0 +1,66 @@
+name: Portfolio quality
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --legacy-peer-deps playwright@1.55.0 @axe-core/playwright@4 lighthouse@12
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: |
+          mkdir -p quality-results
+          npx serve out -l 4173 > /tmp/portfolio-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/portfolio-quality.mjs
+      - name: Lighthouse measurement
+        if: always()
+        run: |
+          mkdir -p quality-results
+          if ! curl -fsS http://127.0.0.1:4173/ >/dev/null; then npx serve out -l 4173 >/tmp/portfolio-server.log 2>&1 & sleep 3; fi
+          export CHROME_PATH=$(node --input-type=module -e "import { chromium } from 'playwright'; console.log(chromium.executablePath())")
+          npx lighthouse http://127.0.0.1:4173/ --quiet --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=quality-results/lighthouse.json
+          node -e "const r=require('./quality-results/lighthouse.json'); console.log(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,Math.round(v.score*100)])))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-results
+          path: quality-results
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: jobtrack
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: jobtrack
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U jobtrack" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: dotnet build projects/jobtrack/api/JobTrack.Api.csproj --configuration Release
+      - name: API smoke test
+        env:
+          ConnectionStrings__JobTrack: Host=127.0.0.1;Database=jobtrack;Username=jobtrack;Password=ci-only-password
+        run: |
+          dotnet run --project projects/jobtrack/api/JobTrack.Api.csproj --configuration Release --no-build --no-launch-profile >/tmp/jobtrack-api.log 2>&1 &
+          for i in {1..40}; do curl -fsS http://127.0.0.1:5088/health && break; sleep 1; done
+          node scripts/api-quality.mjs || { cat /tmp/jobtrack-api.log; exit 1; }

@@ -14,7 +14,7 @@ export type Project = {
   summary: LocalizedText;
   description: LocalizedText;
   category: "dotnet" | "android" | "sql" | "web";
-  status: "complete" | "academic" | "planned";
+  status: "complete" | "academic" | "planned" | "prototype";
   technologies: string[];
   features: Record<Language, string[]>;
   role: LocalizedText;
@@ -83,7 +83,7 @@ export const copy = {
       projectsTitle: "Featured projects",
       moreProjects: "More completed projects",
       filteredProjects: "Projects",
-      roadmapTitle: "Next project",
+      roadmapTitle: "Interactive prototype",
       projectsBody:
         "Three selected projects demonstrate different skills: .NET architecture, native Android and responsive web development. Explore all eight completed projects below.",
       journeyEyebrow: "Learning path",
@@ -117,6 +117,7 @@ export const copy = {
       complete: "Completed",
       academic: "Academic",
       planned: "Planned",
+      prototype: "Prototype",
     },
     projectActions: {
       details: "View case study",
@@ -323,7 +324,7 @@ export const copy = {
       projectsTitle: "Projets à la une",
       moreProjects: "Autres projets réalisés",
       filteredProjects: "Projets",
-      roadmapTitle: "Prochain projet",
+      roadmapTitle: "Prototype interactif",
       projectsBody:
         "Trois projets illustrent des compétences complémentaires : architecture .NET, Android natif et développement Web adaptatif. Découvrez les huit projets réalisés ci-dessous.",
       journeyEyebrow: "Parcours",
@@ -357,6 +358,7 @@ export const copy = {
       complete: "Terminé",
       academic: "Académique",
       planned: "Prévu",
+      prototype: "Prototype",
     },
     projectActions: {
       details: "Voir l’étude de cas",
@@ -963,47 +965,27 @@ export const projects: Project[] = [
   {
     id: "jobtrack",
     title: "JobTrack",
-    eyebrow: {
-      en: "Planned CO-OP workflow app",
-      fr: "Application CO-OP planifiée",
-    },
+    eyebrow: { en: "AI-assisted CO-OP tracker prototype", fr: "Prototype de suivi CO-OP assisté par IA" },
     summary: {
-      en: "A planned application for organizing job applications, interviews, reminders, and outcomes.",
-      fr: "Une application prévue pour organiser candidatures, entrevues, rappels et résultats.",
+      en: "Try a bilingual application tracker with search, filters, status, deadlines and a personal dashboard. Public demo uses browser storage.",
+      fr: "Essayez un suivi bilingue des candidatures avec recherche, filtres, statuts, échéances et tableau de bord. La démo publique utilise le stockage du navigateur.",
     },
     description: {
-      en: "JobTrack is a future project concept kept visible in the roadmap without being presented as completed work.",
-      fr: "JobTrack est une idée de projet futur visible dans la feuille de route sans être présentée comme un travail terminé.",
+      en: "An AI-assisted prototype with a React interface and optional local ASP.NET Core / PostgreSQL backend. No hosted API or user accounts are provided.",
+      fr: "Un prototype assisté par IA avec interface React et serveur local ASP.NET Core / PostgreSQL facultatif. Aucun serveur distant ni compte utilisateur n’est fourni.",
     },
     category: "web",
-    status: "planned",
-    technologies: ["React", "ASP.NET Core", "PostgreSQL", "Authentication"],
+    status: "prototype",
+    technologies: ["React", "TypeScript", "ASP.NET Core", "PostgreSQL"],
     features: {
-      en: [
-        "Application status workflow",
-        "Interview calendar and reminders",
-        "Recruiter notes and follow-ups",
-        "Personal conversion dashboard",
-      ],
-      fr: [
-        "Suivi du statut des candidatures",
-        "Calendrier et rappels d’entrevue",
-        "Notes recruteurs et suivis",
-        "Tableau de bord personnel",
-      ],
+      en: ["Create, edit and delete applications", "Search and filter by status", "Deadline and next-action tracking", "Local storage or optional local API"],
+      fr: ["Ajouter, modifier et supprimer des candidatures", "Recherche et filtre par statut", "Suivi des échéances et prochaines actions", "Stockage navigateur ou API locale facultative"],
     },
-    role: {
-      en: "Roadmap item planned as a complete full-stack student project.",
-      fr: "Projet de feuille de route prévu comme application étudiante full-stack complète.",
-    },
-    challenge: {
-      en: "Designing a workflow that is useful for students and simple enough to use every week.",
-      fr: "Concevoir un parcours utile aux étudiants et assez simple pour être utilisé chaque semaine.",
-    },
-    outcome: {
-      en: "A clearly marked next project rather than an invented completed product.",
-      fr: "Un prochain projet clairement identifié, plutôt qu’un produit terminé inventé.",
-    },
+    role: { en: "AI-assisted prototype prepared for further student development and review.", fr: "Prototype assisté par IA préparé pour approfondissement et révision par l’étudiant." },
+    challenge: { en: "Separate the public demonstration from personal data and the local database.", fr: "Séparer la démonstration publique des données personnelles et de la base locale." },
+    outcome: { en: "Try the browser prototype; server code and local setup instructions are in the repository. Authentication and hosted deployment remain future work.", fr: "Essayez le prototype navigateur ; le code serveur et les instructions locales figurent dans le dépôt. Authentification et hébergement restent à développer." },
+    repositoryUrl: "https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io/tree/main/projects/jobtrack",
+    demoUrl: "/jobtrack/",
     accent: "#3B82F6",
     code: "09",
   },
