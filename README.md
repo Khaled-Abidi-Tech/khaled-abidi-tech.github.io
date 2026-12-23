@@ -6,7 +6,8 @@ A bilingual, responsive developer portfolio for Khaled Abidi built with Next.js,
 
 - French and English content
 - Dark and light themes
-- Eight filterable project case studies across .NET, Android, SQL, and web
+- Eight completed project case studies, with three featured projects (.NET, Android and web), filters, and a separate planned-project roadmap
+- Three bilingual technical articles on Android WebView, C# object-oriented design and SQL reporting, with illustrative code examples
 - Authentic project screenshots, a source-derived simplified CitéHub class diagram, and a professional profile portrait
 - Live demos of BRÉVANO and the CV Generator; direct language-matched ATS PDF download
 - Live public GitHub profile data

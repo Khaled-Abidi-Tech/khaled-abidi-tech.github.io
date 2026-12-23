@@ -89,9 +89,10 @@ function LanguageToggle({
 }
 
 const projectPriority = [
-  "citehub", "brevano", "snow-operations", "khaled-cv-generator", "periodic-elements",
+  "citehub", "periodic-elements", "brevano", "snow-operations", "khaled-cv-generator",
   "portfolio", "student-list", "number-name-reveal", "jobtrack",
 ];
+const featuredProjectIds = new Set(["citehub", "periodic-elements", "brevano"]);
 
 const projectPreviews: Record<string, { src: string; mobile: boolean; alt: Record<Language, string> }> = {
   brevano: {
@@ -610,9 +611,13 @@ export default function Portfolio() {
   const filteredProjects = useMemo(
     () => [...projects]
       .sort((a, b) => projectPriority.indexOf(a.id) - projectPriority.indexOf(b.id))
-      .filter((project) => filter === "all" || project.category === filter),
+      .filter((project) => project.status !== "planned" && (filter === "all" || project.category === filter)),
     [filter],
   );
+
+  const featuredProjects = filteredProjects.filter((project) => featuredProjectIds.has(project.id));
+  const otherProjects = filteredProjects.filter((project) => !featuredProjectIds.has(project.id));
+  const plannedProjects = projects.filter((project) => project.status === "planned");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -629,12 +634,59 @@ export default function Portfolio() {
 
   const navItems = [
     [t.nav.about, "#about"],
-    [t.nav.skills, "#skills"],
     [t.nav.projects, "#projects"],
+    [t.nav.skills, "#skills"],
     [t.nav.journey, "#journey"],
     [t.nav.writing, "#notes"],
     [t.nav.contact, "#contact"],
   ];
+
+  const renderProject = (project: Project) => (
+    <motion.article
+                  layout
+                  className="project-card"
+                  key={project.id}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.28 }}
+                >
+                  <ProjectMark project={project} language={language} />
+                  <div className="project-card-body">
+                    <div className="project-card-topline">
+                      <span>{project.eyebrow[language]}</span>
+                      <span className={`project-status status-${project.status}`}>
+                        {t.projectStatus[project.status]}
+                      </span>
+                    </div>
+                    <h3>{project.title}</h3>
+                    <p>{project.summary[language]}</p>
+                    <div className="tag-list">
+                      {project.technologies.slice(0, 4).map((technology) => (
+                        <span key={technology}>{technology}</span>
+                      ))}
+                    </div>
+                    <div className="project-card-actions">
+                      <button
+                        type="button"
+                        className="project-link"
+                        aria-haspopup="dialog"
+                        aria-label={`${t.projectActions.details}: ${project.title}`}
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        {t.projectActions.details}
+                        <ArrowUpRight aria-hidden="true" />
+                      </button>
+                      {project.demoUrl ? (
+                        <a className="project-link project-demo-link" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${t.projectActions.demo}: ${project.title}`}>
+                          {t.projectActions.demo}
+                          <ExternalLink aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  </div>
+                </motion.article>
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -815,6 +867,61 @@ export default function Portfolio() {
           </div>
         </section>
 
+        <section className="section-shell section-block" id="projects">
+          <motion.div className="section-heading" {...fadeUp}>
+            <div>
+              <span className="section-kicker">{t.section.projectsEyebrow}</span>
+              <h2>{filter === "all" ? t.section.projectsTitle : t.section.filteredProjects}</h2>
+            </div>
+            <p>{t.section.projectsBody}</p>
+          </motion.div>
+          <div className="filter-bar" role="group" aria-label={language === "fr" ? "Filtres des projets" : "Project filters"}>
+            {Object.entries(t.projectFilters).map(([key, label]) => (
+              <button
+                type="button"
+                key={key}
+                className={filter === key ? "active" : ""}
+                onClick={() => setFilter(key)}
+                aria-pressed={filter === key}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <motion.div layout className={`projects-grid ${filter === "all" ? "featured-projects-grid" : ""}`}>
+            <AnimatePresence mode="popLayout">
+              {(filter === "all" ? featuredProjects : filteredProjects).map(renderProject)}
+            </AnimatePresence>
+          </motion.div>
+          {filter === "all" && otherProjects.length > 0 ? (
+            <div className="more-projects">
+              <h3 className="projects-subheading">{t.section.moreProjects}</h3>
+              <motion.div layout className="projects-grid">
+                <AnimatePresence mode="popLayout">{otherProjects.map(renderProject)}</AnimatePresence>
+              </motion.div>
+            </div>
+          ) : null}
+          {filter === "all" && plannedProjects.length > 0 ? (
+            <aside className="project-roadmap" aria-label={t.section.roadmapTitle}>
+              <h3 className="projects-subheading">{t.section.roadmapTitle}</h3>
+              {plannedProjects.map((project) => (
+                <div className="roadmap-item" key={project.id}>
+                  <div className="roadmap-copy">
+                    <span className="project-status status-planned">{t.projectStatus.planned}</span>
+                    <h4>{project.title}</h4>
+                    <p>{project.summary[language]}</p>
+                    <div className="tag-list">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+                  </div>
+                  <button type="button" className="project-link" aria-haspopup="dialog" onClick={() => setSelectedProject(project)}>
+                    {language === "fr" ? "Voir le concept" : "View concept"}
+                    <ArrowUpRight aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </aside>
+          ) : null}
+        </section>
+
         <section className="section-shell section-block" id="skills">
           <motion.div className="section-heading" {...fadeUp}>
             <div>
@@ -851,79 +958,6 @@ export default function Portfolio() {
               </span>
             ))}
           </div>
-        </section>
-
-        <section className="section-shell section-block" id="projects">
-          <motion.div className="section-heading" {...fadeUp}>
-            <div>
-              <span className="section-kicker">{t.section.projectsEyebrow}</span>
-              <h2>{t.section.projectsTitle}</h2>
-            </div>
-            <p>{t.section.projectsBody}</p>
-          </motion.div>
-          <div className="filter-bar" role="group" aria-label={language === "fr" ? "Filtres des projets" : "Project filters"}>
-            {Object.entries(t.projectFilters).map(([key, label]) => (
-              <button
-                type="button"
-                key={key}
-                className={filter === key ? "active" : ""}
-                onClick={() => setFilter(key)}
-                aria-pressed={filter === key}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <motion.div layout className="projects-grid">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
-                <motion.article
-                  layout
-                  className="project-card"
-                  key={project.id}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.28 }}
-                >
-                  <ProjectMark project={project} language={language} />
-                  <div className="project-card-body">
-                    <div className="project-card-topline">
-                      <span>{project.eyebrow[language]}</span>
-                      <span className={`project-status status-${project.status}`}>
-                        {t.projectStatus[project.status]}
-                      </span>
-                    </div>
-                    <h3>{project.title}</h3>
-                    <p>{project.summary[language]}</p>
-                    <div className="tag-list">
-                      {project.technologies.slice(0, 4).map((technology) => (
-                        <span key={technology}>{technology}</span>
-                      ))}
-                    </div>
-                    <div className="project-card-actions">
-                      <button
-                        type="button"
-                        className="project-link"
-                        aria-haspopup="dialog"
-                        aria-label={`${t.projectActions.details}: ${project.title}`}
-                        onClick={() => setSelectedProject(project)}
-                      >
-                        {t.projectActions.details}
-                        <ArrowUpRight aria-hidden="true" />
-                      </button>
-                      {project.demoUrl ? (
-                        <a className="project-link project-demo-link" href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${t.projectActions.demo}: ${project.title}`}>
-                          {t.projectActions.demo}
-                          <ExternalLink aria-hidden="true" />
-                        </a>
-                      ) : null}
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </motion.div>
         </section>
 
         <section className="section-shell section-block" id="journey">
@@ -991,25 +1025,32 @@ export default function Portfolio() {
             </div>
           </motion.div>
           <div className="notes-grid">
-            {t.notes.map((note, index) => (
-              <motion.article
-                className="note-card"
-                key={note.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-              >
-                <div className="note-index">0{index + 1}</div>
+            {t.notes.map((note) => (
+              <article className="note-card" key={note.id} id={note.id}>
                 <BookOpen aria-hidden="true" />
                 <span>{note.topic}</span>
                 <h3>{note.title}</h3>
                 <p>{note.summary}</p>
-                <a href="#contact">
-                  {language === "en" ? "Ask me about it" : "Me poser une question"}
-                  <ArrowRight aria-hidden="true" />
-                </a>
-              </motion.article>
+                <details className="technical-article">
+                  <summary>
+                    <span className="note-read-label">{t.section.readNote}</span>
+                    <span className="note-close-label">{t.section.closeNote}</span>
+                    <ChevronRight aria-hidden="true" />
+                  </summary>
+                  <div className="technical-article-body">
+                    {note.article.map((part) => (
+                      <section key={part.heading}>
+                        <h4>{part.heading}</h4>
+                        <p>{part.body}</p>
+                      </section>
+                    ))}
+                    <figure className="technical-code">
+                      <figcaption>{note.exampleLabel}</figcaption>
+                      <pre tabIndex={0}><code>{note.code}</code></pre>
+                    </figure>
+                  </div>
+                </details>
+              </article>
             ))}
           </div>
         </section>

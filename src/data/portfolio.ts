@@ -61,9 +61,9 @@ export const copy = {
       period: "May – December 2027",
       greeting: "Hi, I'm",
       role:
-        "Software Developer | Computer Programming Student | Seeking CO-OP May–December 2027",
+        "Software Development Student",
       intro:
-        "Computer Programming student at Collège La Cité, building clear, reliable software across mobile, desktop, data, and the web.",
+        "Computer Programming at Collège La Cité. I build practical applications with C#, .NET, SQL, Android and web technologies.",
       location: "Ottawa, Ontario, Canada",
       projectCta: "Explore my work",
       cvCta: "View CV",
@@ -79,19 +79,24 @@ export const copy = {
       skillsTitle: "Tools I am learning by building.",
       skillsBody:
         "Levels reflect where I can currently contribute. Projects and coursework remain the evidence; I avoid inflated percentages.",
-      projectsEyebrow: "Selected work",
-      projectsTitle: "Projects with a clear problem to solve.",
+      projectsEyebrow: "Portfolio",
+      projectsTitle: "Featured projects",
+      moreProjects: "More completed projects",
+      filteredProjects: "Projects",
+      roadmapTitle: "Next project",
       projectsBody:
-        "Completed coursework is marked academic. Planned ideas are kept separate, so every claim is easy to verify.",
+        "Three selected projects demonstrate different skills: .NET architecture, native Android and responsive web development. Explore all eight completed projects below.",
       journeyEyebrow: "Learning path",
       journeyTitle: "Education first. Progress every project.",
       notesEyebrow: "Technical notes",
-      notesTitle: "What I am learning, explained simply.",
+      notesTitle: "Technical articles",
+      readNote: "Read article",
+      closeNote: "Close article",,
       contactEyebrow: "Start a conversation",
       contactTitle: "Have a project, a question, or a CO-OP opportunity?",
     },
     stats: [
-      { value: "8", label: "project case studies" },
+      { value: "8", label: "completed project case studies" },
       { value: "10+", label: "tools used in coursework" },
       { value: "FR · EN", label: "working languages" },
       { value: "2027", label: "CO-OP availability" },
@@ -170,18 +175,81 @@ export const copy = {
         title: "Keeping a WebView inside an application",
         summary:
           "How WebViewClient, Serializable extras, and layouts work together in a two-activity Android app.",
+        id: "android-webview",
+        article: [
+          {
+            "heading": "The problem",
+            "body": "A reference app needs to display a list of records and open the selected record’s web page without interrupting the user’s navigation. In a two-activity Android design, the list remains responsible for selection and the detail activity for presenting the chosen content."
+          },
+          {
+            "heading": "Passing only what the next screen needs",
+            "body": "An explicit Intent opens the detail activity. A Serializable data object can carry a small selected record; the destination checks that data is present before reading the URL. For larger records, passing an identifier and loading the data locally is often a better separation."
+          },
+          {
+            "heading": "Keeping navigation predictable",
+            "body": "A WebViewClient handles navigation inside the WebView. Load trusted HTTPS addresses, keep JavaScript disabled unless the page genuinely requires it, and handle missing or invalid URLs. The layout should remain readable in portrait and landscape orientations."
+          },
+          {
+            "heading": "What to test",
+            "body": "Select different records, rotate the device, use the back button, and try loading a page without a network connection. These cases help separate problems in selection, activity recreation and remote content loading."
+          }
+        ],
+        exampleLabel: "Illustrative Kotlin fragment (not a copy of the project source)",
+        code: "webView.webViewClient = WebViewClient()\nwebView.settings.javaScriptEnabled = false\nwebView.loadUrl(\"https://en.wikipedia.org/wiki/Helium\")",
       },
       {
         topic: "C# · OOP",
         title: "Thinking in objects, not in screens",
         summary:
           "A practical view of classes, responsibilities, validation, and persistence in a college project.",
+        id: "csharp-oop",
+        article: [
+          {
+            "heading": "Start from the domain",
+            "body": "CitéHub manages campus users, resources and reservations. A student and a staff member share a common user abstraction. Rooms, equipment and workshops share a resource abstraction while retaining their distinct rules. This makes the model easier to extend than a menu containing all the rules."
+          },
+          {
+            "heading": "Keep business rules in the service",
+            "body": "A reservation request must pass validation before it changes state. The service coordinates resource availability, training requirements, capacity, priorities and requests already in progress. Separating validation from the console interface means the same rules can be reused later by another interface."
+          },
+          {
+            "heading": "Model time explicitly",
+            "body": "Two time ranges overlap when the first starts before the second ends and ends after the second starts. Strict inequalities allow adjacent bookings to meet at a boundary. Validate each range first: its end must follow its start."
+          },
+          {
+            "heading": "Make persistence replaceable",
+            "body": "A generic repository interface separates domain logic from storage. CitéHub has in-memory and JSON-backed repositories. This makes testing the business rules independently from file I/O easier; JSON persistence also lets records survive an application restart."
+          }
+        ],
+        exampleLabel: "Illustrative C# overlap rule",
+        code: "static bool Overlaps(DateTime startA, DateTime endA,\n                     DateTime startB, DateTime endB)\n{\n    return startA < endB && startB < endA;\n}",
       },
       {
         topic: "SQL · Data",
         title: "Turning business rules into reliable queries",
         summary:
           "Why constraints, joins, grouping, and explicit validation matter before building a dashboard.",
+        id: "sql-business-rules",
+        article: [
+          {
+            "heading": "Design before querying",
+            "body": "A snow-removal database links clients, contracts, operators, storm events and service visits. Primary keys identify records; foreign keys connect them. NOT NULL, uniqueness and appropriate CHECK constraints help keep impossible data out of the database."
+          },
+          {
+            "heading": "Choose the join for the question",
+            "body": "INNER JOIN returns matching rows. LEFT JOIN preserves all rows from the left table, even when no match exists. When counting contracts for every client, LEFT JOIN and COUNT on the contract key return zero for clients with no contracts."
+          },
+          {
+            "heading": "Filter and aggregate in the right order",
+            "body": "WHERE filters individual rows before grouping. GROUP BY combines rows into groups, and HAVING filters the resulting groups, for example to keep only clients with at least three contracts. Use explicit sorting to make reports predictable."
+          },
+          {
+            "heading": "Validate the results",
+            "body": "Test clients without contracts, clients with several contracts, inactive contracts and records at date boundaries. Compare a few results with small hand-calculated examples before showing totals in a dashboard."
+          }
+        ],
+        exampleLabel: "Illustrative SQL Server query using a simplified schema",
+        code: "SELECT Clients.ClientID,\n       COUNT(Contrats.ContratID) AS NbContrats\nFROM Clients\nLEFT JOIN Contrats\n    ON Clients.ClientID = Contrats.ClientID\nGROUP BY Clients.ClientID\nORDER BY NbContrats DESC, Clients.ClientID;",
       },
     ],
     terminal: {
@@ -233,9 +301,9 @@ export const copy = {
       period: "mai – décembre 2027",
       greeting: "Bonjour, je suis",
       role:
-        "Développeur logiciel | Étudiant en programmation informatique | Recherche un stage CO-OP mai–décembre 2027",
+        "Étudiant en développement logiciel",
       intro:
-        "Étudiant en programmation informatique au Collège La Cité. Je construis des logiciels clairs et fiables sur mobile, ordinateur, données et Web.",
+        "Programmation informatique au Collège La Cité. Je développe des applications concrètes avec C#, .NET, SQL, Android et les technologies Web.",
       location: "Ottawa, Ontario, Canada",
       projectCta: "Voir mes projets",
       cvCta: "Voir mon CV",
@@ -251,19 +319,24 @@ export const copy = {
       skillsTitle: "Des technologies apprises en construisant.",
       skillsBody:
         "Les niveaux indiquent ma contribution actuelle. Les projets et les laboratoires servent de preuves; aucun pourcentage artificiel.",
-      projectsEyebrow: "Projets sélectionnés",
-      projectsTitle: "Des projets liés à de vrais problèmes.",
+      projectsEyebrow: "Portfolio",
+      projectsTitle: "Projets à la une",
+      moreProjects: "Autres projets réalisés",
+      filteredProjects: "Projets",
+      roadmapTitle: "Prochain projet",
       projectsBody:
-        "Les travaux terminés sont identifiés comme académiques. Les idées futures restent clairement séparées des projets réalisés.",
+        "Trois projets illustrent des compétences complémentaires : architecture .NET, Android natif et développement Web adaptatif. Découvrez les huit projets réalisés ci-dessous.",
       journeyEyebrow: "Parcours",
       journeyTitle: "L’école d’abord. Des progrès à chaque projet.",
       notesEyebrow: "Notes techniques",
-      notesTitle: "Ce que j’apprends, expliqué simplement.",
+      notesTitle: "Articles techniques",
+      readNote: "Lire l’article",
+      closeNote: "Fermer l’article",,
       contactEyebrow: "Démarrer une conversation",
       contactTitle: "Un projet, une question ou une occasion CO-OP ?",
     },
     stats: [
-      { value: "8", label: "études de projets" },
+      { value: "8", label: "projets réalisés" },
       { value: "10+", label: "outils utilisés en cours" },
       { value: "FR · EN", label: "langues de travail" },
       { value: "2027", label: "disponibilité CO-OP" },
@@ -342,18 +415,81 @@ export const copy = {
         title: "Garder une page Web dans une application",
         summary:
           "Comment WebViewClient, les extras Serializable et les layouts travaillent ensemble dans une application à deux activités.",
+        id: "android-webview",
+        article: [
+          {
+            "heading": "Le problème",
+            "body": "Une application de référence doit afficher une liste d’enregistrements et ouvrir la page Web de l’élément choisi sans interrompre la navigation. Avec deux activités Android, la liste gère la sélection et l’activité de détail affiche le contenu choisi."
+          },
+          {
+            "heading": "Transmettre seulement les données nécessaires",
+            "body": "Un Intent explicite ouvre l’activité de détail. Un petit objet Serializable peut transporter l’enregistrement sélectionné; l’activité de destination vérifie la présence des données avant de lire l’URL. Pour des objets plus volumineux, transmettre un identifiant et charger les données localement offre souvent une meilleure séparation."
+          },
+          {
+            "heading": "Garder une navigation prévisible",
+            "body": "WebViewClient gère la navigation à l’intérieur du WebView. Il faut charger des adresses HTTPS dignes de confiance, laisser JavaScript désactivé sauf nécessité et gérer les liens absents ou invalides. La mise en page doit rester lisible en portrait et en paysage."
+          },
+          {
+            "heading": "Les vérifications à effectuer",
+            "body": "Sélectionner plusieurs éléments, faire tourner l’appareil, utiliser le bouton Retour et essayer un chargement sans réseau. Ces cas permettent de distinguer les problèmes de sélection, de recréation de l’activité et de chargement du contenu distant."
+          }
+        ],
+        exampleLabel: "Extrait Kotlin illustratif (pas une copie du code source)",
+        code: "webView.webViewClient = WebViewClient()\nwebView.settings.javaScriptEnabled = false\nwebView.loadUrl(\"https://en.wikipedia.org/wiki/Helium\")",
       },
       {
         topic: "C# · POO",
         title: "Penser en objets, pas seulement en écrans",
         summary:
           "Une approche pratique des classes, responsabilités, validations et mécanismes de persistance.",
+        id: "csharp-oop",
+        article: [
+          {
+            "heading": "Partir du domaine métier",
+            "body": "CitéHub gère les usagers, les ressources et les réservations du campus. L’étudiant et le personnel partagent une abstraction d’usager. Les salles, les équipements et les ateliers partagent une abstraction de ressource tout en conservant leurs règles propres. Le modèle est ainsi plus facile à faire évoluer qu’un menu qui contient toutes les règles."
+          },
+          {
+            "heading": "Garder les règles métier dans le service",
+            "body": "Une demande de réservation doit passer les validations avant de changer d’état. Le service coordonne les disponibilités, les exigences de formation, la capacité, les priorités et les demandes existantes. Séparer la validation de l’interface console permet de réutiliser les mêmes règles avec une autre interface."
+          },
+          {
+            "heading": "Modéliser les créneaux explicitement",
+            "body": "Deux créneaux se chevauchent lorsque le premier commence avant la fin du second et se termine après le début du second. Les inégalités strictes autorisent deux réservations consécutives. Il faut d’abord vérifier que chaque date de fin suit sa date de début."
+          },
+          {
+            "heading": "Rendre la persistance interchangeable",
+            "body": "Une interface générique de dépôt sépare la logique métier du stockage. CitéHub dispose de dépôts en mémoire et de dépôts sauvegardés en JSON. Cette séparation facilite les tests des règles métier sans lecture ni écriture de fichier; le JSON permet aussi de retrouver les données après un redémarrage."
+          }
+        ],
+        exampleLabel: "Règle de chevauchement illustrative en C#",
+        code: "static bool Chevauche(DateTime debutA, DateTime finA,\n                      DateTime debutB, DateTime finB)\n{\n    return debutA < finB && debutB < finA;\n}",
       },
       {
         topic: "SQL · Données",
         title: "Transformer une règle métier en requête fiable",
         summary:
           "Pourquoi les contraintes, jointures, regroupements et validations sont essentiels avant un tableau de bord.",
+        id: "sql-business-rules",
+        article: [
+          {
+            "heading": "Concevoir avant d’interroger",
+            "body": "Une base de données de déneigement relie les clients, les contrats, les opérateurs, les tempêtes et les passages. Les clés primaires identifient les enregistrements; les clés étrangères les relient. Les contraintes NOT NULL, d’unicité et CHECK adaptées empêchent l’insertion de données incohérentes."
+          },
+          {
+            "heading": "Choisir la jointure selon la question",
+            "body": "INNER JOIN retourne les correspondances. LEFT JOIN conserve toutes les lignes de la table de gauche, même sans correspondance. Pour compter les contrats de chaque client, LEFT JOIN et COUNT de la clé du contrat donnent zéro lorsqu’un client n’a aucun contrat."
+          },
+          {
+            "heading": "Filtrer et agréger au bon moment",
+            "body": "WHERE filtre les lignes avant le regroupement. GROUP BY rassemble les lignes en groupes et HAVING filtre les groupes obtenus, par exemple pour conserver les clients qui ont au moins trois contrats. Un tri explicite rend le résultat prévisible."
+          },
+          {
+            "heading": "Valider les résultats",
+            "body": "Tester les clients sans contrat, ceux avec plusieurs contrats, les contrats inactifs et les dates limites. Comparer quelques résultats à de petits exemples calculés manuellement avant d’afficher les totaux dans un tableau de bord."
+          }
+        ],
+        exampleLabel: "Requête SQL Server illustrative sur un schéma simplifié",
+        code: "SELECT Clients.ClientID,\n       COUNT(Contrats.ContratID) AS NbContrats\nFROM Clients\nLEFT JOIN Contrats\n    ON Clients.ClientID = Contrats.ClientID\nGROUP BY Clients.ClientID\nORDER BY NbContrats DESC, Clients.ClientID;",
       },
     ],
     terminal: {

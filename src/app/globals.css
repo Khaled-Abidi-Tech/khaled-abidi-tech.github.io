@@ -2709,3 +2709,97 @@ textarea:focus-visible {
   .hero h1 { font-size: clamp(3rem, 16vw, 3.7rem); }
   .hero-actions { grid-template-columns: 1fr; }
 }
+
+/* Featured projects: three representative case studies, followed by completed work. */
+.projects-subheading {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.more-projects, .project-roadmap { margin-top: 46px; }
+.featured-projects-grid .project-card-body { min-width: 0; }
+.project-card-topline { flex-wrap: wrap; }
+.project-card-actions { margin-top: auto; padding-top: 24px; }
+.roadmap-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 24px 28px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.roadmap-copy { flex: 1 1 360px; min-width: 0; }
+.roadmap-copy h4 { margin: 10px 0 6px; font-family: var(--font-display); font-size: 1.45rem; }
+.roadmap-copy p { margin: 0; color: var(--muted); line-height: 1.65; }
+.roadmap-copy .tag-list { margin-top: 14px; }
+.roadmap-item > .project-link { margin: 0; align-self: center; }
+[data-theme="light"] .status-complete,
+[data-theme="light"] .status-academic { color: #166534; background: #dcfce7; }
+[data-theme="light"] .status-planned { color: #92400e; background: #fef3c7; }
+
+/* Native disclosure articles are keyboard accessible and readable without a modal. */
+.notes-grid { grid-template-columns: minmax(0, 1fr); }
+.note-card { min-height: 0; padding: 26px 30px; }
+.note-card > svg { display: inline-block; width: 18px; height: 18px; margin: 0 9px 0 0; vertical-align: middle; }
+.note-card > span { vertical-align: middle; }
+.note-card h3 { font-size: 1.45rem; }
+.technical-article { margin-top: 18px; }
+.technical-article > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.89rem;
+  list-style: none;
+  padding: 8px 0;
+  min-height: 40px;
+  color: var(--text);
+}
+.technical-article > summary::-webkit-details-marker { display: none; }
+.technical-article > summary svg { width: 17px; height: 17px; color: var(--blue); }
+.technical-article > summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+.note-close-label, .technical-article[open] .note-read-label { display: none; }
+.technical-article[open] .note-close-label { display: inline; }
+.technical-article[open] > summary svg { transform: rotate(90deg); }
+.technical-article-body {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+.technical-article-body section { min-width: 0; }
+.technical-article-body h4 { margin: 0 0 8px; font-size: 1rem; color: var(--text); font-family: var(--font-display); }
+.technical-article-body p { max-width: 74ch; line-height: 1.75; font-size: 0.92rem; }
+.technical-code { grid-column: 1 / -1; min-width: 0; margin: 0; }
+.technical-code figcaption { color: var(--muted); font-size: 0.79rem; margin-bottom: 8px; }
+.technical-code pre {
+  margin: 0;
+  max-width: 100%;
+  padding: 18px;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--muted-strong);
+  font: 0.82rem/1.65 var(--font-code);
+}
+.technical-code pre:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+@media (min-width: 1080px) {
+  .featured-projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .featured-projects-grid .project-card { grid-template-rows: 215px 1fr; }
+  .featured-projects-grid .project-card-body { padding: 22px; }
+}
+@media (max-width: 650px) {
+  .roadmap-item, .note-card { padding: 20px; }
+  .technical-article-body { grid-template-columns: minmax(0, 1fr); }
+  .technical-code pre { padding: 14px; font-size: 0.76rem; }
+}
