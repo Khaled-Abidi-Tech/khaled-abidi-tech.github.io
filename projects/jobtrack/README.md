@@ -59,7 +59,7 @@ Le mode public ne conserve aucune candidature et ne nécessite aucun compte. Il 
 
 ### Deployment verification / Vérification du déploiement
 
-The deployment is optional and **not yet confirmed live**. From the Render dashboard, create a Blueprint from this repository's `render.yaml` and verify the plan shows **Free**, with no database, paid resource or billing commitment. Stop if the dashboard requires a paid plan.
+The deployment is optional and **not yet confirmed live**. Open the [Render Blueprint deployment page](https://render.com/deploy?repo=https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io) to create a Blueprint from this repository's `render.yaml`, and verify the plan shows **Free**, with no database, paid resource or billing commitment. Stop if the dashboard requires a paid plan.
 
 After a public URL is actually provisioned, use that HTTPS origin (not a guessed hostname) for these checks:
 

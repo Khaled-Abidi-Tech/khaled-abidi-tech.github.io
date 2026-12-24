@@ -50,18 +50,19 @@ Pushes to `main` run `.github/workflows/deploy.yml` and publish the portfolio to
 
 `https://khaled-abidi-tech.github.io`
 
-## Optional contact configuration
+## Contact configuration
 
-The supplied public LinkedIn profile is enabled by default: [Khaled Abidi](https://www.linkedin.com/in/khaled-abidi). The email address remains optional. To configure or override public contact values locally, use `.env.local`:
+The approved public college email is displayed in both languages, alongside a direct email button that opens the visitor's email client. The supplied [LinkedIn profile](https://www.linkedin.com/in/khaled-abidi) remains available as another contact option. A public email link does not guarantee inbox delivery.
+
+To override the default LinkedIn profile locally, use `.env.local`:
 
 ```dotenv
-NEXT_PUBLIC_CONTACT_EMAIL=your-public-email@example.com
 NEXT_PUBLIC_LINKEDIN_URL=https://www.linkedin.com/in/khaled-abidi
 ```
 
-For GitHub Pages, add the same `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_LINKEDIN_URL` names as repository Actions variables. The deployment workflow reads these public values; a missing or blank LinkedIn variable uses the default profile, and a missing email hides the email link.
+For GitHub Pages, set the same `NEXT_PUBLIC_LINKEDIN_URL` as a repository Actions variable if needed. A missing or blank value uses the default.
 
-For direct message submission without displaying the recipient's email address, create a form in [Formspree](https://formspree.io/), verify the recipient address, and copy the form endpoint from its Integration tab.
+The web form uses [Formspree](https://formspree.io/), independently of the direct email link. Verify the recipient address and notification delivery in Formspree.
 
 The portfolio now uses its supplied Formspree form endpoint by default. To change it, set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in `.env.local` for local development and as a GitHub Actions repository variable for GitHub Pages. Its value must be the form-specific URL provided by Formspree (not an email address). Run the deployment workflow again after changing the variable.
 
@@ -88,4 +89,4 @@ When configured, the form submits to Formspree and shows a confirmation only aft
 
 ## Automated quality checks
 
-See [the Quality workflow](https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io/actions/workflows/quality.yml) for browser, accessibility, Lighthouse and local API smoke tests. Results are measured by CI, not guaranteed in advance. Browser checks cover both languages, all project dialogs, the light and dark themes, ATS downloads, contact submission and error handling, and JobTrack. The form success message confirms service acceptance, not inbox delivery; LinkedIn remains a direct alternative.
+See [the Quality workflow](https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io/actions/workflows/quality.yml) for browser, accessibility, Lighthouse and local API smoke tests. Results are measured by CI, not guaranteed in advance. Browser checks cover both languages, all project dialogs, the light and dark themes, ATS downloads, contact submission and error handling, and JobTrack. The form success message confirms service acceptance, not inbox delivery; Direct email and LinkedIn remain alternatives.
