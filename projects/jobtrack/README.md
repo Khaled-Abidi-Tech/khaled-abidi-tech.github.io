@@ -56,3 +56,24 @@ See the GitHub Actions quality workflow for build and smoke-test results.
 The root `render.yaml` deploys **public-demo mode only**, a free Docker web service with read-only fictional examples. It does not connect to PostgreSQL, accept visitor applications, or expose local CRUD. No database or paid resource is required. To enable the optional sample import after deployment, set the GitHub Pages repository variable `NEXT_PUBLIC_JOBTRACK_DEMO_API_URL` to the actual HTTPS Render service origin and rebuild. Browser entries are never transmitted to this service; PostgreSQL CRUD is still local-only.
 
 Le mode public ne conserve aucune candidature et ne nécessite aucun compte. Il sert uniquement des exemples fictifs. Les vraies candidatures restent dans le navigateur ou dans l'instance PostgreSQL locale. Créer le service Render nécessite un compte d'hébergement autorisé; aucun compte JobTrack n'est requis. Le service gratuit peut se mettre en veille.
+
+### Deployment verification / Vérification du déploiement
+
+The deployment is optional and **not yet confirmed live**. From the Render dashboard, create a Blueprint from this repository's `render.yaml` and verify the plan shows **Free**, with no database, paid resource or billing commitment. Stop if the dashboard requires a paid plan.
+
+After a public URL is actually provisioned, use that HTTPS origin (not a guessed hostname) for these checks:
+
+```bash
+API_URL='https://YOUR-ACTUAL-SERVICE.onrender.com'
+curl --fail --show-error "${API_URL}/health"
+curl --fail --show-error -H 'Origin: https://khaled-abidi-tech.github.io' -i "${API_URL}/samples"
+curl -s -o /dev/null -w '%{http_code}\n' "${API_URL}/applications"
+```
+
+- `/health`: status `ready`, mode `public-demo`, `acceptsApplications: false`.
+- `/samples`: exactly the two fixture entries from the public-mode code; a successful cross-origin response must allow the portfolio origin.
+- `/applications`: HTTP 404, because CRUD must not be exposed in public mode.
+- After setting `NEXT_PUBLIC_JOBTRACK_DEMO_API_URL` and publishing: import the samples from JobTrack, add a fictional entry to the browser tracker and verify the local entry does not appear in the API sample response. Never send real application details to the public service.
+- Free instances may have a cold start. If unavailable, keep the browser-only demo usable and do not label the remote API as verified.
+
+La CI [Quality du 23 décembre 2026](https://github.com/Khaled-Abidi-Tech/khaled-abidi-tech.github.io/actions/runs/51418112728) confirme les tests automatisés du navigateur et de l'API locale/démo. Elle ne prouve pas la disponibilité d'un serveur Render public.
