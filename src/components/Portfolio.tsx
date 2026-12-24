@@ -592,6 +592,11 @@ function ContactForm({ language }: { language: Language }) {
         </button>
         <span>{profile.formspreeEndpoint ? text.formspreePrivacy : text.privacy}</span>
       </div>
+      {profile.email ? (
+        <a className="button button-secondary contact-direct-email" href={`mailto:${profile.email}`}>
+          <Mail aria-hidden="true" /> {text.directEmail}
+        </a>
+      ) : null}
       {status ? (
         <p className="form-status" role="status">
           {text[status]}{" "}

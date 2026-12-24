@@ -29,6 +29,12 @@ try {
     await page.goto(base, { waitUntil: "networkidle" });
     await page.locator(".project-card").first().waitFor();
     assert.equal(await page.locator(".project-card").count(), 8);
+    const emailHref = "mailto:2758272@collegelacite.ca";
+    const emailButton = page.locator(".contact-direct-email");
+    assert.equal(await emailButton.getAttribute("href"), emailHref);
+    assert(await page.getByRole("link", { name: "Email me directly", exact: true }).isVisible());
+    assert.equal(await page.locator(".contact-links a[href^=mailto]").getAttribute("href"), emailHref);
+    assert((await page.locator(".contact-links a[href^=mailto]").textContent()).includes("2758272@collegelacite.ca"));
     assert(await page.locator("h1").count());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2));
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -64,6 +70,8 @@ try {
     assert(await toggle.isVisible(), "Language toggle must be visible");
     await toggle.getByRole("button", { name: "FR", exact: true }).click();
     await page.waitForFunction(() => document.documentElement.lang === "fr");
+    assert(await page.getByRole("link", { name: "Écrire par courriel", exact: true }).isVisible());
+    assert.equal(await emailButton.getAttribute("href"), emailHref);
     for (let i = 0; i < await cardDetails.count(); i++) {
       await cardDetails.nth(i).click();
       await page.getByRole("dialog").waitFor();
@@ -103,6 +111,8 @@ try {
     assert.equal(submitted, 1);
     await page.locator("input[name=email]").fill("test@example.invalid");
     for (const [code, expected] of [[429, "Too many requests."], [500, "Your message could not be submitted."], [0, "Your message could not be submitted."]]) {
+      assert(await emailButton.isVisible());
+      assert.equal(await emailButton.getAttribute("href"), emailHref);
       formResponse = code;
       await page.locator(".contact-form button[type=submit]").click();
       await page.waitForFunction(({ text }) => document.querySelector(".contact-form .form-status")?.textContent?.includes(text) && !document.querySelector(".contact-form button[type=submit]").disabled, { text: expected });

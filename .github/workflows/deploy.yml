@@ -38,7 +38,6 @@ jobs:
         env:
           NEXT_PUBLIC_SITE_URL: https://khaled-abidi-tech.github.io
           NEXT_PUBLIC_LINKEDIN_URL: ${{ vars.NEXT_PUBLIC_LINKEDIN_URL }}
-          NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL }}
           NEXT_PUBLIC_JOBTRACK_DEMO_API_URL: ${{ vars.NEXT_PUBLIC_JOBTRACK_DEMO_API_URL }}
           NEXT_PUBLIC_FORMSPREE_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORMSPREE_ENDPOINT }}
         run: npm run build
